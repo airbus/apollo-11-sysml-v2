@@ -1,5 +1,7 @@
 {
   "name": "apollo-11-sysml-v2",
-  "version": "0.0.1",
+  "publisher": "Airbus",
+  "version": "1.0.0",
+  "license": "MPL-2.0",
   "usage": []
 }

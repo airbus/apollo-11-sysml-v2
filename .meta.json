@@ -30,6 +30,7 @@
     "TechnicalPortsPackage": "Technical/TechnicalPortsPackage.sysml"
   },
   "created": "2026-02-19T11:38:35.778910900Z",
+  "metamodel": "https://www.omg.org/spec/SysML/20250201",
   "checksum": {
     "Apollo11Model.sysml": {
       "value": "",
