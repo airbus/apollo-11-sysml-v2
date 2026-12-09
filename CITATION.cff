@@ -9,9 +9,10 @@ authors:
   orcid: "https://orcid.org/0000-0002-4617-5469"
 title: "Apollo 11 SysML v2 Model"
 version: 1.0.0
-doi: "TBD"
-date-released: TBD
-url: "https://github.com/github-linguist/linguist"
+date-released: 2026-12-09
+license: MPL-2.0
+repository-code: "https://github.com/airbus/apollo-11-sysml-v2"
+url: "https://github.com/airbus/apollo-11-sysml-v2"
 preferred-citation:
   type: article
   authors:
@@ -21,12 +22,16 @@ preferred-citation:
   - family-names: "Schramm"
     given-names: "Gerrit"
     orcid: "https://orcid.org/0000-0002-4617-5469"
-  doi: "TBD"
-  journal: "Submitted to INCOSE Systems Engineering"
-  month: TBD
-  start: TBD # First page number
-  end: TBD # Last page number
-  title: "Fly me to the Moon - Modeling Apollo 11 using SysML v2"
-  issue: TBD
-  volume: TBD
-  year: unpublished
+  doi: "10.1002/sys.70074"
+  url: "https://incose.onlinelibrary.wiley.com/doi/abs/10.1002/sys.70074"
+  journal: "Systems Engineering"
+  title: "Fly me to the Moon - Modeling Apollo 11 Using SysML v2"
+  volume: 29
+  issue: 6
+  start: 1171 # First page number
+  end: 1189 # Last page number
+  year: 2026
+  keywords:
+  - "Apollo 11"
+  - "model-based systems engineering (MBSE)"
+  - "SysML v2"

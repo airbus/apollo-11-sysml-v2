@@ -183,23 +183,24 @@ Users of this model should be aware of this distinction. While the system archit
 
 # Publication and Citation
 
-More details can be found in the article `Fly me to the Moon - Modeling Apollo 11 using SysML v2`, which has been submitted to the INCOSE Systems Engineering Journal. The preprint version can be found on [ResearchGate](https://www.researchgate.net/publication/400516213_Fly_me_to_the_Moon_-_Modeling_Apollo_11_using_SysML_v2).
+More details can be found in the article `Fly me to the Moon - Modeling Apollo 11 Using SysML v2`, published in Systems Engineering, volume 29, issue 6, pages 1171-1189 ([DOI](https://doi.org/10.1002/sys.70074)). The preprint version can be found on [ResearchGate](https://www.researchgate.net/publication/400516213_Fly_me_to_the_Moon_-_Modeling_Apollo_11_using_SysML_v2).
 
 If you use this model, please cite it as below.
 
 ```bibtex
 @article{https://doi.org/10.1002/sys.70074,
 author = {Helle, Philipp and Schramm, Gerrit},
-title = {{Fly me to the Moon - Modeling Apollo 11 Using SysML v2}},
+title = {Fly me to the Moon - Modeling Apollo 11 Using SysML v2},
 journal = {Systems Engineering},
-volume = {n/a},
-number = {n/a},
-pages = {19},
+volume = {29},
+number = {6},
+pages = {1171-1189},
 keywords = {Apollo 11, model-based systems engineering (MBSE), SysML v2},
 doi = {https://doi.org/10.1002/sys.70074},
 url = {https://incose.onlinelibrary.wiley.com/doi/abs/10.1002/sys.70074},
 eprint = {https://incose.onlinelibrary.wiley.com/doi/pdf/10.1002/sys.70074},
-abstract = {ABSTRACT The finalization of Systems Modeling Language Version 2 (SysML v2) represents a significant advancement for Model-based Systems Engineering (MBSE), offering a formal textual syntax and enhanced semantic precision to manage the complexity of modern systems. However, the practical utility of a new language can only be validated through rigorous application to non-trivial problems. This paper addresses the current scarcity of large-scale, public SysML v2 models by presenting a comprehensive model of the Apollo 11 mission. Using the five-layer CoSMA framework as a structuring guide, we created a detailed, multi-layered representation of this historically significant and complex system. This effort delivers two primary contributions: first, a rigorous evaluation of the expressive power and features of SysML v2 against a real-world case study; and second, the provision of a foundational, open-source artifact for the systems engineering community. The resulting model demonstrates the language's strengths in creating traceable, integrated, and verifiable system specifications. The complete Apollo 11 model is released publicly to serve as a common reference point, an educational resource, and a benchmark for the development of next-generation MBSE tools, thereby accelerating the adoption and maturation of SysML v2.}
+abstract = {ABSTRACT The finalization of Systems Modeling Language Version 2 (SysML v2) represents a significant advancement for Model-based Systems Engineering (MBSE), offering a formal textual syntax and enhanced semantic precision to manage the complexity of modern systems. However, the practical utility of a new language can only be validated through rigorous application to non-trivial problems. This paper addresses the current scarcity of large-scale, public SysML v2 models by presenting a comprehensive model of the Apollo 11 mission. Using the five-layer CoSMA framework as a structuring guide, we created a detailed, multi-layered representation of this historically significant and complex system. This effort delivers two primary contributions: first, a rigorous evaluation of the expressive power and features of SysML v2 against a real-world case study; and second, the provision of a foundational, open-source artifact for the systems engineering community. The resulting model demonstrates the language's strengths in creating traceable, integrated, and verifiable system specifications. The complete Apollo 11 model is released publicly to serve as a common reference point, an educational resource, and a benchmark for the development of next-generation MBSE tools, thereby accelerating the adoption and maturation of SysML v2.},
+year = {2026}
 }
 ```
 
