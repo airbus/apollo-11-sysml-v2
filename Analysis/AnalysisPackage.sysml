@@ -57,7 +57,12 @@ package AnalysisPackage {
 		}		
 	}	
 	
-	analysis Apollo11LifecycleReliabilityAnalysis {
+	analysis def MissionReliabilityAnalysis {
+		doc /* An analysis to predict the probability of mission success based on the reliability of the components of a mission. */
+		subject mission : Mission;
+	}
+	
+	analysis Apollo11LifecycleReliabilityAnalysis : MissionReliabilityAnalysis {
 		doc /* An analysis to predict the probability of mission success based on the reliability of critical components over time. */
 		subject apollo11Mission : Apollo11Mission;
 
