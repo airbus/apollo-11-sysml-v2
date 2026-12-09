@@ -12,7 +12,7 @@ We invite researchers, educators, tool vendors, and practitioners to utilize, cr
 
 ## License
 
-Refer to [LICENCE](./LICENSE.md) file.
+Refer to [LICENSE](./LICENSE.md) file.
 
 ## Contributing
 
@@ -75,7 +75,7 @@ Our implementation decisions result in the guiding metamodel that defines the pr
 | **Function**               | A specific behavior or task the system must perform (e.g., `ProvideStage1Thrust`).                                     | `action`          |
 | **Functional Requirement** | A requirement that specifies a behavior or function (e.g., `Stage1ThrustInitiationRequirement`).                       | `requirement`     |
 | **Function Specification** | A container that groups Functional Requirements and links them to Functions via `satisfy` relationships.               | `requirement`     |
-| **Technical Requirement**  | A requirement that specifies a technical characteristic of a System Component (e..g., `SICEngineConfiguration`).       | `requirement`     |
+| **Technical Requirement**  | A requirement that specifies a technical characteristic of a System Component (e.g., `SICEngineConfiguration`).       | `requirement`     |
 | **System Specification**   | A container that groups Technical Requirements and links them to the Mission System via `satisfy` relationships.       | `requirement`     |
 | **Mission Report**         | An artifact that describes the outcome of the Mission.                                                                 | `item`            |
 
@@ -87,7 +87,7 @@ The following sections detail the specific implementation of each CoSMA layer wi
 
 This layer establishes the "why" of the system. It is defined across several packages:
 
-- **`StakeholderPackage`**: Defines the key stakeholders as `part defs` specializing from a base `Stakeholder` type (e.g., `NASA`, `Apollo11Crew`). Each stakeholder owns their high-level `Concerns` as `item defs`.
+- **`StakeholderPackage`**: Defines the stakeholder categories as `part defs` specializing from the base `Stakeholder` type (e.g., `GovernmentAgency`, `AerospaceCompany`) and the concrete stakeholders as `part` usages (e.g., `NASA`, `Apollo11Crew`). Each stakeholder owns its high-level concerns as `item` usages typed by `Concern`.
 - **`StakeholderNeedsPackage`**: Formalizes the stakeholders' concerns into verifiable `requirement defs` (e.g., `<'SHN-N002'> AstronautSafety`).
 - **`CapabilitiesPackage`**: Defines the high-level abilities the system must possess as `part defs` (e.g., `HeavyLiftLaunch`, `DeepSpaceHabitationAndLifeSupport`).
 - **`MissionPackage`**: Defines the `Apollo11Mission` itself. This `part def` contains the primary mission `Goals` (as `requirement defs`) and traces relationships between goals and the capabilities required to achieve them.
@@ -120,7 +120,7 @@ This layer models the abstract "who," allocating functions to implementation-neu
 This layer represents the concrete "how," specifying the physical hardware implementation. It is defined across several packages:
 
 - **`TechnicalComponentsPackage`**: Contains the `part defs` for all physical hardware components (e.g., `SaturnV`, `ApolloCommandModule`, `S-IC`, `'F-1'` engine). These definitions contain key performance parameters as attributes, such as `dryMass`, `thrust`, `powerLoad`, and `failureRate`, using the standardized quantities and units library.
-- **`TechnicalPortsPackage`**: Defines the connection points (`port defs`) and connection contracts (`interface defs`) for the physical hardware. For example, it defines the `DockingPort` and the `DockingInterface` that specifies the contract for structural loads and power transfer between two docked vehicles.
+- **`TechnicalPortsPackage`**: Defines the connection points (`port defs`) and connection contracts (`interface defs`) for the physical hardware. For example, it defines the `DockingPort`, which carries structural loads, electrical power, and telemetry data, and the `DockingInterface`, which connects the `DockingPort`s of two docked vehicles.
 - **`TechnicalIndividualsPackage`**: Defines the specific, unique _instances_ of hardware using the `individual part def` keyword. This distinguishes the design of the `SaturnV` (`part def`) from the specific, as-flown vehicle `SA-506` (`individual part def`).
 - **`SystemPackage`**: Composes the final `Apollo11MissionSystem`. This `SystemOfSystems` definition assembles the specific individuals (e.g., `individual part launchVehicle : 'SA-506'`) and connects them via their defined interfaces.
 
@@ -160,7 +160,7 @@ The `Apollo11MissionExecutionPackage` models the _actual_ historical flight, as 
 
 - An `individual part def` is created for the `Apollo11MissionIndividual`.
 - The `timeslice` keyword is used to define key periods and events of the mission (e.g., `liftoff`, `poweredDescent`).
-- The `snapshot` keyword is used within a `timeslice` to capture the state of the system's attributes at a specific instant. For example, the `atT0` snapshot asserts that `missionTime = 0 [s]` and `velocity = 0 ['m⋅s⁻¹']`. This creates a verifiable log of the mission's execution.
+- The `snapshot` keyword is used within a `timeslice` to capture the state of the system's attributes at a specific instant. For example, the `atT0` snapshot records `missionTime = 0 [s]` and `velocity = 0 ['m⋅s⁻¹']`. This creates a verifiable log of the mission's execution.
 
 ## 5. Assumptions and Estimates
 
@@ -177,7 +177,7 @@ Key areas with postulated data include:
 
 - **`MissionCostAnalysis`**: All cost attributes (`researchAndDevelopmentCost`, `manufacturingCost`, `operationsCost`, `personnelCost`) are notional estimates. Their purpose is to demonstrate the `sumCosts` calculation and the `MissionCostAnalysis` definition.
 - **`SystemPowerAnalysis`**: All `powerGenerated` and `powerLoad` values for the various technical components are postulated. Their purpose is to demonstrate the `calculatePowerMargin` calculation and the use of iterative collection functions (`->sum`) in an analysis.
-- **`MissionReliabilityAnalysis`**: All `failureRate` attributes are assumed values. Their purpose is to provide the necessary inputs for the `calculateReliability` function and the `MissionReliabilityAnalysis` definition.
+- **`MissionReliabilityAnalysis`**: All `failureRate` attributes are assumed values. Their purpose is to provide the necessary inputs for the `calculateReliability` calculation and the `MissionReliabilityAnalysis` definition.
 
 Users of this model should be aware of this distinction. While the system architecture and traceability are intended to be robust, the results of any analysis based on postulated data are illustrative only.
 
