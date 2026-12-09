@@ -9,7 +9,7 @@ All notable changes to this project are in this file. The newest version is firs
 - `analysis def MissionReliabilityAnalysis`. `Apollo11LifecycleReliabilityAnalysis` now specializes it, in the same way as `Apollo11MissionCostAnalysis` specializes `MissionCostAnalysis` (#19).
 - GitHub Action that validates the model with the sysml-toolkit (#13, #16).
 - Package license metadata (`MPL-2.0`) and the license text in `LICENSES/`.
-- Usages of the OMG standard libraries that the model imports: Systems, Quantities and Units, Metadata, and Geometry (SysML, `~2.0`), and Semantic, Data Type, and Function (KerML, `~1.0`).
+- Usages of the OMG standard libraries that the model imports: Systems, Quantities and Units, Metadata, and Geometry (SysML), and Semantic, Data Type, and Function (KerML). The URLs pin the `20250201` release.
 
 ### Changed
 

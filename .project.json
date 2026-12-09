@@ -5,32 +5,25 @@
   "license": "MPL-2.0",
   "usage": [
     {
-      "resource": "https://www.omg.org/spec/SysML/20250201/Systems-Library.kpar",
-      "versionConstraint": "~2.0"
+      "resource": "https://www.omg.org/spec/SysML/20250201/Systems-Library.kpar"
     },
     {
-      "resource": "https://www.omg.org/spec/SysML/20250201/Quantities-and-Units-Domain-Library.kpar",
-      "versionConstraint": "~2.0"
+      "resource": "https://www.omg.org/spec/SysML/20250201/Quantities-and-Units-Domain-Library.kpar"
     },
     {
-      "resource": "https://www.omg.org/spec/SysML/20250201/Metadata-Domain-Library.kpar",
-      "versionConstraint": "~2.0"
+      "resource": "https://www.omg.org/spec/SysML/20250201/Metadata-Domain-Library.kpar"
     },
     {
-      "resource": "https://www.omg.org/spec/SysML/20250201/Geometry-Domain-Library.kpar",
-      "versionConstraint": "~2.0"
+      "resource": "https://www.omg.org/spec/SysML/20250201/Geometry-Domain-Library.kpar"
     },
     {
-      "resource": "https://www.omg.org/spec/KerML/20250201/Semantic-Library.kpar",
-      "versionConstraint": "~1.0"
+      "resource": "https://www.omg.org/spec/KerML/20250201/Semantic-Library.kpar"
     },
     {
-      "resource": "https://www.omg.org/spec/KerML/20250201/Data-Type-Library.kpar",
-      "versionConstraint": "~1.0"
+      "resource": "https://www.omg.org/spec/KerML/20250201/Data-Type-Library.kpar"
     },
     {
-      "resource": "https://www.omg.org/spec/KerML/20250201/Function-Library.kpar",
-      "versionConstraint": "~1.0"
+      "resource": "https://www.omg.org/spec/KerML/20250201/Function-Library.kpar"
     }
   ]
 }
