@@ -150,7 +150,7 @@ The model is designed to be directly analyzable - at least in parts. This is ena
 - **`CalculationsPackage`**: This package contains reusable, low-level calculations as `calc defs`. These define formal equations, such as `calculateDeltaV` (the Tsiolkovsky rocket equation) and `calculatePowerMargin`.
 - **`AnalysisPackage`**: This package defines high-level, verifiable analyses using the `analysis def` keyword. These analyses bind a specific `subject` (a part of the model) to a calculation. For example:
   - The `MissionCostAnalysis` takes the `Apollo11Mission` as its `subject` and uses the `sumCosts` calculation on its cost attributes.
-  - The `SystemPowerAnalysis` takes a composite part (like `'CSM-107'`) as its `subject` and uses collection functions (`->collect`, `->sum`) to iterate over all its `subcomponents`, summing their `powerGenerated` and `powerLoad` attributes to find the total power margin.
+  - The `SystemPowerAnalysis` takes a system (like `Apollo11MissionSystem`) as its `subject` and uses the calculations `rollupPowerGeneration` and `rollupPowerConsumption`, which apply collection functions (`->select`, `->collect`, `->sum`) to its `subparts`, summing their `powerGenerated` and `powerLoad` attributes to find the total power margin.
 
 This pattern makes analysis a first-class citizen of the model, directly executable by a compliant tool.
 
