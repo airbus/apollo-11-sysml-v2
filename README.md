@@ -77,7 +77,7 @@ Our implementation decisions result in the guiding metamodel that defines the pr
 | **Function Specification** | A container that groups Functional Requirements and links them to Functions via `satisfy` relationships.               | `requirement`     |
 | **Technical Requirement**  | A requirement that specifies a technical characteristic of a System Component (e..g., `SICEngineConfiguration`).       | `requirement`     |
 | **System Specification**   | A container that groups Technical Requirements and links them to the Mission System via `satisfy` relationships.       | `requirement`     |
-| **Mission Report**         | An artifact that describes the outcome of the Mission.                                                                 | `individual part` |
+| **Mission Report**         | An artifact that describes the outcome of the Mission.                                                                 | `item`            |
 
 ## 3. Model Implementation by Layer
 
