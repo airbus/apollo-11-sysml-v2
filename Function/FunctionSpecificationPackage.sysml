@@ -126,6 +126,9 @@ package FunctionSpecificationPackage {
 		requirement 'flr-R110' : ComponentFaultTolerance;
 		requirement 'flr-R111' : HumanMedicalSelfSufficiency;
 		requirement 'flr-R112' : DataRedundancyArchiving;
+		requirement 'flr-R113' : LaunchEscapeTowerJettisonRequirement;
+		requirement 'flr-R114' : AbortSequenceInitiationRequirement;
+		requirement 'flr-R115' : AlarmDiagnosisAndRecoveryRequirement;
 		
 		satisfy 'flr-R001' by performLunarMission.outbound.prep.load;
 		satisfy 'flr-R002' by performLunarMission.outbound.prep.load;
@@ -232,5 +235,8 @@ package FunctionSpecificationPackage {
 		satisfy 'flr-R107' by performLunarMission.lunarOps.explore.deploy;
 		satisfy 'flr-R110' by performLunarMission.outbound.loi.burn;
 		satisfy 'flr-R112' by performLunarMission.outbound.coast.monitorGround;		
+		satisfy 'flr-R113' by performLunarMission.outbound.launch.jettisonTower;
+		satisfy 'flr-R114' by performLunarMission.outbound.launch.initiateAbort;
+		satisfy 'flr-R115' by performLunarMission.lunarOps.land.diagnoseAlarm;
 	}
 }

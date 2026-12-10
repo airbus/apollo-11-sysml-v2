@@ -334,6 +334,24 @@ package FunctionsPackage {
 		doc /* Secures the collected lunar materials for scientific study. */
 		#refinement dependency SecureReturnedSamples to OperationsPackage::SecureLunarSamples;
 	}
+	action def JettisonLaunchEscapeTower :> Function {
+		in currentStatus: VehicleStatus;
+		out jettisonedStatus: VehicleStatus;
+		doc /* Discards the unused launch escape tower from the spacecraft during ascent. */
+		#refinement dependency JettisonLaunchEscapeTower to OperationsPackage::JettisonLaunchEscapeSystem;
+	}
+	action def InitiateAbort :> Function {
+		in ascentStatus: VehicleStatus;
+		out abortedStatus: VehicleStatus;
+		doc /* Starts a launch abort on a command from the crew or from the automatic detection system during ascent. */
+		#refinement dependency InitiateAbort to OperationsPackage::ManageAbortModes;
+	}
+	action def DiagnoseAndRecoverFromAlarm :> Function {
+		in currentStatus: VehicleStatus;
+		out recoveredStatus: VehicleStatus;
+		doc /* Finds the cause of a computer alarm and restores normal operation so that the landing can continue. */
+		#refinement dependency DiagnoseAndRecoverFromAlarm to OperationsPackage::RespondToProgramAlarms;
+	}
 
 	// ===================================================================
 	//  Level 1-3 Functions (Orchestrating Leaf-Level Functions)
@@ -441,6 +459,8 @@ package FunctionsPackage {
 		action guide: GuideAscentTrajectory;
 		action observe: ObserveAscentDataFromCockpit;
 		action analyze: AnalyzeLaunchTelemetryFromGround;
+		action jettisonTower: JettisonLaunchEscapeTower;
+		action initiateAbort: InitiateAbort;
 
 		view LaunchToOrbitView {
 			expose LaunchToOrbit::*;
@@ -524,6 +544,7 @@ package FunctionsPackage {
 		action burn: ExecuteDescentBurn;
 		action monitor: MonitorDescent;
 		action pilot: ManuallyPilotLander;
+		action diagnoseAlarm: DiagnoseAndRecoverFromAlarm;
 
 		view LandOnSurfaceView {
 			expose LandOnSurface::*;

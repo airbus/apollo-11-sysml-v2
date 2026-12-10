@@ -940,4 +940,28 @@ package FunctionalRequirementsPackage {
         }
         #refinement dependency 'FLR-R112' to MissionRequirementsPackage::'HLR-R060';
     }	
+
+	requirement def <'FLR-R113'> LaunchEscapeTowerJettisonRequirement {
+		doc /* The system shall allow the crew to jettison the unused launch escape tower during ascent. */
+		@Rationale {
+			text = "The tower has no use after the dense atmosphere is behind the vehicle. The crew must discard it to shed its mass.";
+		}
+		#refinement dependency 'FLR-R113' to MissionRequirementsPackage::'HLR-R001';
+	}
+
+	requirement def <'FLR-R114'> AbortSequenceInitiationRequirement {
+		doc /* The system shall start an abort sequence on a command from the crew or from automatic detection during ascent. */
+		@Rationale {
+			text = "An early start of the abort sequence helps to return the crew safely when the launch vehicle fails.";
+		}
+		#refinement dependency 'FLR-R114' to MissionRequirementsPackage::'HLR-R046';
+	}
+
+	requirement def <'FLR-R115'> AlarmDiagnosisAndRecoveryRequirement {
+		doc /* The system shall give the crew and the ground controllers the means to find the cause of an alarm and to recover from it. */
+		@Rationale {
+			text = "Alarms occurred during the powered descent. The crew and flight control had to decide quickly if the landing could continue.";
+		}
+		#refinement dependency 'FLR-R115' to MissionRequirementsPackage::'HLR-R030';
+	}
 }

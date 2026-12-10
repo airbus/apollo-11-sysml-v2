@@ -134,4 +134,14 @@ package OperationsPackage {
 	action def SecureLunarSamples :> Operation {
 		doc /* The process of packaging and transporting the returned lunar samples to the Lunar Receiving Laboratory. */
 	}
+
+	action def JettisonLaunchEscapeSystem :> Operation {
+		doc /* The crew action that jettisons the unused Launch Escape Tower and its Boost Protective Cover shortly after the second stage interstage separates. */
+	}
+	action def ManageAbortModes :> Operation {
+		doc /* The tracking of the active abort mode during ascent. The abort mode sets how the spacecraft reacts to a launch abort. The Emergency Detection System can start an abort automatically, and later only the crew can start one. */
+	}
+	action def RespondToProgramAlarms :> Operation {
+		doc /* The actions of the crew and flight control to find the cause of computer alarms during powered descent and to decide if the landing can continue. */
+	}
 }

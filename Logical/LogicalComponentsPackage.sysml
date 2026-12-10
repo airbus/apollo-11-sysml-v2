@@ -86,6 +86,9 @@ package LogicalComponentsPackage {
 		perform action connectSpacecraft : ConnectSpacecraft;
 		perform action transferCrewAndMaterials : TransferCrewAndMaterials;
 		perform action prepareVehicleForReentry : PrepareVehicleForReentry;
+		perform action jettisonLaunchEscapeTower : JettisonLaunchEscapeTower;
+		perform action initiateAbort : InitiateAbort;
+		perform action diagnoseAndRecoverFromAlarm : DiagnoseAndRecoverFromAlarm;
 	}
 
 	view LogicalComponentsView {

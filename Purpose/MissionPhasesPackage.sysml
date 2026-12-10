@@ -42,6 +42,8 @@ package MissionPhasesPackage {
 			then action performPreLaunchCountdown : PerformPreLaunchCountdown;
 			then action executeLaunchSequence : ExecuteLaunchSequence;
 			then action monitorAscentTrajectory : MonitorAscentTrajectory;
+			then action manageAbortModes : ManageAbortModes;
+			then action jettisonLaunchEscapeSystem : JettisonLaunchEscapeSystem;
 			then done;
 		
 	}
@@ -90,6 +92,7 @@ package MissionPhasesPackage {
 			then action executePoweredDescentBurn : ExecutePoweredDescentBurn;
 			then action monitorDescentTelemetry : MonitorDescentTelemetry;
 			then action performManualPiloting : PerformManualPiloting;
+			then action respondToProgramAlarms : RespondToProgramAlarms;
 			then done;
 		
 	}
