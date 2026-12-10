@@ -17,7 +17,9 @@ package OperationsPackage {
 	}
 
 	action def PerformPreLaunchCountdown :> Operation {
-		doc /* The synchronized sequence of checks and configurations performed in the final hours and minutes leading up to liftoff. */
+		doc /* The synchronized sequence of checks and configurations performed in the terminal count, in the final hours and minutes leading up to liftoff.
+			The loading of propellants and consumables is not part of this operation. The model has it in the operation LoadConsumablesAndPropellants of the preparation phase.
+			In the real flight, the propellant loading was part of the main countdown. The main countdown started at T-28 h. Source: Saturn V Step-by-Step, main countdown entry (line 1050). */
 	}
 	action def ExecuteLaunchSequence :> Operation {
 		doc /* The automated and monitored sequence of engine ignitions, vehicle ascent, and staging events that propel the vehicle into orbit. */
@@ -26,6 +28,10 @@ package OperationsPackage {
 		doc /* The continuous tracking of the vehicle's speed, altitude, and flight path during ascent to ensure it is following the correct trajectory. */
 	}
 
+	action def CheckOutInEarthParkingOrbit :> Operation {
+		doc /* The check of the S-IVB stage, the Instrument Unit and the spacecraft while the vehicle coasts in Earth parking orbit, before the TLI burn.
+			The coast lasts two or three revolutions. Source: AS-505 Saturn V Technical Information Summary (lines 117-119). Apollo 11 ignited the S-IVB again on the second revolution, at 02:44:16.2 (Chariots for Apollo, Apollo 11 Mission Events Sequence). */
+	}
 	action def ExecuteTLIBurn :> Operation {
 		doc /* The critical engine burn of the S-IVB third stage to propel the spacecraft out of Earth orbit and onto a trajectory to the Moon. */
 	}
@@ -33,7 +39,8 @@ package OperationsPackage {
 		doc /* The complex maneuver where the CSM separates, turns around, docks with the LM, and extracts it from the S-IVB stage. */
 	}
 	action def ConductMidCourseCorrections :> Operation {
-		doc /* Small propulsive burns performed during the coast phases to refine the spacecraft's trajectory. */
+		doc /* Small propulsive burns to refine the spacecraft's trajectory. The operation is part of both coast phases: the trans-lunar coast and the trans-Earth coast.
+			Apollo 11 flew the first midcourse correction at 26:44:58.7 (trans-lunar coast) and the second at 150:29:57.4 (trans-Earth coast). Source: Chariots for Apollo, Apollo 11 Mission Events Sequence. */
 	}
 	action def MonitorSpacecraftSystems :> Operation {
 		doc /* The continuous monitoring of all onboard systems by the crew and Mission Control to ensure vehicle health. */
@@ -46,7 +53,11 @@ package OperationsPackage {
 	}
 
 	action def ExecuteLOIBurn :> Operation {
-		doc /* The engine burn of the Service Module to slow the spacecraft, allowing it to be captured into an elliptical lunar orbit. A second burn makes the orbit circular. This second burn is not an operation in the model. */
+		doc /* The engine burn of the Service Module to slow the spacecraft, allowing it to be captured into an elliptical lunar orbit. Apollo 11 flew this burn at 75:49:50.4. The operation ExecuteLunarOrbitCircularizationBurn follows it. Source: Chariots for Apollo, Apollo 11 Mission Events Sequence. */
+	}
+	action def ExecuteLunarOrbitCircularizationBurn :> Operation {
+		doc /* The second engine burn of the Service Module in lunar orbit. It changes the elliptical orbit into a nearly circular orbit. Apollo 11 flew this burn at 80:11:36.8.
+			Source: Chariots for Apollo (lines 16461-16463) and the Apollo 11 Mission Events Sequence. */
 	}
 	action def ConductLunarOrbitCheckouts :> Operation {
 		doc /* A series of system health checks performed on the CSM and LM while in lunar orbit. */
@@ -56,6 +67,10 @@ package OperationsPackage {
 	}
 	action def PerformLMUndocking :> Operation {
 		doc /* The physical separation of the Lunar Module from the Command Module in lunar orbit. */
+	}
+	action def ExecuteDescentOrbitInsertion :> Operation {
+		doc /* The short burn of the Lunar Module that moves it from the circular lunar orbit into the lower descent orbit, before powered descent. The Lunar Module descent engine makes the burn (as on Apollo 10, Chariots for Apollo lines 15070-15076).
+			Apollo 11 flew this burn at 101:36:14.0. Source: Chariots for Apollo, Apollo 11 Mission Events Sequence. */
 	}
 
 	action def ExecutePoweredDescentBurn :> Operation {

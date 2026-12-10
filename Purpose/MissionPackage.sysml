@@ -81,20 +81,22 @@ package MissionPackage {
 			transition first initial then preparation;
 			
 			transition first preparation accept PreparationPhaseCompletedNotification then launch {
-				doc /* if "all preparations concluded successfully"
+				doc /* if "all preparations concluded successfully, including the loading of propellants and consumables and the crew ingress"
 					*/
 			}
 
 
 			transition first launch accept LaunchPhaseCompletedNotification then tli {
-				doc /* if "Successful insertion into stable Earth parking orbit" and "All spacecraft systems verified 'nominal' or 'go' for TLI" and
-					"Astronauts report systems nominal and ready for TLI" and
-					"Ground stations confirm accurate tracking and TLI burn parameters"
+				doc /* if "Successful insertion into stable Earth parking orbit" and
+					"Astronauts report systems nominal after insertion"
 					*/
 			}
 
 			transition first tli accept TransLunarInjectionPhaseCompletedNotification then tlc {
-				doc /* if "Successful S-IVB TLI burn" and
+				doc /* if "Checkout in Earth parking orbit complete: all spacecraft systems verified 'nominal' or 'go' for TLI" and
+					"Astronauts report systems nominal and ready for TLI" and
+					"Ground stations confirm accurate tracking and TLI burn parameters" and
+					"Successful S-IVB TLI burn" and
 					"Mission Control confirms free-return trajectory to Moon" and
 					"Successful CSM separation, transposition, docking, and LM extraction" and
 					"S-IVB stage successfully targeted for disposal"
@@ -111,6 +113,7 @@ package MissionPackage {
 
 			transition first loi accept LunarOrbitInsertionPhaseCompletedNotification then lunarOpsDescentPrep {
 				doc /* if "Successful first LOI burn, achieving elliptical lunar orbit" and
+						"Successful circularization burn, achieving nearly circular lunar orbit" and
 						"Mission Control confirms planned lunar orbit" and
 						"Post-LOI checks confirm no anomalies"
 					*/
@@ -120,6 +123,7 @@ package MissionPackage {
 				doc /* if "Astronauts transferred into LM and systems activated" and
 					"LM successfully undocked from CSM (visual integrity confirmed)" and
 					"Landing site deemed acceptable by crew and Mission Control" and
+					"Successful descent orbit insertion burn" and
 					"Final navigation updates confirm precise descent trajectory and targeting" and
 					"Mission Control gives final 'GO' for Powered Descent"
 					*/

@@ -51,6 +51,7 @@ package MissionPhasesPackage {
 	state def TransLunarInjectionPhase :> Phase {
 		do action tliPhaseOperations {
 			first start;
+			then action checkOutInEarthParkingOrbit : CheckOutInEarthParkingOrbit;
 			then action executeTLIBurn : ExecuteTLIBurn;
 			then action performTranspositionDockingExtraction : PerformTranspositionDockingExtraction;
 			then done;
@@ -69,10 +70,11 @@ package MissionPhasesPackage {
 	}
 	}
 	state def LunarOrbitInsertionPhase :> Phase {
-		doc /* The first burn puts the spacecraft into an elliptical lunar orbit. A second burn later makes the orbit nearly circular. The model has only the first burn as an operation. */
+		doc /* The first burn puts the spacecraft into an elliptical lunar orbit. A second burn later makes the orbit nearly circular. Both burns are operations of this phase. */
 		do action loiPhaseOperations {
 			first start;
 			then action executeLOIBurn : ExecuteLOIBurn;
+			then action executeLunarOrbitCircularizationBurn : ExecuteLunarOrbitCircularizationBurn;
 			then done;
 		
 	}
@@ -83,6 +85,7 @@ package MissionPhasesPackage {
 			then action conductLunarOrbitCheckouts : ConductLunarOrbitCheckouts;
 			then action prepareLMforUndocking : PrepareLMforUndocking;
 			then action performLMUndocking : PerformLMUndocking;
+			then action executeDescentOrbitInsertion : ExecuteDescentOrbitInsertion;
 			then done;
 		
 	}
@@ -135,6 +138,7 @@ package MissionPhasesPackage {
 	state def TransEarthCoastPhase :> Phase {
 		do action tecPhaseOperations {
 			first start;
+			then action conductMidCourseCorrections : ConductMidCourseCorrections;
 			then action monitorSpacecraftSystems : MonitorSpacecraftSystems;
 			then action communicateWithMissionControl : CommunicateWithMissionControl;
 			then action prepareCMforReentry : PrepareCMforReentry;
