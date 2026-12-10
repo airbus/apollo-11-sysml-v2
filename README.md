@@ -90,6 +90,7 @@ This layer establishes the "why" of the system. It is defined across several pac
 - **`StakeholderPackage`**: Defines the stakeholder categories as `part defs` specializing from the base `Stakeholder` type (e.g., `GovernmentAgency`, `AerospaceCompany`) and the concrete stakeholders as `part` usages (e.g., `NASA`, `Apollo11Crew`). Each stakeholder owns its high-level concerns as `item` usages typed by `Concern`.
 - **`StakeholderNeedsPackage`**: Formalizes the stakeholders' concerns into verifiable `requirement defs` (e.g., `<'SHN-N002'> AstronautSafety`).
 - **`CapabilitiesPackage`**: Defines the high-level abilities the system must possess as `part defs` (e.g., `HeavyLiftLaunch`, `DeepSpaceHabitationAndLifeSupport`).
+- **`ProgramPackage`**: Defines the `ApolloProgram`. It holds Apollo 11 in full detail and the other missions (for example Apollo 1, 4, 7, 8 and 17) as short summaries with a text description and, for some, the crew. The astronauts come from the `AstronautsPackage`.
 - **`MissionPackage`**: Defines the `Apollo11Mission` itself. This `part def` contains the primary mission `Goals` (as `requirement defs`) and traces relationships between goals and the capabilities required to achieve them.
 
 ### 3.2. Operational Layer
@@ -114,16 +115,30 @@ This layer models the abstract "who," allocating functions to implementation-neu
 
 - Abstract `part defs` are defined based on their mission role and responsibility, not their physical form (e.g., `LaunchSystem`, `Spacecraft`, `GroundSupportSystem`, `Crew`).
 - The SysML v2 `perform` keyword creates the formal, verifiable allocation. Each logical component definition contains a list of functions it must execute. For example, the `LaunchSystem` part definition includes `perform action provideStage1Thrust`, formally linking the logical structure to the functional behavior.
+- `Spacecraft` has no function of its own. It groups four logical parts: `CommandServiceModuleSystem`, `LunarModuleSystem`, `GuidanceNavigationAndControlSystem` and `EnvironmentalControlAndPowerSystem`. These parts perform the functions. In the Technical Layer, `ApolloCommandServiceModule`, `ApolloLunarModule` and `ApolloGuidanceComputer` specialize them.
 
 ### 3.5. Technical Layer
 
 This layer represents the concrete "how," specifying the physical hardware implementation. It is defined across several packages:
 
 - **`TechnicalComponentsPackage`**: Contains the `part defs` for all physical hardware components (e.g., `SaturnV`, `ApolloCommandModule`, `S-IC`, `'F-1'` engine). These definitions contain key performance parameters as attributes, such as `dryMass`, `maxThrust` (spacecraft modules), `thrustVacuum` (engines), `powerLoad`, and `failureRate`, using the standardized quantities and units library.
-- **`TechnicalBehaviorPackage`**: Holds the state machines of the Saturn V stages, the instrument unit and the launch escape system. The sequence runs from the ignition command to the extraction of the docked spacecraft from the S-IVB (it includes the TLI burn and the transposition), and each delay comes from a sourced event time.
-- **`TechnicalPortsPackage`**: Defines the connection points (`port defs`) and connection contracts (`interface defs`) for the physical hardware. For example, it defines the `DockingPort`, which carries structural loads, electrical power, and telemetry data, and the `DockingInterface`, which connects the `DockingPort`s of two docked vehicles.
-- **`TechnicalIndividualsPackage`**: Defines the specific, unique _instances_ of hardware using the `individual part def` keyword. This distinguishes the design of the `SaturnV` (`part def`) from the specific, as-flown vehicle `SA-506` (`individual part def`).
+- **`TechnicalBehaviorPackage`**: Adds state machines to the hardware of the launch. Section 3.6 describes it.
+- **`TechnicalPortsPackage`**: Defines the connection points (`port defs`) and connection contracts (`interface defs`) for the physical hardware. For example, it defines the `DockingPort`, which carries structural loads, electrical power, and telemetry data, and the `DockingInterface`, which connects the `DockingPort`s of two docked vehicles. The `GuidanceInterface` and the `CSMInterface` also have attributes (`telemetryLatency` and `voltageDrop`) and flows. Technical requirements limit these attributes (`CLR-R039` and `CLR-R040`), and the interface usages in the system have postulated values.
+- **`TechnicalIndividualsPackage`**: Defines the specific, unique _instances_ of hardware using the `individual part def` keyword. This distinguishes the design of the `SaturnV` (`part def`) from the specific, as-flown vehicle `SA-506` (`individual part def`). The individuals of the launch vehicle, the Command and Service Module and the Lunar Module also hold flight data such as the call sign, the launch date and the launch pad.
+- **`AstronautsPackage`**: Defines the astronauts as `individual part defs` that specialize `Astronaut` (for example the Apollo 1 crew and the Apollo 11 crew), with their dates of birth and death where they apply. The `ProgramPackage` links the astronauts to the missions.
 - **`SystemPackage`**: Composes the final `Apollo11MissionSystem`. This `SystemOfSystems` definition assembles the specific individuals (e.g., `individual part launchVehicle : 'SA-506'`) and connects them via their defined interfaces.
+
+### 3.6. Technical Behavior
+
+The `TechnicalBehaviorPackage` adds behavior to the hardware of the Technical Layer. It does not change the hardware definitions. Each behavior definition specializes a hardware definition (for example, `SICStageBehavior` specializes `'S-IC'`), adds only the attributes that its state machine needs, and owns a `state def` that it shows with `exhibit state`.
+
+- **Parts with a state machine:** `InstrumentUnitBehavior` (the launch sequencer), `SICStageBehavior`, `SIIStageBehavior`, `SIVBStageBehavior`, `LaunchEscapeSystemBehavior`, `CommandServiceModuleBehavior` and `DescentStageBehavior`. The Command and Service Module has two machines: the transposition (`Stowed`, `Separated`, `Docked`, `Extracted`) and the electrical power states. The descent stage machine (descent engine states) and the electrical power machine do not take part in the sequence before the translunar injection.
+- **Commands:** A command is an `item def` of its own (for example `IgniteCommand`, `CutoffCommand`, `TransposeCommand`). Each one fixes the attribute `command` of `StageCommand` to one value of `StageCommandKind`. A transition of a receiver accepts one command type.
+- **Sequence:** The launch sequencer sends the commands. The sequence starts at the ignition command of the S-IC (clock 0 s, 8.9 s before liftoff). It covers the ascent, the staging, the first burn of the S-IVB, the translunar injection (TLI) burn, the separation of the Command and Service Module, the docking with the Lunar Module, and the extraction of the docked spacecraft from the S-IVB. The last event is at clock 15428 s.
+- **Time:** Each delay of the sequencer is a number in an `accept ... after` trigger. Each number is the difference of two sourced event times. The doc comments name the sources.
+- **Assembly:** `LaunchToTLIAssembly` puts the behavior parts together. It connects the instrument unit to each stage through the `GuidanceInterface`, to the Launch Escape System, and to the Command and Service Module (`spacecraftControlPort` to `transpositionPort`).
+
+The behavior has limits. There are no continuous dynamics: thrust and propellant mass do not change with time, and the states assign model values at the events. The propellant dump of the S-IVB and its evasive maneuver after the extraction are not modeled.
 
 ## 4. Cross-Cutting Concerns
 
@@ -171,7 +186,7 @@ A primary objective of this model is to demonstrate the full breadth of SysML v2
 
 The attribute values in this model fall into two distinct categories:
 
-1.  **Sourced Data:** Values for key performance parameters are based on publicly available, credible sources, such as NASA documentation. This includes mass properties (`dryMass`, `launchMass`), propulsion characteristics (`thrustVacuum`, `specificImpulseVacuum`), stage masses from NASA SP-4029, the F-1 specific impulse at sea level and in vacuum, the flown velocities at the cutoff of each ascent stage, and mission timeline data (`plannedDuration` and the times of the events in the execution package). A comment next to a value names the source and says if the source is secondary.
+1.  **Sourced Data:** Values for key performance parameters are based on publicly available, credible sources, such as NASA documentation. This includes mass properties (`dryMass`, `launchMass`), propulsion characteristics (`thrustVacuum`, `specificImpulseVacuum`), stage masses from NASA SP-4029, the F-1 specific impulse at sea level and in vacuum, the flown velocities at the cutoff of each ascent stage, and mission timeline data (`plannedDuration` and the times of the events in the execution package). The doc comment of a value names the source and says if the source is secondary.
 2.  **Postulated Data:** A number of attribute values have been estimated or postulated purely to demonstrate the model's analytical functions. These values are not based on historical data.
 
 This distinction is critical. The focus of the model's analyses is on demonstrating the _method_ of calculation and integration, not on producing a historically accurate _result_. The postulated values serve as necessary placeholders to create a complete, analyzable model.
