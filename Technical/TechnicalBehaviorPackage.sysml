@@ -19,6 +19,7 @@ package TechnicalBehaviorPackage {
 
 		Event times come from these sources: SBS = Saturn_V_Step-by-Step_Final.txt, CH = chariots-for-apollo-a-history-of-manned-lunar-spacecraft.txt, A12 = a12_sa507-flightmanual.txt, and the snapshots of Execution/Apollo11MissionExecutionPackage.sysml. The Chariots event table (CH lines 17195-17204) counts from range zero, and it gives liftoff at 00:00:00.6. The model uses GET 0 s for liftoff, as the execution package does. The difference is below 1 s. */
 
+	private import Views::*;
 	private import SI::*;
 	private import TechnicalComponentsPackage::*;
 	private import TechnicalPortsPackage::*;
@@ -440,4 +441,46 @@ package TechnicalBehaviorPackage {
 		connect instrumentUnit.towerJettisonPort to launchEscapeSystem.cmInterfacePort;
 		connect instrumentUnit.spacecraftControlPort to commandServiceModule.transpositionPort;
 	}
+
+	view LaunchSequencerStatesView {
+		expose InstrumentUnitBehavior::LaunchSequencerStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view SICStatesView {
+		expose SICStageBehavior::SICStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view SIIStatesView {
+		expose SIIStageBehavior::SIIStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view SIVBStatesView {
+		expose SIVBStageBehavior::SIVBStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view LaunchEscapeSystemStatesView {
+		expose LaunchEscapeSystemBehavior::LaunchEscapeSystemStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view CSMElectricalPowerStatesView {
+		expose CommandServiceModuleBehavior::CSMElectricalPowerStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view DPSOperatingStatesView {
+		expose DescentStageBehavior::DPSOperatingStates::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
+	}
+	view LaunchToTLIAssemblyView {
+		expose LaunchToTLIAssembly::*;
+		render asInterconnectionDiagram;
+		filter @SysML::PartUsage;
+	}
+
 }
