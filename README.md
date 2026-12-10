@@ -151,6 +151,8 @@ The model is designed to be directly analyzable - at least in parts. This is ena
 - **`AnalysisPackage`**: This package defines high-level, verifiable analyses using the `analysis def` keyword. These analyses bind a specific `subject` (a part of the model) to a calculation. For example:
   - The `MissionCostAnalysis` takes the `Apollo11Mission` as its `subject` and uses the `sumCosts` calculation on its cost attributes.
   - The `SystemPowerAnalysis` takes a system (like `Apollo11MissionSystem`) as its `subject` and uses the calculations `rollupPowerGeneration` and `rollupPowerConsumption`, which apply collection functions (`->select`, `->collect`, `->sum`) to its `subparts`, summing their `powerGenerated` and `powerLoad` attributes to find the total power margin.
+  - The `Apollo11MissionDeltaVBudgetAnalysis` compares the delta-v that the hardware can give with the delta-v that each burn needs. Each burn has its own calculation with the real mass above the burning stage. The analysis covers the three launch burns, the translunar injection, the lunar orbit insertion, the transearth injection, the landing and the lunar ascent. It uses `calculateDeltaV`.
+  - The `Apollo11LifecycleReliabilityAnalysis` specializes `MissionReliabilityAnalysis`. It uses `calculateReliability` for the Command Module, the Service Module and the Lunar Module. The Lunar Module works only from the descent preparation to the lunar docking. The analysis multiplies the three values (series model) and checks the result against the reliability requirement.
 
 This pattern makes analysis a first-class citizen of the model, directly executable by a compliant tool.
 
@@ -168,7 +170,7 @@ A primary objective of this model is to demonstrate the full breadth of SysML v2
 
 The attribute values in this model fall into two distinct categories:
 
-1.  **Sourced Data:** Values for key performance parameters are based on publicly available, credible sources, such as NASA documentation. This includes mass properties (`dryMass`, `grossMass`, `launchMass`), propulsion characteristics (`thrust`, `specificImpulse`), and mission timeline data (`plannedDuration`).
+1.  **Sourced Data:** Values for key performance parameters are based on publicly available, credible sources, such as NASA documentation. This includes mass properties (`dryMass`, `grossMass`, `launchMass`), propulsion characteristics (`thrust`, `specificImpulse`), stage masses from NASA SP-4029, the F-1 specific impulse at sea level and in vacuum, the flown velocities at the cutoff of each ascent stage, and mission timeline data (`plannedDuration` and the times of the events in the execution package). A comment next to a value names the source and says if the source is secondary.
 2.  **Postulated Data:** A number of attribute values have been estimated or postulated purely to demonstrate the model's analytical functions. These values are not based on historical data.
 
 This distinction is critical. The focus of the model's analyses is on demonstrating the _method_ of calculation and integration, not on producing a historically accurate _result_. The postulated values serve as necessary placeholders to create a complete, analyzable model.
@@ -178,6 +180,7 @@ Key areas with postulated data include:
 - **`MissionCostAnalysis`**: All cost attributes (`researchAndDevelopmentCost`, `manufacturingCost`, `operationsCost`, `personnelCost`) are notional estimates. Their purpose is to demonstrate the `sumCosts` calculation and the `MissionCostAnalysis` definition.
 - **`SystemPowerAnalysis`**: All `powerGenerated` and `powerLoad` values for the various technical components are postulated. Their purpose is to demonstrate the `calculatePowerMargin` calculation and the use of iterative collection functions (`->sum`) in an analysis.
 - **`MissionReliabilityAnalysis`**: All `failureRate` attributes are assumed values. Their purpose is to provide the necessary inputs for the `calculateReliability` calculation and the `MissionReliabilityAnalysis` definition.
+- **`Apollo11MissionDeltaVBudgetAnalysis`**: The delta-v for the landing (2100 m/s) and the approach speed at the Moon (1000 m/s) are postulated. The loss terms of the ascent (gravity, drag and steering) come from a generic Saturn V reference orbit, not from the Apollo 11 flight. The S-IC uses the mean of its sea-level and vacuum specific impulse. This mean is an assumption. The ascent margin is about -9 m/s, so the constraint of the analysis is false. This result shows the limits of the simple method. It is not a statement about the flight.
 
 Users of this model should be aware of this distinction. While the system architecture and traceability are intended to be robust, the results of any analysis based on postulated data are illustrative only.
 
@@ -227,5 +230,11 @@ Apollo/Saturn:
 - [Stages to Saturn](https://ntrs.nasa.gov/citations/19970009949)
 - [Technical Information Summary - Apollo 11](https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/a11-techsum.pdf)
 - [Apollo 11 Mission Documents](https://www.nasa.gov/history/afj/ap11fj/a11-documents.html)
+- [Apollo by the Numbers (NASA SP-4029): Apollo 11 summary](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm)
+- [Apollo by the Numbers (NASA SP-4029): ground ignition weights](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm)
+- [Apollo 11 Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)
+- [Saturn V Launch Vehicle Flight Evaluation Report, AS-506, Apollo 11](https://www.ibiblio.org/apollo/Documents/lvfea-AS506-Apollo11.pdf)
+- [The Apollo 11 Adventure (NARA)](https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf)
+- Humble, Henry and Larson: Space Propulsion Analysis and Design, McGraw-Hill, 1995 (Table 2.10, ascent velocity losses of a generic Saturn V)
 - [Nasa Mission As-506 Apollo 11 Owners' Workshop Manual (1969 Including Saturn V, Cm-107, Sm-107, Lm-5)](https://archive.org/details/nasamissionas5060000rile)
 - [NASA Saturn V Owners' Workshop Manual: 1967–1973 (Apollo 4 to Apollo 17 & Skylab)](https://www.amazon.de/NASA-Saturn-1967-1973-Apollo-Skylab/dp/0857338285/ref=sr_1_7?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=1IDZMV96PHOYP&dib=eyJ2IjoiMSJ9.ZBGK21OMtr-ToowGMq_ziHua6pJYOaCrhCCeOWuXOCt2ikPTXzHdkpBHu1-P6BWoXyPng9-E8Syy3-O-ehcZZBXSdBlHLRYM0EjU-q0Vw6WDuZhjBDQy9k1FP4fvzy36SJsF4gN3APivWTk2WbM3KZc-RQzKPyw8s2XbhsSJ1YtzpSe0Wh8OTW_uZ897crA2KsDljmfQf_E89XO-YZuKwXjXJBmt_cZrSuIxfVPgGSpaZ-2tE6OLTLBSdgXOjKKpDicU1YmsZhjGxNbLJ9X5dGsnQ33OsuVDYCxvsr_xWKo.nw1GZCJG9rQVwpeC7RG5RGMF1vsswLPp46XHcaTAuH8&dib_tag=se&keywords=saturn+v&qid=1752838835&sprefix=saturn+%2Caps%2C114&sr=8-7)

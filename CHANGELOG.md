@@ -2,6 +2,45 @@
 
 All notable changes to this project are in this file. The newest version is first.
 
+## [Unreleased]
+
+### Added
+
+- Abort, launch escape jettison and program alarm response: 3 operations, 3 functions and the functional requirements FLR-R113 to FLR-R115.
+- Mission reliability check: the Lunar Module duty time comes from the timeline, and the analysis compares the result with the reliability requirement.
+- `specificImpulseSeaLevel` for the F-1 engine.
+- New CoSMA units and quantities: gravitational parameter, ratio rate (`'%/h'`), `'kB/d'`, `'kg/d'`, and the function `exp`.
+- Source comments next to values that come from NASA SP-4029, the Apollo 11 Mission Report and other documents. Values without a source are marked as postulated placeholders.
+
+### Changed
+
+- The delta-v budget analysis has one calculation per burn with the real mass above the burning stage. It adds the first S-IVB burn and gives LOI and TEI separate margins.
+- The ascent requirement is the orbital velocity minus the Earth rotation gain plus the ascent losses (9221 m/s). The S-IC uses the mean of its sea-level and vacuum specific impulse. The ascent margin is about -9 m/s and the constraint of the analysis is false.
+- The S-IVB masses come from NASA SP-4029 (dry 12,024 kg, propellant 107,095 kg).
+- 22 mission times in the execution package use the Apollo 11 values.
+- The analyses use Apollo 11 objects as subjects. The mass roll-up binds `mass` in the assemblies.
+- The 11 mission requirements now refine a goal.
+- Requirement values: R003 (76 h), R068 (launch window of 4 h 22 min), R055 (33.0 MN), R058 (460 s), R063 (touchdown speeds), R051 (5.0 psi), R086 (0.6 s), CLR-R115 (1850 m/s). Texts: R004 (far-side passes), R007 (only the seismic package transmits data), R059 (temperature range and duration).
+- R060, R064, R068, R069 and R088 use quantities that fit their meaning (temperature difference, rates, speed).
+- Heat shield temperature 3033.15 K (was 2760 K). Propellant left at landing 349.27 kg (was 45 kg). Cabin state at hatch closure and two space suits at the start of the EVA.
+- Crew data in the execution snapshots is in sibling snapshots. This removes 10 lint warnings.
+- Renamed: `PressureSuiteAssembly` to `PressureGarmentAssembly`, `requiredCapabilites` to `requiredCapabilities`, `ProvideIndividualLifesupport` to `ProvideIndividualLifeSupport`, `atCSLMDocking` to `atCSMLMDocking`.
+
+### Fixed
+
+- `ln` had two inputs, `mu` had the type force, and the Euler number was not the number e. `lm` was not declared and resolved to the SI unit lumen.
+- About 35 false `satisfy` links in the specifications were re-pointed, widened or removed. Duplicate links were removed.
+- The `CrewStatus` flow in the function layer.
+- Wrong refinement links of 9 functional requirements, and `GuideAscentTrajectory` now refines `ExecuteLaunchSequence`.
+- Text damage, typos and wrong unit exactness for standard gravity.
+
+### Known issues
+
+- The model has 10 functional requirements without a `satisfy` link and 9 technical requirements without a satisfier.
+- 11 mission requirements have no functional requirement.
+- The delta-v for the landing and the approach speed at the Moon are postulated.
+- `docs/` and `diagrams/` are not yet regenerated. They use old names.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added
