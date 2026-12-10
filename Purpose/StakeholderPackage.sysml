@@ -10,13 +10,13 @@ package StakeholderPackage {
 	private import CoSMAPackage::*;
 	private import StakeholderNeedsPackage::*;
 
-	part def GovernmentAgency :> Stakeholder;
-	part def AerospaceCompany :> Stakeholder;
-	part def MissionControlPersonnel :> Stakeholder;
-	part def ScientificCommunity :> Stakeholder;
-	part def Public :> Stakeholder;
-	part def Media :> Stakeholder;
-	part def ForeignNation :> Stakeholder;
+	abstract part def GovernmentAgency :> Stakeholder;
+	abstract part def AerospaceCompany :> Stakeholder;
+	abstract part def MissionControlPersonnel :> Stakeholder;
+	abstract part def ScientificCommunity :> Stakeholder;
+	abstract part def Public :> Stakeholder;
+	abstract part def Media :> Stakeholder;
+	abstract part def ForeignNation :> Stakeholder;
 
 	part NASA : GovernmentAgency {
 		:> influenceLevel = StakeholderInfluenceLevel::high;

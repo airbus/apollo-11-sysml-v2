@@ -32,7 +32,8 @@ package MissionPhasesPackage {
 			then action loadConsumablesAndPropellants : LoadConsumablesAndPropellants;
 			then action transferCrewToVehicle : TransferCrewToVehicle;	
 			then done;
-		}
+		
+	}
 	}
 
 	state def LaunchPhase :> Phase {
@@ -42,7 +43,8 @@ package MissionPhasesPackage {
 			then action executeLaunchSequence : ExecuteLaunchSequence;
 			then action monitorAscentTrajectory : MonitorAscentTrajectory;
 			then done;
-		}
+		
+	}
 	}
 	state def TransLunarInjectionPhase :> Phase {
 		do action tliPhaseOperations {
@@ -50,7 +52,8 @@ package MissionPhasesPackage {
 			then action executeTLIBurn : ExecuteTLIBurn;
 			then action performTranspositionDockingExtraction : PerformTranspositionDockingExtraction;
 			then done;
-		}
+		
+	}
 	}
 	state def TransLunarCoastPhase :> Phase {
 		do action tlcPhaseOperations {
@@ -60,14 +63,16 @@ package MissionPhasesPackage {
 			then action communicateWithMissionControl : CommunicateWithMissionControl;
 			then action manageCrewRestPeriods : ManageCrewRestPeriods;
 			then done;
-		}
+		
+	}
 	}
 	state def LunarOrbitInsertionPhase :> Phase {
 		do action loiPhaseOperations {
 			first start;
 			then action executeLOIBurn : ExecuteLOIBurn;
 			then done;
-		}
+		
+	}
 	}
 	state def LunarOrbitOperationsDescentPreparationPhase :> Phase {
 		do action lunarOpsDescentPrepOperations {
@@ -76,7 +81,8 @@ package MissionPhasesPackage {
 			then action prepareLMforUndocking : PrepareLMforUndocking;
 			then action performLMUndocking : PerformLMUndocking;
 			then done;
-		}
+		
+	}
 	}
 	state def PoweredDescentPhase :> Phase {
 		do action poweredDescentOperations {
@@ -85,7 +91,8 @@ package MissionPhasesPackage {
 			then action monitorDescentTelemetry : MonitorDescentTelemetry;
 			then action performManualPiloting : PerformManualPiloting;
 			then done;
-		}
+		
+	}
 	}
 	state def LunarSurfaceOperationsPhase :> Phase {
 		do action lunarSurfaceOpsOperations {
@@ -98,7 +105,8 @@ package MissionPhasesPackage {
 			then action concludeEVA : ConcludeEVA;
 			then action manageLunarSurfaceRestPeriod : ManageLunarSurfaceRestPeriod;
 			then done;
-		}
+		
+	}
 	}
 	state def LunarAscentRendezvousPhase :> Phase {
 		do action lunarAscentRendezvousOperations {
@@ -109,14 +117,16 @@ package MissionPhasesPackage {
 			then action transferCrewAndSamples : TransferCrewAndSamples;
 			then action jettisonLM : JettisonLM;
 			then done;
-		}
+		
+	}
 	}
 	state def TransEarthInjectionPhase :> Phase {
 		do action teiPhaseOperations {
 			first start;
 			then action executeTEIBurn : ExecuteTEIBurn;
 			then done;
-		}
+		
+	}
 	}
 	state def TransEarthCoastPhase :> Phase {
 		do action tecPhaseOperations {
@@ -125,7 +135,8 @@ package MissionPhasesPackage {
 			then action communicateWithMissionControl : CommunicateWithMissionControl;
 			then action prepareCMforReentry : PrepareCMforReentry;
 			then done;
-		}
+		
+	}
 	}
 	state def ReentryLandingPhase :> Phase {
 		do action reentryLandingOperations {
@@ -135,7 +146,8 @@ package MissionPhasesPackage {
 			then action deployParachutes : DeployParachutes;
 			then action conductSplashdownOperations : ConductSplashdownOperations;
 			then done;
-		}
+		
+	}
 	}
 	state def RecoveryQuarantinePhase :> Phase {
 		do action recoveryQuarantineOperations {
@@ -144,11 +156,13 @@ package MissionPhasesPackage {
 			then action initiateQuarantineProcedures : InitiateQuarantineProcedures;
 			then action secureLunarSamples : SecureLunarSamples;
 			then done;
-		}
+		
+	}
 	}
 
 	// Special states
 	state def Initial;
 	state def MissionComplete;
+
 
 }

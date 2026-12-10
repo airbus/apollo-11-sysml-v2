@@ -9,6 +9,7 @@ package MissionPackage {
 
 	private import CoSMAPackage::*;
 	private import MissionPhasesPackage::*;
+	private import Views::*;
 	private import CapabilitiesPackage::*;
 	private import SystemPackage::*;
 	private import AstronautsPackage::*;
@@ -318,5 +319,11 @@ package MissionPackage {
 			end capa ::> toolDevelopment;
 			end goal ::> deploy;
 		} :> capabilityToGoals;
+	}
+
+	view Apollo11MissionPhasesView {
+		expose Apollo11Mission::apollo11Phases::*;
+		render asInterconnectionDiagram;
+		filter @SysML::StateUsage;
 	}
 }

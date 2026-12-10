@@ -11,6 +11,7 @@ package FunctionsPackage {
 	private import ScalarValues::*;
 	private import ModelingMetadata::*;
 	private import CoSMAPackage::*;
+	private import Views::*;
 
 	item def VehicleStatus { doc /* Represents the complete state of a vehicle system, including configuration, resources, and trajectory. */ }
 	item def CrewStatus { doc /* Represents the state of the crew, including health and readiness. */ }
@@ -256,7 +257,7 @@ package FunctionsPackage {
 		out proximalVehicle: VehicleStatus;
 		doc /* Fires RCS thrusters to execute the rendezvous plan and approach the target vehicle. */
 		#refinement dependency ExecuteRendezvousBurns to OperationsPackage::PerformRendezvousManeuvers;
-	}	
+	}
 	
 	action def ConnectSpacecraft :> Function {
 		in currentStatus: VehicleStatus;
@@ -345,6 +346,12 @@ package FunctionsPackage {
 		action outbound: ExecuteOutboundJourney;
 		action lunarOps: ConductLunarOperations;
 		action returnJourney: ExecuteReturnJourney;
+
+		view PerformLunarMissionView {
+			expose PerformLunarMission::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def ExecuteOutboundJourney :> Function {
@@ -357,6 +364,12 @@ package FunctionsPackage {
 		action tli: SetTranslunarCourse;
 		action coast: TraverseToMoon;
 		action loi: AchieveLunarOrbit;
+
+		view ExecuteOutboundJourneyView {
+			expose ExecuteOutboundJourney::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def ConductLunarOperations :> Function {
@@ -369,6 +382,12 @@ package FunctionsPackage {
 		action land: LandOnSurface;
 		action explore: ExploreLunarSurface;
 		action ascendAndDock: ReturnToOrbitAndDock;
+
+		view ConductLunarOperationsView {
+			expose ConductLunarOperations::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def ExecuteReturnJourney :> Function {
@@ -381,6 +400,12 @@ package FunctionsPackage {
 		action coast: TraverseToEarth;
 		action land: ReenterAndLand;
         action recover: RecoverCrewAndAssets;
+
+		view ExecuteReturnJourneyView {
+			expose ExecuteReturnJourney::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def PrepareForLaunch :> Function {
@@ -391,6 +416,12 @@ package FunctionsPackage {
 		doc /* Covers final ground preparations. Corresponds to the PrepareForMissionPhase. */
 		action load: PerformPropellantLoading;
 		action board: PerformCrewIngress;
+
+		view PrepareForLaunchView {
+			expose PrepareForLaunch::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def LaunchToOrbit :> Function {
@@ -404,6 +435,12 @@ package FunctionsPackage {
 		action guide: GuideAscentTrajectory;
 		action observe: ObserveAscentDataFromCockpit;
 		action analyze: AnalyzeLaunchTelemetryFromGround;
+
+		view LaunchToOrbitView {
+			expose LaunchToOrbit::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def SetTranslunarCourse :> Function {
@@ -415,6 +452,12 @@ package FunctionsPackage {
 		action reconfigure: MechanicallyLatchModules;
 		action burn: ProvideTranslunarInjectionThrust;
 		action control: ControlTranslunarInjectionBurn;
+
+		view SetTranslunarCourseView {
+			expose SetTranslunarCourse::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 	
 	action def TraverseToMoon :> Function {
@@ -428,6 +471,12 @@ package FunctionsPackage {
 		action comms: TransmitAndReceiveSpacecraftSignals;
 		action trackAndRelay: TrackAndRelayGroundSignals;
 		action rest: ManageCrewSchedules;
+
+		view TraverseToMoonView {
+			expose TraverseToMoon::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def AchieveLunarOrbit :> Function {
@@ -436,6 +485,12 @@ package FunctionsPackage {
 		doc /* Executes a propulsive maneuver for gravitational capture by the Moon. Corresponds to the LunarOrbitInsertionPhase. */
 		action burn: ProvideLunarOrbitInsertionThrust;
 		action control : ControlLunarOrbitInsertionBurn;
+
+		view AchieveLunarOrbitView {
+			expose AchieveLunarOrbit::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def PrepareForLanding :> Function {
@@ -446,6 +501,12 @@ package FunctionsPackage {
 		action checkout: PerformOrbitalSystemCheckouts;
 		action prep: PrepareLanderForSeparation;
 		action undock: SeparateLanderFromOrbiter;
+
+		view PrepareForLandingView {
+			expose PrepareForLanding::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def LandOnSurface :> Function {
@@ -455,6 +516,12 @@ package FunctionsPackage {
 		action burn: ExecuteDescentBurn;
 		action monitor: MonitorDescent;
 		action pilot: ManuallyPilotLander;
+
+		view LandOnSurfaceView {
+			expose LandOnSurface::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def ExploreLunarSurface :> Function {
@@ -470,6 +537,12 @@ package FunctionsPackage {
 		action deploy: DeploySurfaceExperiments;
 		action conclude: CompleteExtravehicularActivity;
 		action rest: ConductSurfaceRestPeriod;
+
+		view ExploreLunarSurfaceView {
+			expose ExploreLunarSurface::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def ReturnToOrbitAndDock :> Function {
@@ -484,6 +557,12 @@ package FunctionsPackage {
 		action dock: ConnectSpacecraft;
 		action transfer: TransferCrewAndMaterials;
 		action jettison: DiscardAscentStage;
+
+		view ReturnToOrbitAndDockView {
+			expose ReturnToOrbitAndDock::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def SetTransearthCourse :> Function {
@@ -491,6 +570,12 @@ package FunctionsPackage {
 		out vehicleOnTransearthTrajectory: VehicleStatus;
 		doc /* Executes a propulsive maneuver to leave lunar orbit and begin the journey to Earth. Corresponds to the TransEarthInjectionPhase. */
 		action burn: ExecuteTransearthBurn;
+
+		view SetTransearthCourseView {
+			expose SetTransearthCourse::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def TraverseToEarth :> Function {
@@ -502,6 +587,12 @@ package FunctionsPackage {
 		action transmitAndReceive: TransmitAndReceiveSpacecraftSignals;
 		action trackAndRelay: TrackAndRelayGroundSignals;
 		action prep: PrepareVehicleForReentry;
+
+		view TraverseToEarthView {
+			expose TraverseToEarth::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def ReenterAndLand :> Function {
@@ -512,6 +603,12 @@ package FunctionsPackage {
 		action guide: GuideAtmosphericEntry;
 		action deploy: DeployDecelerators;
 		action splashdown: PerformSplashdown;
+
+		view ReenterAndLandView {
+			expose ReenterAndLand::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
 
 	action def RecoverCrewAndAssets :> Function {
@@ -523,5 +620,12 @@ package FunctionsPackage {
 		action retrieve: RetrieveVehicleAndCrew;
 		action quarantine: ExecuteQuarantine;
 		action secure: SecureReturnedSamples;
+
+		view RecoverCrewAndAssetsView {
+			expose RecoverCrewAndAssets::*;
+			render asInterconnectionDiagram;
+			filter @SysML::ActionUsage;
+		}
 	}
-}
+
+	}

@@ -9,6 +9,7 @@ package LogicalComponentsPackage {
 
 	private import CoSMAPackage::*;
 	private import FunctionsPackage::*;
+	private import Views::*;
 
 	part def LaunchSystem :> LogicalComponent {
 		doc /* This system's sole purpose is to propel the payload from Earth's surface onto a precise path to the Moon. It is responsible for all functions related to ascent and injection into a translunar trajectory. */
@@ -85,5 +86,11 @@ package LogicalComponentsPackage {
 		perform action connectSpacecraft : ConnectSpacecraft;
 		perform action transferCrewAndMaterials : TransferCrewAndMaterials;
 		perform action prepareVehicleForReentry : PrepareVehicleForReentry;
+	}
+
+	view LogicalComponentsView {
+		expose LogicalComponentsPackage::*;
+		render asInterconnectionDiagram;
+		filter @SysML::PartDefinition;
 	}
 }
