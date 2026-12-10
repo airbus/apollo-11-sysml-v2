@@ -29,7 +29,26 @@ library package CoSMAQuantitiesAndUnitsPackage {
 		}
 	}
 
-	attribute <'m³⋅s⁻²'> 'metre to the power 3 second to the power minus 2' : SimpleUnit;
+	attribute def GravitationalParameterUnit :> DerivedUnit {
+		private attribute lengthPF: QuantityPowerFactor[1] { :>> quantity = isq.L; :>> exponent = 3; }
+		private attribute durationPF: QuantityPowerFactor[1] { :>> quantity = isq.T; :>> exponent = -2; }
+		attribute :>> quantityDimension { :>> quantityPowerFactors = (lengthPF, durationPF); }
+	}
+
+	attribute def GravitationalParameterValue :> ScalarQuantityValue {
+		doc
+		/*
+		* application domain: celestial mechanics
+		* name: Standard gravitational parameter
+		* measurement unit(s): m^3*s^-2
+		* tensor order: 0
+		*/
+		attribute :>> num: Real;
+		attribute :>> mRef: GravitationalParameterUnit[1];
+	}
+
+	attribute gravitationalParameter: GravitationalParameterValue[*] nonunique :> scalarQuantities;
+	attribute <'m³⋅s⁻²'> 'metre to the power 3 second to the power minus 2' : GravitationalParameterUnit = m^3*s^-2;
 
 	attribute <kN> kilonewton : ForceUnit { :>> unitConversion: ConversionByPrefix { :>> prefix = kilo; :>> referenceUnit = N; } }
 	attribute <kPa> kilopascal : PressureUnit { :>> unitConversion: ConversionByPrefix { :>> prefix = kilo; :>> referenceUnit = Pa; } }
@@ -76,5 +95,6 @@ library package CoSMAQuantitiesAndUnitsPackage {
 	attribute SpecificImpulse: SpecificImpulseValue[1]; 
 	attribute specificImpulse: SpecificImpulseValue[*] nonunique :> scalarQuantities;    
 
-	calc <ln> naturalLogarithm { in x: DataValue[1]; in y: DataValue[1]; return : DataValue[1]; }
+	calc <ln> naturalLogarithm { in x: DataValue[1]; return : DataValue[1]; }
+	calc <exp> exponential { in x: DataValue[1]; return : DataValue[1]; }
 }
