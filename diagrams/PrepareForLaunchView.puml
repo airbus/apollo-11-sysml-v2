@@ -19,10 +19,15 @@ rec usage "load" as E7  <<(T,blue) action>> {
 rec usage "board" as E8  <<(T,blue) action>> {
 }
 
+rec usage "^subfunctions" as E9  <<(T,blue) action>> {
+}
+
 }
 
 note as E6
 Covers final ground preparations. Corresponds to the PrepareForMissionPhase.
 end note 
 E6 .. E1 
+E7 --|> E9 
+E8 --|> E9 
 @enduml

@@ -1,0 +1,27 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "LaunchEscapeSystemStates" as E1  <<(T,blue) state  def>> {
+rec usage "Armed" as E3  <<(T,blue) state>> {
+}
+
+rec usage "Jettisoned" as E4  <<(T,blue) state>> {
+desc "Jettisoned" as E4  : **entry** jettisonTower
+}
+
+[*] --> E3 
+}
+
+note as E2
+Supports CLR-R011 (LES jettison capability). The state Armed lasts from the launch to the tower jettison. The abort function (launch escape motor) is not modeled.
+end note 
+E2 .. E1 
+E3  --> E4 : JettisonCommand <b>via</b>null 
+@enduml

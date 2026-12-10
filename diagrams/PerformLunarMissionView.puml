@@ -24,10 +24,16 @@ rec usage "lunarOps" as E8  <<(T,blue) action>> {
 rec usage "returnJourney" as E9  <<(T,blue) action>> {
 }
 
+rec usage "^subfunctions" as E10  <<(T,blue) action>> {
+}
+
 }
 
 note as E6
 The top-level function to transport a human crew to the lunar surface, enable exploration, and return them safely to Earth.
 end note 
 E6 .. E1 
+E7 --|> E10 
+E8 --|> E10 
+E9 --|> E10 
 @enduml

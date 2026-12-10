@@ -1,0 +1,62 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "SIVBStates" as E1  <<(T,blue) state  def>> {
+rec usage "Idle" as E3  <<(T,blue) state>> {
+}
+
+rec usage "FirstBurn" as E4  <<(T,blue) state>> {
+desc "FirstBurn" as E4  : **entry** startFirstBurn
+}
+
+rec usage "Coast" as E5  <<(T,blue) state>> {
+desc "Coast" as E5  : **entry** cutFirstBurn
+}
+
+rec usage "RestartPrep" as E6  <<(T,blue) state>> {
+desc "RestartPrep" as E6  : **entry** startRestartPreparation
+}
+
+rec usage "Chilldown" as E7  <<(T,blue) state>> {
+desc "Chilldown" as E7  : **entry** startChilldown
+}
+
+rec usage "Ullage" as E8  <<(T,blue) state>> {
+desc "Ullage" as E8  : **entry** startUllage
+}
+
+rec usage "TLIBurn" as E9  <<(T,blue) state>> {
+desc "TLIBurn" as E9  : **entry** startTLIBurn
+}
+
+rec usage "Safed" as E10  <<(T,blue) state>> {
+desc "Safed" as E10  : **entry** cutTLIBurn
+}
+
+rec usage "SpacecraftReleased" as E11  <<(T,blue) state>> {
+desc "SpacecraftReleased" as E11  : **entry** releaseSpacecraft
+}
+
+[*] --> E3 
+}
+
+note as E2
+Supports CLR-R007 (S-IVB restart capability in zero gravity). The state SpacecraftReleased follows the extraction of the docked spacecraft (the S-IVB evasive maneuver and the propellant dump are not modeled). Commands come from the sequencer through controlPort. The state Chilldown is the chilldown of the engine feed lines before the restart. The state Ullage is the settling burn of the APS ullage engines before the restart.
+end note 
+E2 .. E1 
+E3  --> E4 : IgniteCommand <b>via</b>null 
+E4  --> E5 : CutoffCommand <b>via</b>null 
+E5  --> E6 : RestartCommand <b>via</b>null 
+E6  --> E7 : ChilldownCommand <b>via</b>null 
+E7  --> E8 : UllageCommand <b>via</b>null 
+E8  --> E9 : IgniteCommand <b>via</b>null 
+E9  --> E10 : CutoffCommand <b>via</b>null 
+E10  --> E11 : ExtractCommand <b>via</b>null 
+@enduml

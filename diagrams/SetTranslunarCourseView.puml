@@ -11,25 +11,47 @@ skinparam rectangle {
 rec def "SetTranslunarCourse" as E1  <<(T,blue) action  def>> {
 portin "vehicleInEarthOrbit" as E2  
 portout "vehicleOnTranslunarTrajectory" as E3  
-rec usage "executeTransposition" as E5  <<(T,blue) action>> {
+rec usage "checkReadiness" as E5  <<(T,blue) action>> {
 }
 
-rec usage "provideAttitudeControlAndThrust" as E6  <<(T,blue) action>> {
+rec usage "burn" as E6  <<(T,blue) action>> {
 }
 
-rec usage "reconfigure" as E7  <<(T,blue) action>> {
+rec usage "control" as E7  <<(T,blue) action>> {
 }
 
-rec usage "burn" as E8  <<(T,blue) action>> {
+rec usage "executeTransposition" as E8  <<(T,blue) action>> {
 }
 
-rec usage "control" as E9  <<(T,blue) action>> {
+rec usage "provideAttitudeControlAndThrust" as E9  <<(T,blue) action>> {
+}
+
+rec usage "dock" as E10  <<(T,blue) action>> {
+}
+
+rec usage "extractLander" as E11  <<(T,blue) action>> {
+portout "^extractedStatus" as E12  
+}
+
+rec usage "disposeStage" as E13  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E14  <<(T,blue) action>> {
 }
 
 }
 
 note as E4
-Executes a propulsive maneuver to leave Earth orbit and reconfigure the vehicle. Corresponds to the TransLunarInjectionPhase.
+Checks the vehicle in Earth parking orbit, then executes a propulsive maneuver to leave Earth orbit and reconfigure the vehicle. The reconfiguration ends with the extraction of the Lunar Module and the disposal of the S-IVB stage. Corresponds to the TransLunarInjectionPhase.
 end note 
 E4 .. E1 
+E5 --|> E14 
+E6 --|> E14 
+E7 --|> E14 
+E8 --|> E14 
+E9 --|> E14 
+E10 --|> E14 
+E11 --|> E14 
+E13 --|> E14 
+E3 -[thickness=5]- E12 : =
 @enduml

@@ -11,19 +11,40 @@ skinparam rectangle {
 rec def "TraverseToEarth" as E1  <<(T,blue) action  def>> {
 portin "vehicleOnTransearthTrajectory" as E2  
 portout "reentryReadyVehicle" as E3  
-rec usage "monitorSystems" as E5  <<(T,blue) action>> {
+rec usage "navigate" as E5  <<(T,blue) action>> {
 }
 
-rec usage "monitorTelemetry" as E6  <<(T,blue) action>> {
+rec usage "calculate" as E6  <<(T,blue) action>> {
 }
 
-rec usage "transmitAndReceive" as E7  <<(T,blue) action>> {
+rec usage "correct" as E7  <<(T,blue) action>> {
 }
 
-rec usage "trackAndRelay" as E8  <<(T,blue) action>> {
+rec usage "controlCabin" as E8  <<(T,blue) action>> {
 }
 
-rec usage "prep" as E9  <<(T,blue) action>> {
+rec usage "providePower" as E9  <<(T,blue) action>> {
+}
+
+rec usage "controlThermal" as E10  <<(T,blue) action>> {
+}
+
+rec usage "monitorSystems" as E11  <<(T,blue) action>> {
+}
+
+rec usage "monitorTelemetry" as E12  <<(T,blue) action>> {
+}
+
+rec usage "transmitAndReceive" as E13  <<(T,blue) action>> {
+}
+
+rec usage "trackAndRelay" as E14  <<(T,blue) action>> {
+}
+
+rec usage "prep" as E15  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E16  <<(T,blue) action>> {
 }
 
 }
@@ -32,4 +53,15 @@ note as E4
 Navigates the vehicle to Earth and prepares for reentry. Corresponds to the TransEarthCoastPhase.
 end note 
 E4 .. E1 
+E5 --|> E16 
+E6 --|> E16 
+E7 --|> E16 
+E8 --|> E16 
+E9 --|> E16 
+E10 --|> E16 
+E11 --|> E16 
+E12 --|> E16 
+E13 --|> E16 
+E14 --|> E16 
+E15 --|> E16 
 @enduml

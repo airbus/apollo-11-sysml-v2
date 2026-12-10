@@ -1,0 +1,207 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "LaunchSequencerStates" as E1  <<(T,blue) state  def>> {
+rec usage "IgnitionSequence" as E3  <<(T,blue) state>> {
+desc "IgnitionSequence" as E3  : **entry** sendIgnite
+}
+
+rec usage "TowerClearance" as E5  <<(T,blue) state>> {
+desc "TowerClearance" as E5  : **entry** sendRelease
+}
+
+rec usage "FirstStageBoost" as E7  <<(T,blue) state>> {
+desc "FirstStageBoost" as E7  : **entry** markTowerCleared
+}
+
+rec usage "SICCenterEngineCutoff" as E9  <<(T,blue) state>> {
+desc "SICCenterEngineCutoff" as E9  : **entry** sendCenterCutoff
+}
+
+rec usage "SICOutboardEngineCutoff" as E11  <<(T,blue) state>> {
+desc "SICOutboardEngineCutoff" as E11  : **entry** sendOutboardCutoff
+}
+
+rec usage "FirstStaging" as E13  <<(T,blue) state>> {
+desc "FirstStaging" as E13  : **entry** sendSeparateS1
+}
+
+rec usage "SecondStageIgnition" as E15  <<(T,blue) state>> {
+desc "SecondStageIgnition" as E15  : **entry** sendIgniteS2
+}
+
+rec usage "TowerJettison" as E17  <<(T,blue) state>> {
+desc "TowerJettison" as E17  : **entry** sendJettison
+}
+
+rec usage "SIICenterEngineCutoff" as E19  <<(T,blue) state>> {
+desc "SIICenterEngineCutoff" as E19  : **entry** sendCenterCutoffS2
+}
+
+rec usage "SIIOutboardEngineCutoff" as E21  <<(T,blue) state>> {
+desc "SIIOutboardEngineCutoff" as E21  : **entry** sendOutboardCutoffS2
+}
+
+rec usage "SecondStaging" as E23  <<(T,blue) state>> {
+desc "SecondStaging" as E23  : **entry** sendSeparateS2
+}
+
+rec usage "SIVBFirstBurn" as E25  <<(T,blue) state>> {
+desc "SIVBFirstBurn" as E25  : **entry** sendIgniteS3
+}
+
+rec usage "ParkingOrbitCoast" as E27  <<(T,blue) state>> {
+desc "ParkingOrbitCoast" as E27  : **entry** sendCutoffS3
+}
+
+rec usage "RestartPreparation" as E29  <<(T,blue) state>> {
+desc "RestartPreparation" as E29  : **entry** sendRestart
+}
+
+rec usage "PropellantChilldown" as E31  <<(T,blue) state>> {
+desc "PropellantChilldown" as E31  : **entry** sendChilldown
+}
+
+rec usage "UllageBurn" as E33  <<(T,blue) state>> {
+desc "UllageBurn" as E33  : **entry** sendUllage
+}
+
+rec usage "TLIBurn" as E35  <<(T,blue) state>> {
+desc "TLIBurn" as E35  : **entry** sendIgniteTLI
+}
+
+rec usage "TLIComplete" as E37  <<(T,blue) state>> {
+desc "TLIComplete" as E37  : **entry** sendCutoffTLI
+}
+
+rec usage "CSMSeparation" as E39  <<(T,blue) state>> {
+desc "CSMSeparation" as E39  : **entry** sendTranspose
+}
+
+rec usage "CSMLMDocking" as E41  <<(T,blue) state>> {
+desc "CSMLMDocking" as E41  : **entry** sendDock
+}
+
+rec usage "SpacecraftExtraction" as E43  <<(T,blue) state>> {
+desc "SpacecraftExtraction" as E43  : **entry** sendExtract
+}
+
+[*] --> E3 
+}
+
+note as E2
+The launch sequence from the S-IC ignition command to the extraction of the spacecraft from the S-IVB. One state for each interval between two events. On entry, each state sends the command of the event that starts the interval. Each delay is the difference of two GET values (seconds). The sum of the delays is 15428.0 s = 15419.1 s - (-8.9 s). Supports CLR-R009 (IU command authority) and FLR-R007 (first stage thrust initiation). The S-IC ignition is a ground command (A12 line 14433). The sequencer sends it in place of the ground sequence, because the model has no port between the ground and a stage.
+end note 
+note as E4
+GET -8.9 s. Source: SBS lines 1991 and 3679, A12 line 14433. S-IC ignition command.
+end note 
+note as E6
+GET 0 s. Source: Execution snapshot atT0 (CH line 17195 gives 0.6 s from range zero). Liftoff: the hold-down arms release.
+end note 
+note as E8
+GET 10 s. Source: A12 line 2719 (tower clearance at +10 seconds). Control passes to Houston. No stage command.
+end note 
+note as E10
+GET 135.2 s. Source: SBS lines 2736 and 4189 (center engine cutoff, +2m 15.2s), SBS line 396 (T+2m 15s).
+end note 
+note as E12
+GET 161.7 s. Source: CH lines 17196 and 17198 (S-IC outboard engine cutoff, 00:02:41.7). The execution snapshot atSICSeparation gives 162 s (rounded).
+end note 
+note as E14
+GET 162.3 s. Source: SBS lines 2485 and 2505 (S-IC/S-II separation command, +2m 42.3s).
+end note 
+note as E16
+GET 163.0 s. Source: Execution snapshot atSIIIgnition, CH line 17197 (S-II engine ignition command, 00:02:43.0).
+end note 
+note as E18
+GET 197.9 s. Source: Execution snapshot atLaunchEscapeTowerJettison, CH line 17198 (00:03:17.9).
+end note 
+note as E20
+GET 460.6 s. Source: SBS line 2679 (+7m 40.6s, S-II center engine cutoff).
+end note 
+note as E22
+GET 548.3 s. Source: CH lines 17199 and 17201 (S-II engine cutoff, 00:09:08.3).
+end note 
+note as E24
+GET 549 s. Source: Execution snapshot atSIISeparation, SBS lines 2840 and 2890-2896 (+9m 9s, S-II/S-IVB separation command).
+end note 
+note as E26
+GET 552.2 s. Source: CH lines 17200 and 17202 (S-IVB engine ignition command, 00:09:12.2).
+end note 
+note as E28
+GET 699.3 s. Source: Execution snapshot atParkingOrbitInsertion, CH line 17201 (S-IVB engine cutoff, 00:11:39.3).
+end note 
+note as E30
+GET 9278.2 s (2h 34m 38.2s). Source: SBS line 3155 (begin S-IVB restart preparations, start of Time Base 6).
+end note 
+note as E32
+GET 9527.2 s (2h 38m 47.2s). Source: SBS line 3205 (LOX chilldown pump on).
+end note 
+note as E34
+GET 9774.5 s (2h 42m 54.5s). Source: SBS line 3221 (APS ullage engine ignition command).
+end note 
+note as E36
+GET 9856.2 s (2h 44m 16.2s). Source: Execution snapshot atTLI, SBS line 3272 (S-IVB second ignition), CH line 17202.
+end note 
+note as E38
+GET 10203.1 s (2h 50m 3.1s). Source: Execution snapshot atTLIComplete, SBS line 3300 (S-IVB second cutoff command).
+end note 
+note as E40
+GET 11824.6 s (3h 17m 4.6s). Source: Execution snapshot atCSMSeparation (Chariots for Apollo, event table). The CSM separates from the S-IVB and the SLA panels, turns around and flies to the LM. The panels jettison before the separation. The model does not have this step.
+end note 
+note as E42
+GET 12243.1 s (3h 24m 3.1s). Source: Execution snapshot atCSMLMDocking (Chariots for Apollo, event table, first docking). Soft dock.
+end note 
+note as E44
+GET 15419.1 s (4h 16m 59.1s). Source: Execution snapshot atExtractionComplete (Chariots for Apollo, event table, spacecraft ejection). Final state.
+end note 
+E2 .. E1 
+E4 .. E3 
+E6 .. E5 
+E8 .. E7 
+E10 .. E9 
+E12 .. E11 
+E14 .. E13 
+E16 .. E15 
+E18 .. E17 
+E20 .. E19 
+E22 .. E21 
+E24 .. E23 
+E26 .. E25 
+E28 .. E27 
+E30 .. E29 
+E32 .. E31 
+E34 .. E33 
+E36 .. E35 
+E38 .. E37 
+E40 .. E39 
+E42 .. E41 
+E44 .. E43 
+E3  --> E5 
+E5  --> E7 
+E7  --> E9 
+E9  --> E11 
+E11  --> E13 
+E13  --> E15 
+E15  --> E17 
+E17  --> E19 
+E19  --> E21 
+E21  --> E23 
+E23  --> E25 
+E25  --> E27 
+E27  --> E29 
+E29  --> E31 
+E31  --> E33 
+E33  --> E35 
+E35  --> E37 
+E37  --> E39 
+E39  --> E41 
+E41  --> E43 
+@enduml

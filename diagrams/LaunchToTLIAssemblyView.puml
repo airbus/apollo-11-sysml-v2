@@ -1,0 +1,68 @@
+@startuml
+skinparam titleBorderThickness 2
+skinparam titleBorderColor red
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "LaunchToTLIAssembly" as E1  <<(T,blue) part  def>> {
+rec usage "instrumentUnit: InstrumentUnitBehavior" as E3 {
+portout "^stage1ControlPort: ControlPort  " as E4  <<(T,blue) port>> 
+portout "^spacecraftControlPort: ControlPort  " as E6  <<(T,blue) port>> 
+portout "^stage3ControlPort: ControlPort  " as E7  <<(T,blue) port>> 
+portout "^stage2ControlPort: ControlPort  " as E8  <<(T,blue) port>> 
+portout "^towerJettisonPort: ControlPort  " as E10  <<(T,blue) port>> 
+}
+rec usage "stage1: SICStageBehavior" as E11 {
+portin "^controlPort: ~ControlPort  " as E13  <<(T,blue) port>> 
+}
+rec usage "stage2: SIIStageBehavior" as E14 {
+portin "^controlPort: ~ControlPort  " as E15  <<(T,blue) port>> 
+}
+rec usage "stage3: SIVBStageBehavior" as E16 {
+portin "^controlPort: ~ControlPort  " as E17  <<(T,blue) port>> 
+}
+rec usage "launchEscapeSystem: LaunchEscapeSystemBehavior" as E18 {
+portin "^cmInterfacePort: ~LaunchEscapeSystemPort  " as E19  <<(T,blue) port>> 
+}
+rec usage "commandServiceModule: CommandServiceModuleBehavior" as E20 {
+portin "^transpositionPort: ControlPort  " as E22  <<(T,blue) port>> 
+}
+rec usage "descentStage: DescentStageBehavior" as E23 {
+}
+}
+note as E2
+The assembly of the launch sequence: the launch vehicle stages, the instrument unit, the launch escape system and the Command and Service Module, with the control connections of SaturnV. It is not part of the system model and has no mass.
+end note 
+note as E5
+A shortcut for the crew. The crew flies the transposition and the docking. The model has no crew behavior, so the sequencer sends the commands to the Command and Service Module.
+end note 
+note as E9
+A shortcut for the crew. The crew starts the tower jettison. The model has no crew behavior, so the sequencer sends the command to the launch escape system.
+end note 
+note as E12
+The IU commands the cutoff and the separation of this stage. The ignition is a ground sequence (A12 line 14433).
+end note 
+note as E21
+Rides to TLI. Its transposition machine runs after TLI.
+end note 
+note as E24
+Rides to TLI in the spacecraft adapter. Its machine stays in Off.
+end note 
+E2 .. E1 
+E5 .. E6 
+E9 .. E10 
+E12 .. E13 
+E21 .. E20 
+E24 .. E23 
+E4 -[thickness=3]- E13 
+E8 -[thickness=3]- E15 
+E7 -[thickness=3]- E17 
+E10 -[thickness=3]- E19 
+E6 -[thickness=3]- E22 
+@enduml

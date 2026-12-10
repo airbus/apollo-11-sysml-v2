@@ -15,25 +15,43 @@ portout "deployedScience" as E4
 rec usage "postLand" as E6  <<(T,blue) action>> {
 }
 
-rec usage "prepEva" as E7  <<(T,blue) action>> {
+rec usage "alignPlatform" as E7  <<(T,blue) action>> {
 }
 
-rec usage "provideIndividualLifesupport" as E8  <<(T,blue) action>> {
+rec usage "controlCabin" as E8  <<(T,blue) action>> {
 }
 
-rec usage "eva" as E9  <<(T,blue) action>> {
+rec usage "providePower" as E9  <<(T,blue) action>> {
 }
 
-rec usage "collect" as E10  <<(T,blue) action>> {
+rec usage "controlThermal" as E10  <<(T,blue) action>> {
 }
 
-rec usage "deploy" as E11  <<(T,blue) action>> {
+rec usage "prepEva" as E11  <<(T,blue) action>> {
 }
 
-rec usage "conclude" as E12  <<(T,blue) action>> {
+rec usage "provideIndividualLifeSupport" as E12  <<(T,blue) action>> {
 }
 
-rec usage "rest" as E13  <<(T,blue) action>> {
+rec usage "eva" as E13  <<(T,blue) action>> {
+}
+
+rec usage "collect" as E14  <<(T,blue) action>> {
+}
+
+rec usage "deploy" as E15  <<(T,blue) action>> {
+}
+
+rec usage "returnData" as E16  <<(T,blue) action>> {
+}
+
+rec usage "conclude" as E17  <<(T,blue) action>> {
+}
+
+rec usage "rest" as E18  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E19  <<(T,blue) action>> {
 }
 
 }
@@ -42,4 +60,17 @@ note as E5
 Conducts all planned extravehicular activities on the Moon. Corresponds to the LunarSurfaceOperationsPhase.
 end note 
 E5 .. E1 
+E6 --|> E19 
+E7 --|> E19 
+E8 --|> E19 
+E9 --|> E19 
+E10 --|> E19 
+E11 --|> E19 
+E12 --|> E19 
+E13 --|> E19 
+E14 --|> E19 
+E15 --|> E19 
+E16 --|> E19 
+E17 --|> E19 
+E18 --|> E19 
 @enduml

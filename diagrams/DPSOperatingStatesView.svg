@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="662px" preserveAspectRatio="none" style="width:463px;height:662px;" version="1.1" viewBox="0 0 463 662" width="463px" zoomAndPan="magnify"><defs><filter height="300%" id="fe2k5pob84ke0" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#fe2k5pob84ke0)" height="529" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="286" x="158.5" y="114"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="286" x="158.5" y="114"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="63" x="270" y="131.457">«state  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="114" x="244.5" y="146.5508">DPSOperatingStates</text><ellipse cx="275.5" cy="186" fill="#000000" filter="url(#fe2k5pob84ke0)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><g id="E1.E3"><rect fill="#F8F8F8" filter="url(#fe2k5pob84ke0)" height="45.1875" id="E3" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="250.5" y="213"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="255.5" y="230.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="15" x="268" y="245.5508">Off</text></g><g id="E1.E4"><rect fill="#F8F8F8" filter="url(#fe2k5pob84ke0)" height="45.1875" id="E4" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="51" x="250" y="292"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="255.5" y="309.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="40" x="255.5" y="324.5508">Ignition</text></g><g id="E1.E5"><rect fill="#F8F8F8" filter="url(#fe2k5pob84ke0)" height="45.1875" id="E5" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="66" x="242.5" y="354"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="255.5" y="371.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="55" x="248" y="386.5508">Throttle10</text></g><g id="E1.E6"><rect fill="#F8F8F8" filter="url(#fe2k5pob84ke0)" height="45.1875" id="E6" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="89" x="231" y="433"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="255.5" y="450.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="78" x="236.5" y="465.5508">ThrottleRange</text></g><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#fe2k5pob84ke0)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="66" x="190.5" y="495"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="203.5" y="512.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="55" x="196" y="527.5508">FullThrust</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#fe2k5pob84ke0)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="250.5" y="574"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="255.5" y="591.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="32" x="259.5" y="606.5508">Cutoff</text></g><path d="M6,6 L6,81.4063 L327,81.4063 L327,16 L317,6 L6,6 " fill="#ECECEC" filter="url(#fe2k5pob84ke0)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M317,6 L317,16 L327,16 L317,6 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="295" x="12" y="24.4951">Supports CLR-R057 (DPS throttling range, 10 to 10</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="291" x="12" y="40.8467">0 percent). The throttle advance from 10 percent to</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="300" x="12" y="57.1982">maximum thrust took 26 seconds. Source: CH lines</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="78" x="12" y="73.5498">16529-16535.</text><!--MD5=[36dc070c46d4dab68f3073988eb72811]
+link *start*E1 to E3--><path d="M275.5,196.16 C275.5,199.49 275.5,203.46 275.5,207.55 " fill="none" id="*start*E1-&gt;E3" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="275.5,212.77,279.5,203.77,275.5,207.77,271.5,203.77,275.5,212.77" style="stroke: #383838; stroke-width: 1.0;"/><!--MD5=[f23a504beb17692cf1ec401fb4a5a911]
+link E2 to E1--><path d="M166.5,81.05 C166.5,86.1725 166.5,91.6083 166.5,97.2027 C166.5,99.9999 166.5,102.8367 166.5,105.6939 C166.5,107.1225 166.5,108.5561 166.5,109.9925 C166.5,110.7106 166.5,111.4295 166.5,112.1487 C166.5,112.5083 166.5,112.8679 166.5,113.2277 C166.5,113.4076 166.5,113.5874 166.5,113.7673 " fill="none" id="E2-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[af87c684e3b0d8be13c1a698a818ef1e]
+link E3 to E4--><path d="M275.5,258.36 C275.5,267.21 275.5,277.52 275.5,286.81 " fill="none" id="E3-&gt;E4" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="275.5,291.85,279.5,282.85,275.5,286.85,271.5,282.85,275.5,291.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="90" x="276.5" y="280.4951">IgniteCommand</text><!--MD5=[1b7591eae5389033d8d09a9d6721a717]
+link E4 to E5--><path d="M275.5,337.16 C275.5,340.85 275.5,344.73 275.5,348.54 " fill="none" id="E4-&gt;E5" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="275.5,353.67,279.5,344.67,275.5,348.67,271.5,344.67,275.5,353.67" style="stroke: #383838; stroke-width: 1.0;"/><!--MD5=[9120cf2e5df3bff93db8f754bbbc09b4]
+link E5 to E6--><path d="M275.5,399.36 C275.5,408.21 275.5,418.52 275.5,427.81 " fill="none" id="E5-&gt;E6" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="275.5,432.85,279.5,423.85,275.5,427.85,271.5,423.85,275.5,432.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="102" x="276.5" y="421.4951">ThrottleCommand</text><!--MD5=[02c70b7c851c11e3980e4e90450dc5dd]
+link E6 to E7--><path d="M256.73,478.16 C253.16,482.27 249.4,486.61 245.74,490.83 " fill="none" id="E6-&gt;E7" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="242.42,494.67,251.3401,490.4949,245.6974,490.8939,245.2984,485.2511,242.42,494.67" style="stroke: #383838; stroke-width: 1.0;"/><!--MD5=[79bc8f324ef4d02c541433f2e6e513c3]
+link E7 to E8--><path d="M219.01,540.05 C218.32,548.65 219.02,558.3 223.5,566 C228.48,574.55 236.96,580.83 245.65,585.33 " fill="none" id="E7-&gt;E8" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="250.48,587.66,244.1127,580.1462,245.9769,585.4871,240.636,587.3512,250.48,587.66" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="92" x="224.5" y="562.4951">CutoffCommand</text><!--MD5=[0a839d0f80c2d72d4b9b307f046d0de8]
+link E6 to E8--><path d="M290.14,478.31 C301.2,496.17 315.47,522.57 321.5,548 C323.35,555.78 325.34,558.98 321.5,566 C317.8,572.76 311.82,578.21 305.37,582.48 " fill="none" id="E6-&gt;E8" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="300.86,585.26,310.6225,583.9589,305.1207,582.6435,306.4361,577.1417,300.86,585.26" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="92" x="319.5" y="522.9951">CutoffCommand</text><!--MD5=[39c8108f0c82500491558b0f46b5f5cb]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "DPSOperatingStates" as E1  <<(T,blue) state  def>> {
+rec usage "Off" as E3  <<(T,blue) state>> {
+}
+
+rec usage "Ignition" as E4  <<(T,blue) state>> {
+}
+
+rec usage "Throttle10" as E5  <<(T,blue) state>> {
+}
+
+rec usage "ThrottleRange" as E6  <<(T,blue) state>> {
+}
+
+rec usage "FullThrust" as E7  <<(T,blue) state>> {
+}
+
+rec usage "Cutoff" as E8  <<(T,blue) state>> {
+}
+
+[*] - -> E3 
+}
+
+note as E2
+Supports CLR-R057 (DPS throttling range, 10 to 100 percent). The throttle advance from 10 percent to maximum thrust took 26 seconds. Source: CH lines 16529-16535.
+end note 
+E2 .. E1 
+E3  - -> E4 : IgniteCommand 
+E4  - -> E5 
+E5  - -> E6 : ThrottleCommand 
+E6  - -> E7 
+E7  - -> E8 : CutoffCommand 
+E6  - -> E8 : CutoffCommand 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

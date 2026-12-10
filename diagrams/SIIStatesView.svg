@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="697px" preserveAspectRatio="none" style="width:427px;height:697px;" version="1.1" viewBox="0 0 427 697" width="427px" zoomAndPan="magnify"><defs><filter height="300%" id="f1gvywn6ivfwhh" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#f1gvywn6ivfwhh)" height="564" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="247" x="157" y="114"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="247" x="157" y="114"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="63" x="249" y="131.457">«state  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="256" y="146.5508">SIIStates</text><ellipse cx="245" cy="186" fill="#000000" filter="url(#f1gvywn6ivfwhh)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><g id="E1.E3"><rect fill="#F8F8F8" filter="url(#f1gvywn6ivfwhh)" height="45.1875" id="E3" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="220" y="213"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="225" y="230.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="20" x="235" y="245.5508">Idle</text></g><g id="E1.E4"><rect fill="#F8F8F8" filter="url(#f1gvywn6ivfwhh)" height="65.2813" id="E4" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="123" x="189.5" y="292"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="231" y="309.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="57" x="222.5" y="324.5508">Mainstage</text><line style="stroke: #383838; stroke-width: 1.0;" x1="189.5" x2="312.5" y1="332.1875" y2="332.1875"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="194.5" y="346.6445">entry</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="81" x="226.5" y="346.6445">startMainstage</text></g><g id="E1.E5"><rect fill="#F8F8F8" filter="url(#f1gvywn6ivfwhh)" height="65.2813" id="E5" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="134" x="189" y="391"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="236" y="408.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="108" x="202" y="423.5508">CenterEngineCutoff</text><line style="stroke: #383838; stroke-width: 1.0;" x1="189" x2="323" y1="431.1875" y2="431.1875"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="194" y="445.6445">entry</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="226" y="445.6445">cutCenterEngine</text></g><g id="E1.E6"><rect fill="#F8F8F8" filter="url(#f1gvywn6ivfwhh)" height="65.2813" id="E6" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="155" x="189.5" y="490"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="247" y="507.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="83" x="225.5" y="522.5508">OutboardCutoff</text><line style="stroke: #383838; stroke-width: 1.0;" x1="189.5" x2="344.5" y1="530.1875" y2="530.1875"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="194.5" y="544.6445">entry</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="226.5" y="544.6445">cutOutboardEngines</text></g><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#f1gvywn6ivfwhh)" height="65.2813" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="123" x="189.5" y="589"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="231" y="606.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="57" x="222.5" y="621.5508">Separated</text><line style="stroke: #383838; stroke-width: 1.0;" x1="189.5" x2="312.5" y1="629.1875" y2="629.1875"/><text fill="#000000" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="194.5" y="643.6445">entry</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="81" x="226.5" y="643.6445">separateStage</text></g><path d="M6,6 L6,81.4063 L324,81.4063 L324,16 L314,6 L6,6 " fill="#ECECEC" filter="url(#f1gvywn6ivfwhh)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M314,6 L314,16 L324,16 L314,6 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="293" x="12" y="24.4951">Supports FLR-R009 (second stage thrust initiation)</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="238" x="12" y="40.8467">and CLR-R004 (S-II engine configuration).</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="264" x="12" y="57.1982">Commands come from the sequencer through</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="67" x="12" y="73.5498">controlPort.</text><!--MD5=[36dc070c46d4dab68f3073988eb72811]
+link *start*E1 to E3--><path d="M245,196.16 C245,199.49 245,203.46 245,207.55 " fill="none" id="*start*E1-&gt;E3" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="245,212.77,249,203.77,245,207.77,241,203.77,245,212.77" style="stroke: #383838; stroke-width: 1.0;"/><!--MD5=[f23a504beb17692cf1ec401fb4a5a911]
+link E2 to E1--><path d="M165,81.05 C165,86.1725 165,91.6083 165,97.2027 C165,99.9999 165,102.8367 165,105.6939 C165,107.1225 165,108.5561 165,109.9925 C165,110.7106 165,111.4295 165,112.1487 C165,112.5083 165,112.8679 165,113.2277 C165,113.4076 165,113.5874 165,113.7673 " fill="none" id="E2-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[af87c684e3b0d8be13c1a698a818ef1e]
+link E3 to E4--><path d="M246.48,258.01 C247.08,266.66 247.79,276.89 248.46,286.67 " fill="none" id="E3-&gt;E4" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="248.81,291.72,252.1831,282.4668,248.467,286.7318,244.202,283.0156,248.81,291.72" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="90" x="249" y="280.4951">IgniteCommand</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="19" x="343" y="280.4951">via</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="20" x="362" y="280.4951">null</text><!--MD5=[1b7591eae5389033d8d09a9d6721a717]
+link E4 to E5--><path d="M252.64,357.26 C253.11,366.4 253.63,376.44 254.11,385.85 " fill="none" id="E4-&gt;E5" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="254.38,391,257.9125,381.8064,254.1232,386.0066,249.923,382.2173,254.38,391" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="92" x="254" y="379.4951">CutoffCommand</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="19" x="350" y="379.4951">via</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="20" x="369" y="379.4951">null</text><!--MD5=[9120cf2e5df3bff93db8f754bbbc09b4]
+link E5 to E6--><path d="M259.6,456.26 C260.64,465.4 261.78,475.44 262.84,484.85 " fill="none" id="E5-&gt;E6" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="263.43,490,266.373,480.6011,262.8574,485.0329,258.4257,481.5173,263.43,490" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="92" x="263" y="478.4951">CutoffCommand</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="19" x="359" y="478.4951">via</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="20" x="378" y="478.4951">null</text><!--MD5=[02c70b7c851c11e3980e4e90450dc5dd]
+link E6 to E7--><path d="M261.76,555.26 C260.25,564.4 258.6,574.44 257.05,583.85 " fill="none" id="E6-&gt;E7" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="256.2,589,261.6097,580.7699,257.0127,584.0665,253.7161,579.4695,256.2,589" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="111" x="261" y="577.4951">SeparateCommand</text><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="19" x="376" y="577.4951">via</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="20" x="395" y="577.4951">null</text><!--MD5=[1f955eb6fa8d31ae4cde5792256ab01f]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "SIIStates" as E1  <<(T,blue) state  def>> {
+rec usage "Idle" as E3  <<(T,blue) state>> {
+}
+
+rec usage "Mainstage" as E4  <<(T,blue) state>> {
+desc "Mainstage" as E4  : **entry** startMainstage
+}
+
+rec usage "CenterEngineCutoff" as E5  <<(T,blue) state>> {
+desc "CenterEngineCutoff" as E5  : **entry** cutCenterEngine
+}
+
+rec usage "OutboardCutoff" as E6  <<(T,blue) state>> {
+desc "OutboardCutoff" as E6  : **entry** cutOutboardEngines
+}
+
+rec usage "Separated" as E7  <<(T,blue) state>> {
+desc "Separated" as E7  : **entry** separateStage
+}
+
+[*] - -> E3 
+}
+
+note as E2
+Supports FLR-R009 (second stage thrust initiation) and CLR-R004 (S-II engine configuration). Commands come from the sequencer through controlPort.
+end note 
+E2 .. E1 
+E3  - -> E4 : IgniteCommand <b>via</b>null 
+E4  - -> E5 : CutoffCommand <b>via</b>null 
+E5  - -> E6 : CutoffCommand <b>via</b>null 
+E6  - -> E7 : SeparateCommand <b>via</b>null 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

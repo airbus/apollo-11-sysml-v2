@@ -1,0 +1,42 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "SIIStates" as E1  <<(T,blue) state  def>> {
+rec usage "Idle" as E3  <<(T,blue) state>> {
+}
+
+rec usage "Mainstage" as E4  <<(T,blue) state>> {
+desc "Mainstage" as E4  : **entry** startMainstage
+}
+
+rec usage "CenterEngineCutoff" as E5  <<(T,blue) state>> {
+desc "CenterEngineCutoff" as E5  : **entry** cutCenterEngine
+}
+
+rec usage "OutboardCutoff" as E6  <<(T,blue) state>> {
+desc "OutboardCutoff" as E6  : **entry** cutOutboardEngines
+}
+
+rec usage "Separated" as E7  <<(T,blue) state>> {
+desc "Separated" as E7  : **entry** separateStage
+}
+
+[*] --> E3 
+}
+
+note as E2
+Supports FLR-R009 (second stage thrust initiation) and CLR-R004 (S-II engine configuration). Commands come from the sequencer through controlPort.
+end note 
+E2 .. E1 
+E3  --> E4 : IgniteCommand <b>via</b>null 
+E4  --> E5 : CutoffCommand <b>via</b>null 
+E5  --> E6 : CutoffCommand <b>via</b>null 
+E6  --> E7 : SeparateCommand <b>via</b>null 
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "DPSOperatingStates" as E1  <<(T,blue) state  def>> {
+rec usage "Off" as E3  <<(T,blue) state>> {
+}
+
+rec usage "Ignition" as E4  <<(T,blue) state>> {
+}
+
+rec usage "Throttle10" as E5  <<(T,blue) state>> {
+}
+
+rec usage "ThrottleRange" as E6  <<(T,blue) state>> {
+}
+
+rec usage "FullThrust" as E7  <<(T,blue) state>> {
+}
+
+rec usage "Cutoff" as E8  <<(T,blue) state>> {
+}
+
+[*] --> E3 
+}
+
+note as E2
+Supports CLR-R057 (DPS throttling range, 10 to 100 percent). The throttle advance from 10 percent to maximum thrust took 26 seconds. Source: CH lines 16529-16535.
+end note 
+E2 .. E1 
+E3  --> E4 : IgniteCommand 
+E4  --> E5 
+E5  --> E6 : ThrottleCommand 
+E6  --> E7 
+E7  --> E8 : CutoffCommand 
+E6  --> E8 : CutoffCommand 
+@enduml

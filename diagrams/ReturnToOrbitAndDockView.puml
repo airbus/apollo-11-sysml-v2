@@ -31,10 +31,19 @@ rec usage "transfer" as E11  <<(T,blue) action>> {
 rec usage "jettison" as E12  <<(T,blue) action>> {
 }
 
+rec usage "^subfunctions" as E13  <<(T,blue) action>> {
+}
+
 }
 
 note as E6
 Leaves the lunar surface, achieves orbit, and physically connects with the primary vehicle. Corresponds to the LunarAscentRendezvousPhase.
 end note 
 E6 .. E1 
+E7 --|> E13 
+E8 --|> E13 
+E9 --|> E13 
+E10 --|> E13 
+E11 --|> E13 
+E12 --|> E13 
 @enduml

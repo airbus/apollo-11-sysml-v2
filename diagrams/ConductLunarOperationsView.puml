@@ -10,25 +10,34 @@ skinparam rectangle {
 
 rec def "ConductLunarOperations" as E1  <<(T,blue) action  def>> {
 portin "vehicleInLunarOrbit" as E2  
-portout "returnReadyVehicle" as E3  
-portout "samples" as E4  
-portout "science" as E5  
-rec usage "prepLanding" as E7  <<(T,blue) action>> {
+portin "crew" as E3  
+portout "returnReadyVehicle" as E4  
+portout "returnReadyCrew" as E5  
+portout "samples" as E6  
+portout "science" as E7  
+rec usage "prepLanding" as E9  <<(T,blue) action>> {
 }
 
-rec usage "land" as E8  <<(T,blue) action>> {
+rec usage "land" as E10  <<(T,blue) action>> {
 }
 
-rec usage "explore" as E9  <<(T,blue) action>> {
+rec usage "explore" as E11  <<(T,blue) action>> {
 }
 
-rec usage "ascendAndDock" as E10  <<(T,blue) action>> {
+rec usage "ascendAndDock" as E12  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E13  <<(T,blue) action>> {
 }
 
 }
 
-note as E6
+note as E8
 To perform all operations in the lunar environment, including landing, exploration, and returning to the main vehicle in lunar orbit.
 end note 
-E6 .. E1 
+E8 .. E1 
+E9 --|> E13 
+E10 --|> E13 
+E11 --|> E13 
+E12 --|> E13 
 @enduml

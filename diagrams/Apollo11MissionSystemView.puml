@@ -13,7 +13,7 @@ skinparam rectangle {
 package "SystemPackage" as E1   {
 rec def "Apollo11MissionSystem" as E2  <<(T,blue) part  def>> {
 rec usage "launchVehicle: SA-506:>SystemOfSystems::constituentSystems" as E3 {
-rec usage "^instrumentUnit: SaturnVInstrumentUnit" as E4 {
+rec usage "^instrumentUnit: IU-506\n//:>>SaturnV::instrumentUnit// " as E4 {
 portout "^payloadInterfacePort: PayloadInterfacePort  " as E5  <<(T,blue) port>> 
 }
 }
@@ -28,20 +28,23 @@ portin "^launchVehicleInterfacePort: ~PayloadInterfacePort  " as E10  <<(T,blue)
 }
 rec usage "spaceSuits: ExtravehicularMobilityUnit:>SystemOfSystems::constituentSystems" as E11 {
 }
-rec usage "^constituentSystems: ConstituentSystem" as E12 {
+rec usage "groundSegment: GroundSegment:>SystemOfSystems::constituentSystems" as E12 {
+}
+rec usage "^constituentSystems: ConstituentSystem" as E13 {
 }
 }
-rec usage "<APOLLO11> apollo11MissionSystem: Apollo11MissionSystem" as E13 {
+rec usage "<APOLLO11> apollo11MissionSystem: Apollo11MissionSystem" as E14 {
 }
-rec usage "Apollo11MissionSystemView" as E14 {
-rec usage "asInterconnectionDiagram::> Views::asInterconnectionDiagram" as E15 {
+rec usage "Apollo11MissionSystemView" as E15 {
+rec usage "asInterconnectionDiagram::> Views::asInterconnectionDiagram" as E16 {
 }
 }
 }
-E3 --|> E12 
-E6 --|> E12 
-E11 --|> E12 
+E3 --|> E13 
+E6 --|> E13 
+E11 --|> E13 
+E12 --|> E13 
 E5 -[thickness=3]- E10 
-E13 --:|> E2 
-E14 ..> E1 : <<import>>*
+E14 --:|> E2 
+E15 ..> E1 : <<import>>*
 @enduml

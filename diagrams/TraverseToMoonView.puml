@@ -10,32 +10,60 @@ skinparam rectangle {
 
 rec def "TraverseToMoon" as E1  <<(T,blue) action  def>> {
 portin "vehicleOnTranslunarTrajectory" as E2  
-portout "vehicleInLunarSphere" as E3  
-rec usage "calculate" as E5  <<(T,blue) action>> {
+portin "crew" as E3  
+portout "vehicleInLunarSphere" as E4  
+portout "crewInLunarSphere" as E5  
+rec usage "navigate" as E7  <<(T,blue) action>> {
 }
 
-rec usage "correct" as E6  <<(T,blue) action>> {
+rec usage "calculate" as E8  <<(T,blue) action>> {
 }
 
-rec usage "monitorOnboard" as E7  <<(T,blue) action>> {
+rec usage "correct" as E9  <<(T,blue) action>> {
 }
 
-rec usage "monitorGround" as E8  <<(T,blue) action>> {
+rec usage "controlCabin" as E10  <<(T,blue) action>> {
 }
 
-rec usage "comms" as E9  <<(T,blue) action>> {
+rec usage "providePower" as E11  <<(T,blue) action>> {
 }
 
-rec usage "trackAndRelay" as E10  <<(T,blue) action>> {
+rec usage "controlThermal" as E12  <<(T,blue) action>> {
 }
 
-rec usage "rest" as E11  <<(T,blue) action>> {
+rec usage "monitorOnboard" as E13  <<(T,blue) action>> {
+}
+
+rec usage "monitorGround" as E14  <<(T,blue) action>> {
+}
+
+rec usage "comms" as E15  <<(T,blue) action>> {
+}
+
+rec usage "trackAndRelay" as E16  <<(T,blue) action>> {
+}
+
+rec usage "rest" as E17  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E18  <<(T,blue) action>> {
 }
 
 }
 
-note as E4
+note as E6
 Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastPhase.
 end note 
-E4 .. E1 
+E6 .. E1 
+E7 --|> E18 
+E8 --|> E18 
+E9 --|> E18 
+E10 --|> E18 
+E11 --|> E18 
+E12 --|> E18 
+E13 --|> E18 
+E14 --|> E18 
+E15 --|> E18 
+E16 --|> E18 
+E17 --|> E18 
 @enduml

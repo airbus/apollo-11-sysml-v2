@@ -47,24 +47,26 @@ The following stakeholders had a direct or indirect interest in the Apollo 11 mi
 
 #### <a id="Apollo11Crew"></a>Apollo11Crew
 
+This stakeholder stands for the three crew members. They are the individuals commander, commandModulePilot and lunarModulePilot of Apollo11Mission.
+
 **Concerns:**
 
 * Personal Survival
 * Successful Execution of Mission Procedures
 * Managing Stress & Performance Pressure
-* Adeq :> concerns;uate Training & Preparation
+* Adequate Training & Preparation
 * Unknowns of Lunar Environment (e.g., dust, regolith stability)
 
 **Stakeholder Needs:**
 
-* **[SHN-N007](#CrewSurvival)** — The mission systems and procedures shall ensure the crew can survive all mission phases.
+* **[SHN-N007](#CrewSurvival)** — The mission systems and procedures shall ensure the crew can survive all mission phases. N007 is the crew view of the same concern. Both needs keep their own refining capabilities.
 * **[SHN-N008](#ProceduralSuccess)** — The mission shall provide the tools, training, and systems necessary for the successful execution of all assigned procedures.
 * **[SHN-N009](#PerformanceUnderPressure)** — The mission environment and crew selection shall enable the management of extreme stress and pressure to ensure peak performance.
 * **[SHN-N010](#TrainingFidelity)** — The mission training program shall adequately prepare the crew for all nominal and contingency scenarios.
 * **[SHN-N011](#EnvironmentalHazardProtection)** — The mission systems shall protect the crew from the known and unknown hazards of the lunar environment.
 
 
-#### <a id="MissionControl"></a>MissionControl
+#### <a id="MissionControlTeam"></a>MissionControlTeam
 
 **Concerns:**
 
@@ -107,7 +109,7 @@ The following stakeholders had a direct or indirect interest in the Apollo 11 mi
 
 **Stakeholder Needs:**
 
-* **[SHN-N019](#NationalPrestige)** — The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy.
+* **[SHN-N019](#NationalPrestige)** — The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. N019 is the government view of the same concern. Both needs keep their own refining capabilities.
 * **[SHN-N020](#PublicConfidence)** — The mission shall be conducted successfully and safely to bolster public confidence and morale.
 * **[SHN-N021](#InvestmentJustification)** — The mission shall produce sufficient scientific and symbolic returns to justify the significant national financial investment.
 * **[SHN-N022](#NationalSecurityDemonstration)** — The mission shall demonstrate advanced technological capabilities relevant to national security.
@@ -175,7 +177,7 @@ The following stakeholders had a direct or indirect interest in the Apollo 11 mi
 
 **Concerns:**
 
-* Legacy of Exploration)
+* Legacy of Exploration
 * Preservation of Knowledge
 
 
@@ -193,7 +195,7 @@ The following stakeholder needs were formally captured to drive the mission's ca
 | <a id="InternationalPrestige"></a>SHN-N004 | InternationalPrestige | The mission shall demonstrate technological superiority and achieve its primary objectives before any competing nation. | A core driver of the Apollo program was to win the Space Race, a key element of the Cold War geopolitical landscape. |
 | <a id="ScientificReturn"></a>SHN-N005 | ScientificReturn | The mission shall yield significant scientific data, primarily through the return of lunar samples. | Beyond the political goals, a key justification for the mission is the unique opportunity for scientific discovery. |
 | <a id="PlanetaryProtection"></a>SHN-N006 | PlanetaryProtection | The mission shall prevent the contamination of Earth's biosphere by potential extraterrestrial life forms. | As a matter of public safety and scientific integrity, the agency must ensure that no harm comes from introducing unsterilized materials to Earth. |
-| <a id="CrewSurvival"></a>SHN-N007 | CrewSurvival | The mission systems and procedures shall ensure the crew can survive all mission phases. | The most fundamental need of any human participant in a high-risk endeavor is to survive the experience. |
+| <a id="CrewSurvival"></a>SHN-N007 | CrewSurvival | The mission systems and procedures shall ensure the crew can survive all mission phases. N007 is the crew view of the same concern. Both needs keep their own refining capabilities. | The most fundamental need of any human participant in a high-risk endeavor is to survive the experience. |
 | <a id="ProceduralSuccess"></a>SHN-N008 | ProceduralSuccess | The mission shall provide the tools, training, and systems necessary for the successful execution of all assigned procedures. | The crew's professional responsibility and the mission's success depend on their ability to perform their tasks correctly. |
 | <a id="PerformanceUnderPressure"></a>SHN-N009 | PerformanceUnderPressure | The mission environment and crew selection shall enable the management of extreme stress and pressure to ensure peak performance. | The psychological demands of a lunar mission are extreme; the crew's ability to cope is critical to success and safety. |
 | <a id="TrainingFidelity"></a>SHN-N010 | TrainingFidelity | The mission training program shall adequately prepare the crew for all nominal and contingency scenarios. | High-fidelity training is the primary tool for mitigating risks and ensuring the crew can respond correctly to any situation. |
@@ -205,7 +207,7 @@ The following stakeholder needs were formally captured to drive the mission's ca
 | <a id="LunarModulePerformance"></a>SHN-N016 | LunarModulePerformance | The Lunar Module vehicle shall perform all its functions successfully, including landing, life support, and ascent. | As the manufacturer, the company's primary interest is the successful and reliable performance of its product. |
 | <a id="ProgrammaticAdherence"></a>SHN-N017 | ProgrammaticAdherence | The development and delivery of the Lunar Module shall adhere to the programmatic schedule and budget. | Meeting contractual obligations regarding schedule and budget is a primary business need for any contractor. |
 | <a id="ReputationalSuccess"></a>SHN-N018 | ReputationalSuccess | The success of the Lunar Module shall enhance the company's reputation as a leading aerospace contractor. | A successful high-profile mission provides immense reputational value and secures opportunities for future contracts. |
-| <a id="NationalPrestige"></a>SHN-N019 | NationalPrestige | The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. | The mission was a central element of the Cold War Space Race, and achieving the landing was a primary geopolitical objective. |
+| <a id="NationalPrestige"></a>SHN-N019 | NationalPrestige | The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. N019 is the government view of the same concern. Both needs keep their own refining capabilities. | The mission was a central element of the Cold War Space Race, and achieving the landing was a primary geopolitical objective. |
 | <a id="PublicConfidence"></a>SHN-N020 | PublicConfidence | The mission shall be conducted successfully and safely to bolster public confidence and morale. | A successful mission serves as a unifying national event and a demonstration of the government's capabilities. |
 | <a id="InvestmentJustification"></a>SHN-N021 | InvestmentJustification | The mission shall produce sufficient scientific and symbolic returns to justify the significant national financial investment. | The high cost of the program necessitates tangible results, such as scientific knowledge and national prestige, to be considered a worthwhile expenditure. |
 | <a id="NationalSecurityDemonstration"></a>SHN-N022 | NationalSecurityDemonstration | The mission shall demonstrate advanced technological capabilities relevant to national security. | The capabilities required for a lunar mission (e.g., large rockets, global tracking, precision guidance) are inherently linked to national security interests. |
@@ -222,13 +224,13 @@ The following system capabilities were defined to address the stakeholder needs.
 | <a id="MultiStagePropulsion"></a>**MultiStagePropulsion** | The ability to efficiently shed mass during ascent through the sequential operation of multiple rocket stages, optimizing for different phases of flight. | [SHN-N001](#MissionSuccess) |
 | <a id="PrecisionOrbitalMechanics"></a>**PrecisionOrbitalMechanics** | The capability to accurately calculate, execute, and refine trajectories and orbital maneuvers in complex gravitational fields (Earth-Moon system). This includes achieving and maintaining stable orbits, as well as performing precise rendezvous and docking operations in space. | [SHN-N001](#MissionSuccess), [SHN-N022](#NationalSecurityDemonstration) |
 | <a id="AtmosphericReentryAndLanding"></a>**AtmosphericReentryAndLanding** | The ability to guide a spacecraft safely through Earth's atmosphere, dissipate extreme heat, control descent, and achieve a soft water landing. | [SHN-N002](#AstronautSafety), [SHN-N007](#CrewSurvival) |
-| <a id="DeepSpaceHabitationAndLifeSupport"></a>**DeepSpaceHabitationAndLifeSupport** | Providing sustained environments for humans in the vacuum of space, managing air quality, temperature, humidity, water, and waste for extended durations. | [SHN-N002](#AstronautSafety), [SHN-N007](#CrewSurvival), [SHN-N011](#EnvironmentalHazardProtection) |
+| <a id="DeepSpaceHabitationAndLifeSupport"></a>**DeepSpaceHabitationAndLifeSupport** | Providing sustained environments for humans in the vacuum of space, managing air quality, temperature, humidity, water, and waste for extended durations. | [SHN-N002](#AstronautSafety), [SHN-N007](#CrewSurvival), [SHN-N011](#EnvironmentalHazardProtection), [SHN-N016](#LunarModulePerformance) |
 | <a id="AutonomousAndAssistedNavigationGuidanceAndControl"></a>**AutonomousAndAssistedNavigationGuidanceAndControl** | Systems capable of determining position and velocity, calculating optimal paths, and executing maneuvers, both independently and with ground assistance. | [SHN-N022](#NationalSecurityDemonstration) |
 | <a id="InSpacePropulsion"></a>**InSpacePropulsion** | The ability to provide thrust for major orbital changes and trans-planetary injections using highly reliable and powerful engines. | [SHN-N001](#MissionSuccess) |
 | <a id="PowerGenerationAndDistribution"></a>**PowerGenerationAndDistribution** | Reliable systems to generate and distribute electrical power to all spacecraft systems throughout the mission. | [SHN-N001](#MissionSuccess) |
 | <a id="LunarSurfaceLandingAndAscent"></a>**LunarSurfaceLandingAndAscent** | The specialized capability to de-orbit, perform a powered descent to a planetary surface, and then launch from that surface back into orbit. | [SHN-N004](#InternationalPrestige), [SHN-N016](#LunarModulePerformance), [SHN-N019](#NationalPrestige) |
 | <a id="GlobalTrackingAndCommunication"></a>**GlobalTrackingAndCommunication** | Maintaining continuous contact and data exchange with spacecraft across vast distances using a worldwide network of ground stations. | [SHN-N014](#ContinuousSupport) |
-| <a id="RealtimeMissionControl"></a>**RealtimeMissionControl** | The ability to monitor thousands of operational parameters, analyze data, and make critical, time-sensitive decisions to guide and support the mission. | [SHN-N012](#RealtimeProblemSolving), [SHN-N014](#ContinuousSupport), [SHN-N015](#OperationalCoordination) |
+| <a id="RealtimeMissionControl"></a>**RealtimeMissionControl** | The ability to monitor thousands of operational parameters, analyze data, and make critical, time-sensitive decisions to guide and support the mission. | [SHN-N012](#RealtimeProblemSolving), [SHN-N013](#DataAccuracy), [SHN-N014](#ContinuousSupport), [SHN-N015](#OperationalCoordination) |
 | <a id="ContingencyPlanningAndRapidResponse"></a>**ContingencyPlanningAndRapidResponse** | Developing and implementing procedures to address unforeseen anomalies or failures swiftly and effectively. | [SHN-N002](#AstronautSafety), [SHN-N007](#CrewSurvival) |
 | <a id="CrewTrainingAndSimulation"></a>**CrewTrainingAndSimulation** | Rigorous programs to prepare astronauts for all mission aspects, including emergency procedures, through realistic simulations and drills. | [SHN-N008](#ProceduralSuccess), [SHN-N010](#TrainingFidelity), [SHN-N015](#OperationalCoordination) |
 | <a id="HumanPerformanceUnderExtremeStress"></a>**HumanPerformanceUnderExtremeStress** | The ability of individuals and teams to maintain focus, make sound judgments, and execute complex tasks during high-stakes situations with immense pressure. | [SHN-N009](#PerformanceUnderPressure) |
@@ -237,8 +239,8 @@ The following system capabilities were defined to address the stakeholder needs.
 | <a id="LaunchOperationsManagement"></a>**LaunchOperationsManagement** | The specialized ability to meticulously prepare, fuel, and execute the launch of large-scale rockets with precision and safety. | [SHN-N001](#MissionSuccess) |
 | <a id="AdaptabilityAndProblemSolving"></a>**AdaptabilityAndProblemSolving** | The inherent human capacity to adjust to unexpected challenges and devise creative solutions in real-time. | [SHN-N012](#RealtimeProblemSolving) |
 | <a id="ExtravehicularActivitySupport"></a>**ExtravehicularActivitySupport** | Providing specialized protective suits and equipment that allow humans to operate and perform tasks safely and effectively in the vacuum and harsh environments of space and planetary surfaces. | [SHN-N011](#EnvironmentalHazardProtection) |
-| <a id="LunarMobility"></a>**LunarMobility** | The ability for astronauts to move and work efficiently in lunar gravity. | [SHN-N004](#InternationalPrestige) |
+| <a id="LunarMobility"></a>**LunarMobility** | The ability for astronauts to move and work efficiently in lunar gravity. | [SHN-N005](#ScientificReturn) |
 | <a id="ScientificDataAcquisitionAndSampleReturn"></a>**ScientificDataAcquisitionAndSampleReturn** | The capability to deploy scientific instruments, collect geological samples from an extraterrestrial body, and return them safely for Earth-based analysis. | [SHN-N005](#ScientificReturn), [SHN-N021](#InvestmentJustification) |
-| <a id="PlanetaryProtection"></a>**PlanetaryProtection** | Implementing stringent protocols to prevent the biological contamination of Earth from returned extraterrestrial samples and to minimize contamination of the extraterrestrial body. | [SHN-N006](#PlanetaryProtection) |
+| <a id="PlanetaryProtectionPractice"></a>**PlanetaryProtectionPractice** | Implementing stringent protocols to prevent the biological contamination of Earth from returned extraterrestrial samples and to minimize contamination of the extraterrestrial body. | [SHN-N006](#PlanetaryProtection) |
 | <a id="RobustCommunicationAndTelemetry"></a>**RobustCommunicationAndTelemetry** | Establishing and maintaining reliable data and voice links over vast distances, including transmitting live video. | [SHN-N013](#DataAccuracy) |
 | <a id="ToolDevelopment"></a>**ToolDevelopment** | Creating specialized tools for lunar surface tasks (e.g., sample collection, instrument deployment). | [SHN-N008](#ProceduralSuccess) |

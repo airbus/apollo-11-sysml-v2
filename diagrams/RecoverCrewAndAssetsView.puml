@@ -22,10 +22,16 @@ rec usage "quarantine" as E8  <<(T,blue) action>> {
 rec usage "secure" as E9  <<(T,blue) action>> {
 }
 
+rec usage "^subfunctions" as E10  <<(T,blue) action>> {
+}
+
 }
 
 note as E6
 Retrieves the crew and vehicle and initiates post-mission protocols. Corresponds to the RecoveryQuarantinePhase.
 end note 
 E6 .. E1 
+E7 --|> E10 
+E8 --|> E10 
+E9 --|> E10 
 @enduml

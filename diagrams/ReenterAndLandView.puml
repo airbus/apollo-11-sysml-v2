@@ -10,23 +10,32 @@ skinparam rectangle {
 
 rec def "ReenterAndLand" as E1  <<(T,blue) action  def>> {
 portin "reentryReadyVehicle" as E2  
-portout "landedVehicle" as E3  
-rec usage "separate" as E5  <<(T,blue) action>> {
+portin "crew" as E3  
+portout "landedVehicle" as E4  
+portout "landedCrew" as E5  
+rec usage "separate" as E7  <<(T,blue) action>> {
 }
 
-rec usage "guide" as E6  <<(T,blue) action>> {
+rec usage "guide" as E8  <<(T,blue) action>> {
 }
 
-rec usage "deploy" as E7  <<(T,blue) action>> {
+rec usage "deploy" as E9  <<(T,blue) action>> {
 }
 
-rec usage "splashdown" as E8  <<(T,blue) action>> {
+rec usage "splashdown" as E10  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E11  <<(T,blue) action>> {
 }
 
 }
 
-note as E4
+note as E6
 Manages atmospheric entry and executes a safe landing. Corresponds to the ReentryLandingPhase.
 end note 
-E4 .. E1 
+E6 .. E1 
+E7 --|> E11 
+E8 --|> E11 
+E9 --|> E11 
+E10 --|> E11 
 @enduml

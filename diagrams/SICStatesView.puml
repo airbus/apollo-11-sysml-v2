@@ -1,0 +1,51 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "SICStates" as E1  <<(T,blue) state  def>> {
+rec usage "Idle" as E3  <<(T,blue) state>> {
+}
+
+rec usage "IgnitionSequence" as E4  <<(T,blue) state>> {
+desc "IgnitionSequence" as E4  : **entry** startIgnition
+}
+
+rec usage "Mainstage" as E5  <<(T,blue) state>> {
+desc "Mainstage" as E5  : **entry** startMainstage
+}
+
+rec usage "CenterEngineCutoff" as E6  <<(T,blue) state>> {
+desc "CenterEngineCutoff" as E6  : **entry** cutCenterEngine
+}
+
+rec usage "OutboardCutoff" as E7  <<(T,blue) state>> {
+desc "OutboardCutoff" as E7  : **entry** cutOutboardEngines
+}
+
+rec usage "Separated" as E9  <<(T,blue) state>> {
+desc "Separated" as E9  : **entry** separateStage
+}
+
+[*] --> E3 
+}
+
+note as E2
+Supports CLR-R001 (S-IC engine configuration) and FLR-R007 (first stage thrust initiation). Commands come from the sequencer through controlPort.
+end note 
+note as E8
+The residual propellant is about 40,000 lb of LOX ("almost") and 30,760 lb of fuel. Source: SBS lines 2463-2464.
+end note 
+E2 .. E1 
+E8 .. E7 
+E3  --> E4 : IgniteCommand <b>via</b>null 
+E4  --> E5 : ReleaseCommand <b>via</b>null 
+E5  --> E6 : CutoffCommand <b>via</b>null 
+E6  --> E7 : CutoffCommand <b>via</b>null 
+E7  --> E9 : SeparateCommand <b>via</b>null 
+@enduml

@@ -19,192 +19,336 @@ rec usage "provideStage2Thrust" as E5  << perform action>> {
 rec usage "provideOrbitInsertionThrust" as E6  << perform action>> {
 }
 
-rec usage "guideAscentTrajectory" as E7  << perform action>> {
+rec usage "separateSpentStage" as E7  << perform action>> {
 }
 
-rec usage "provideTranslunarInjectionThrust" as E8  << perform action>> {
+rec usage "guideAscentTrajectory" as E8  << perform action>> {
 }
 
-rec usage "controlTranslunarInjectionBurn" as E9  << perform action>> {
+rec usage "disposeOfUpperStage" as E9  << perform action>> {
 }
 
-}
-rec def "Spacecraft" as E10  <<(T,blue) part  def>> {
-rec usage "provideAttitudeControlThrust" as E12  << perform action>> {
+rec usage "provideTranslunarInjectionThrust" as E10  << perform action>> {
 }
 
-rec usage "mechanicallyLatchModules" as E13  << perform action>> {
-}
-
-rec usage "calculateCourseCorrection" as E14  << perform action>> {
-}
-
-rec usage "executeCourseCorrectionBurn" as E15  << perform action>> {
-}
-
-rec usage "transmitAndReceiveSpacecraftSignals" as E16  << perform action>> {
-}
-
-rec usage "provideLunarOrbitInsertionThrust" as E17  << perform action>> {
-}
-
-rec usage "controlLunarOrbitInsertionBurn" as E18  << perform action>> {
-}
-
-rec usage "separateLanderFromOrbiter" as E19  << perform action>> {
-}
-
-rec usage "executeDescentBurn" as E20  << perform action>> {
-}
-
-rec usage "executeAscentBurn" as E21  << perform action>> {
-}
-
-rec usage "calculateRendezvousManeuvers" as E22  << perform action>> {
-}
-
-rec usage "executeRendezvousBurns" as E23  << perform action>> {
-}
-
-rec usage "discardAscentStage" as E24  << perform action>> {
-}
-
-rec usage "executeTransearthBurn" as E25  << perform action>> {
-}
-
-rec usage "separateReturnCapsule" as E26  << perform action>> {
-}
-
-rec usage "guideAtmosphericEntry" as E27  << perform action>> {
-}
-
-rec usage "deployDecelerators" as E28  << perform action>> {
-}
-
-rec usage "performSplashdown" as E29  << perform action>> {
+rec usage "controlTranslunarInjectionBurn" as E11  << perform action>> {
 }
 
 }
-rec def "GroundSupportSystem" as E30  <<(T,blue) part  def>> {
-rec usage "performPropellantLoading" as E32  << perform action>> {
+rec def "CommandServiceModuleSystem" as E12  <<(T,blue) part  def>> {
+rec usage "provideAttitudeControlThrust" as E14  << perform action>> {
 }
 
-rec usage "performCrewIngress" as E33  << perform action>> {
+rec usage "mechanicallyLatchModules" as E15  << perform action>> {
 }
 
-rec usage "retrieveVehicleAndCrew" as E34  << perform action>> {
+rec usage "extractLanderFromLaunchVehicle" as E16  << perform action>> {
 }
 
-rec usage "executeQuarantine" as E35  << perform action>> {
+rec usage "executeCourseCorrectionBurn" as E17  << perform action>> {
 }
 
-rec usage "secureReturnedSamples" as E36  << perform action>> {
+rec usage "transmitAndReceiveSpacecraftSignals" as E18  << perform action>> {
 }
 
-rec usage "executeTerminalCountdown" as E37  << perform action>> {
+rec usage "provideLunarOrbitInsertionThrust" as E19  << perform action>> {
 }
 
-rec usage "analyzeLaunchTelemetryFromGround" as E38  << perform action>> {
+rec usage "controlLunarOrbitInsertionBurn" as E20  << perform action>> {
 }
 
-rec usage "monitorDownlinkedTelemetry" as E39  << perform action>> {
+rec usage "circularizeLunarOrbit" as E21  << perform action>> {
 }
 
-rec usage "monitorDescent" as E40  << perform action>> {
+rec usage "executeTransearthBurn" as E22  << perform action>> {
 }
 
-}
-rec def "DataTransmissionNetwork" as E41  <<(T,blue) part  def>> {
-rec usage "trackAndRelayGroundSignals" as E43  << perform action>> {
+rec usage "separateReturnCapsule" as E23  << perform action>> {
 }
 
-}
-rec def "EVASystem" as E44  <<(T,blue) part  def>> {
-rec usage "provideIndividualLifesupport" as E46  << perform action>> {
+rec usage "deployDecelerators" as E24  << perform action>> {
 }
 
-}
-rec def "Crew" as E47  <<(T,blue) part  def>> {
-rec usage "observeAscentDataFromCockpit" as E49  << perform action>> {
-}
-
-rec usage "executeTranspositionManeuver" as E50  << perform action>> {
-}
-
-rec usage "monitorOnboardSystems" as E51  << perform action>> {
-}
-
-rec usage "manageCrewSchedules" as E52  << perform action>> {
-}
-
-rec usage "performOrbitalSystemCheckouts" as E53  << perform action>> {
-}
-
-rec usage "prepareLanderForSeparation" as E54  << perform action>> {
-}
-
-rec usage "manuallyPilotLander" as E55  << perform action>> {
-}
-
-rec usage "performPostLandingCheck" as E56  << perform action>> {
-}
-
-rec usage "prepareForExtravehicularActivity" as E57  << perform action>> {
-}
-
-rec usage "conductSurfaceExploration" as E58  << perform action>> {
-}
-
-rec usage "gatherLunarSamples" as E59  << perform action>> {
-}
-
-rec usage "deploySurfaceExperiments" as E60  << perform action>> {
-}
-
-rec usage "completeExtravehicularActivity" as E61  << perform action>> {
-}
-
-rec usage "conductSurfaceRestPeriod" as E62  << perform action>> {
-}
-
-rec usage "connectSpacecraft" as E63  << perform action>> {
-}
-
-rec usage "transferCrewAndMaterials" as E64  << perform action>> {
-}
-
-rec usage "prepareVehicleForReentry" as E65  << perform action>> {
+rec usage "performSplashdown" as E25  << perform action>> {
 }
 
 }
-rec usage "LogicalComponentsView" as E66 {
-rec usage "asInterconnectionDiagram::> Views::asInterconnectionDiagram" as E67 {
+rec def "LunarModuleSystem" as E26  <<(T,blue) part  def>> {
+rec usage "separateLanderFromOrbiter" as E28  << perform action>> {
+}
+
+rec usage "executeDescentBurn" as E29  << perform action>> {
+}
+
+rec usage "executeDescentOrbitInsertion" as E30  << perform action>> {
+}
+
+rec usage "touchDownAndShutDownEngine" as E31  << perform action>> {
+}
+
+rec usage "executeAscentBurn" as E32  << perform action>> {
+}
+
+rec usage "executeRendezvousBurns" as E33  << perform action>> {
+}
+
+rec usage "discardAscentStage" as E34  << perform action>> {
+}
+
+}
+rec def "GuidanceNavigationAndControlSystem" as E35  <<(T,blue) part  def>> {
+rec usage "updateNavigationState" as E37  << perform action>> {
+}
+
+rec usage "alignInertialPlatform" as E38  << perform action>> {
+}
+
+rec usage "calculateCourseCorrection" as E39  << perform action>> {
+}
+
+rec usage "calculateRendezvousManeuvers" as E40  << perform action>> {
+}
+
+rec usage "acquireLandingRadarData" as E41  << perform action>> {
+}
+
+rec usage "processDescentNavigation" as E42  << perform action>> {
+}
+
+rec usage "guideAtmosphericEntry" as E43  << perform action>> {
+}
+
+}
+rec def "EnvironmentalControlAndPowerSystem" as E44  <<(T,blue) part  def>> {
+rec usage "controlCabinEnvironment" as E46  << perform action>> {
+}
+
+rec usage "generateAndDistributeElectricalPower" as E47  << perform action>> {
+}
+
+rec usage "controlThermalEnvironment" as E48  << perform action>> {
+}
+
+}
+rec def "Spacecraft" as E49  <<(T,blue) part  def>> {
+rec usage "commandServiceModuleSystem: CommandServiceModuleSystem" as E51 {
+}
+rec usage "lunarModuleSystem: LunarModuleSystem" as E52 {
+}
+rec usage "guidanceNavigationAndControl: GuidanceNavigationAndControlSystem" as E53 {
+}
+rec usage "environmentalControlAndPower: EnvironmentalControlAndPowerSystem" as E54 {
+}
+}
+rec def "LaunchOperationsSystem" as E55  <<(T,blue) part  def>> {
+rec usage "performPropellantLoading" as E57  << perform action>> {
+}
+
+rec usage "performCrewIngress" as E58  << perform action>> {
+}
+
+rec usage "executeTerminalCountdown" as E59  << perform action>> {
+}
+
+rec usage "analyzeLaunchTelemetryFromGround" as E60  << perform action>> {
+}
+
+}
+rec def "MissionOperationsSystem" as E61  <<(T,blue) part  def>> {
+rec usage "monitorDownlinkedTelemetry" as E63  << perform action>> {
+}
+
+rec usage "verifyReadinessForTranslunarInjection" as E64  << perform action>> {
+}
+
+rec usage "monitorDescent" as E65  << perform action>> {
+}
+
+}
+rec def "RecoveryOperationsSystem" as E66  <<(T,blue) part  def>> {
+rec usage "retrieveVehicleAndCrew" as E68  << perform action>> {
+}
+
+}
+rec def "QuarantineOperationsSystem" as E69  <<(T,blue) part  def>> {
+rec usage "executeQuarantine" as E71  << perform action>> {
+}
+
+}
+rec def "SampleCurationSystem" as E72  <<(T,blue) part  def>> {
+rec usage "secureReturnedSamples" as E74  << perform action>> {
+}
+
+}
+rec def "GroundSupportSystem" as E75  <<(T,blue) part  def>> {
+rec usage "launchOperations: LaunchOperationsSystem" as E77 {
+}
+rec usage "missionOperations: MissionOperationsSystem" as E78 {
+}
+rec usage "recoveryOperations: RecoveryOperationsSystem" as E79 {
+}
+rec usage "quarantineOperations: QuarantineOperationsSystem" as E80 {
+}
+rec usage "sampleCuration: SampleCurationSystem" as E81 {
+}
+}
+rec def "DataTransmissionNetwork" as E82  <<(T,blue) part  def>> {
+rec usage "trackAndRelayGroundSignals" as E84  << perform action>> {
+}
+
+rec usage "returnScientificData" as E85  << perform action>> {
+}
+
+}
+rec def "EVASystem" as E86  <<(T,blue) part  def>> {
+rec usage "provideIndividualLifeSupport" as E88  << perform action>> {
+}
+
+}
+rec def "Crew" as E89  <<(T,blue) part  def>> {
+rec usage "observeAscentDataFromCockpit" as E91  << perform action>> {
+}
+
+rec usage "verifyReadinessForTranslunarInjection" as E92  << perform action>> {
+}
+
+rec usage "executeTranspositionManeuver" as E93  << perform action>> {
+}
+
+rec usage "monitorOnboardSystems" as E94  << perform action>> {
+}
+
+rec usage "manageCrewSchedules" as E95  << perform action>> {
+}
+
+rec usage "performOrbitalSystemCheckouts" as E96  << perform action>> {
+}
+
+rec usage "prepareLanderForSeparation" as E97  << perform action>> {
+}
+
+rec usage "displayDescentData" as E98  << perform action>> {
+}
+
+rec usage "selectLandingSite" as E99  << perform action>> {
+}
+
+rec usage "manuallyPilotLander" as E100  << perform action>> {
+}
+
+rec usage "performPostLandingCheck" as E101  << perform action>> {
+}
+
+rec usage "prepareForExtravehicularActivity" as E102  << perform action>> {
+}
+
+rec usage "conductSurfaceExploration" as E103  << perform action>> {
+}
+
+rec usage "gatherLunarSamples" as E104  << perform action>> {
+}
+
+rec usage "deploySurfaceExperiments" as E105  << perform action>> {
+}
+
+rec usage "completeExtravehicularActivity" as E106  << perform action>> {
+}
+
+rec usage "conductSurfaceRestPeriod" as E107  << perform action>> {
+}
+
+rec usage "connectSpacecraft" as E108  << perform action>> {
+}
+
+rec usage "transferCrewAndMaterials" as E109  << perform action>> {
+}
+
+rec usage "prepareVehicleForReentry" as E110  << perform action>> {
+}
+
+rec usage "jettisonLaunchEscapeTower" as E111  << perform action>> {
+}
+
+rec usage "initiateAbort" as E112  << perform action>> {
+}
+
+rec usage "diagnoseAndRecoverFromAlarm" as E113  << perform action>> {
+}
+
+}
+rec usage "LogicalComponentsView" as E114 {
+rec usage "asInterconnectionDiagram::> Views::asInterconnectionDiagram" as E115 {
 }
 }
 note as E3
 This system's sole purpose is to propel the payload from Earth's surface onto a precise path to the Moon. It is responsible for all functions related to ascent and injection into a translunar trajectory.
 end note 
-note as E11
-This system comprises the vehicles that travel to, operate at, and return from the Moon. It handles all functions related to in-space travel, life support, landing, and returning through Earth's atmosphere.
+note as E13
+The orbiting vehicle of the Apollo spacecraft. It carries the crew to the Moon and back. It provides the propulsion for lunar orbit insertion and transearth injection, latches to the Lunar Module, extracts it from the launch vehicle, returns the crew through the atmosphere and lands in the ocean.
 end note 
-note as E31
-This system is the Earth-based infrastructure and personnel that manage, control, and support the mission from start to finish.
+note as E27
+The landing vehicle of the Apollo spacecraft. It separates from the orbiter, descends to the surface, supports the surface stay, ascends, rendezvous with the orbiter and discards the ascent stage.
 end note 
-note as E42
-The system to relay and transmit data between the SoS elements.
+note as E36
+The guidance, navigation and control of both spacecraft vehicles. It keeps the navigation state, aligns the inertial platform, calculates the course corrections and rendezvous maneuvers, processes the landing radar data and guides the atmospheric entry.
 end note 
 note as E45
+The life support, thermal control and electrical power of the spacecraft vehicles.
+end note 
+note as E50
+This system comprises the vehicles that travel to, operate at, and return from the Moon. It handles all functions related to in-space travel, landing, and returning through Earth's atmosphere. It has no function of its own. The functions are allocated to the four parts.
+end note 
+note as E56
+The Earth-based facilities and personnel that prepare the vehicle and the crew and control the launch until the launch vehicle clears the tower.
+end note 
+note as E62
+The Earth-based facilities and personnel that control the flight after the launch. They watch the telemetry and decide on the main steps of the mission.
+end note 
+note as E67
+The forces that take the crew and the Command Module out of the sea after the splashdown.
+end note 
+note as E70
+The facility that keeps the returned crew in quarantine.
+end note 
+note as E73
+The facility that receives, stores and studies the returned lunar samples.
+end note 
+note as E76
+This system is the Earth-based infrastructure and personnel that manage, control, and support the mission from start to finish. It has one logical component for each group of ground functions. The functions are allocated to these components, so that a ground facility does not take the functions of other facilities.
+end note 
+note as E83
+The system to relay and transmit data between the SoS elements.
+end note 
+note as E87
 This system consists of the personal equipment required for an astronaut to live and work in the vacuum of space on the lunar surface.
 end note 
-note as E48
+note as E90
 This system represents the human operators who pilot the spacecraft, conduct experiments, and make real-time decisions.
 end note 
 }
 E3 .. E2 
-E11 .. E10 
-E31 .. E30 
-E42 .. E41 
+E13 .. E12 
+E27 .. E26 
+E36 .. E35 
 E45 .. E44 
-E48 .. E47 
-E66 ..> E1 : <<import>>*
+E50 .. E49 
+E51 --:|> E12 
+E52 --:|> E26 
+E53 --:|> E35 
+E54 --:|> E44 
+E56 .. E55 
+E62 .. E61 
+E67 .. E66 
+E70 .. E69 
+E73 .. E72 
+E76 .. E75 
+E77 --:|> E55 
+E78 --:|> E61 
+E79 --:|> E66 
+E80 --:|> E69 
+E81 --:|> E72 
+E83 .. E82 
+E87 .. E86 
+E90 .. E89 
+E114 ..> E1 : <<import>>*
 @enduml

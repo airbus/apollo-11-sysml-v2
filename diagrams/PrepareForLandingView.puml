@@ -15,16 +15,30 @@ portout "separatedOrbiter" as E4
 rec usage "checkout" as E6  <<(T,blue) action>> {
 }
 
-rec usage "prep" as E7  <<(T,blue) action>> {
+rec usage "alignPlatform" as E7  <<(T,blue) action>> {
 }
 
-rec usage "undock" as E8  <<(T,blue) action>> {
+rec usage "prep" as E8  <<(T,blue) action>> {
+}
+
+rec usage "undock" as E9  <<(T,blue) action>> {
+}
+
+rec usage "insertDescentOrbit" as E10  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E11  <<(T,blue) action>> {
 }
 
 }
 
 note as E5
-Prepares and separates the landing vehicle from the main vehicle. Corresponds to the LunarOrbitOperationsDescentPreparationPhase.
+Prepares and separates the landing vehicle from the main vehicle, then lowers the orbit of the landing vehicle for the descent. Corresponds to the LunarOrbitOperationsDescentPreparationPhase.
 end note 
 E5 .. E1 
+E6 --|> E11 
+E7 --|> E11 
+E8 --|> E11 
+E9 --|> E11 
+E10 --|> E11 
 @enduml

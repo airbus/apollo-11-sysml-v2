@@ -1,0 +1,32 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "CSMElectricalPowerStates" as E1  <<(T,blue) state  def>> {
+rec usage "FuelCellsOnline" as E3  <<(T,blue) state>> {
+}
+
+rec usage "BatteryBackup" as E4  <<(T,blue) state>> {
+}
+
+rec usage "EntryBatteries" as E5  <<(T,blue) state>> {
+}
+
+[*] --> E3 
+}
+
+note as E2
+Supports CLR-R017 (SM power generation). The fuel cells in the Service Module give the main power. The batteries give power at critical times. After the jettison of the Service Module, three entry batteries in the Command Module give the power until splashdown. Source: SBS lines 531-536.
+end note 
+E2 .. E1 
+E3  --> E4 : PowerSourceSwitch 
+E4  --> E3 : PowerSourceSwitch 
+E3  --> E5 : SeparateCommand 
+E4  --> E5 : SeparateCommand 
+@enduml

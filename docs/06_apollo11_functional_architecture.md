@@ -24,7 +24,7 @@ Fills and conditions all necessary propellants and consumables for the mission.
 
 ### <a id="func_PerformCrewIngress"></a>PerformCrewIngress
 
-*Parameters:* out isCrewAboard
+*Parameters:* in crew, out boardedCrew
 
 Transfers the flight crew into the vehicle and secures them for launch.
 
@@ -44,7 +44,7 @@ Executes the final automated and manual checks leading to launch.
 
 *Parameters:* in launchReadyStatus, out stage1BurnoutStatus
 
-Provides primary thrust from liftoff through the first two and a half minutes of flight.
+Provides primary thrust from liftoff through the first two minutes and 42 seconds of flight.
 
 **Refines Operation:** [ExecuteLaunchSequence](./04_apollo11_operations.md#ExecuteLaunchSequence)
 
@@ -67,13 +67,22 @@ Provides the final thrust needed to achieve a stable Earth orbit.
 **Refines Operation:** [ExecuteLaunchSequence](./04_apollo11_operations.md#ExecuteLaunchSequence)
 
 
+### <a id="func_SeparateSpentStage"></a>SeparateSpentStage
+
+*Parameters:* in currentStatus, out remainingStatus
+
+Separates a spent stage and the interstage from the rest of the launch vehicle after engine cutoff. The launch vehicle computer sends the separation command. The spent S-IC stage and the S-II stage leave the vehicle in this way.
+
+**Refines Operation:** [ExecuteLaunchSequence](./04_apollo11_operations.md#ExecuteLaunchSequence)
+
+
 ### <a id="func_GuideAscentTrajectory"></a>GuideAscentTrajectory
 
 *Parameters:* in ascentStatus, out guidedStatus
 
-Autonomously executes the pre-programmed flight plan, controlling engine gimbaling and staging events.
+Autonomously executes the pre-programmed flight plan and controls engine gimbaling. The launch vehicle computer also commands the stage and interstage separation events. The crew jettisons the launch escape tower.
 
-**Refines Operation:** [MonitorAscentTrajectory](./04_apollo11_operations.md#MonitorAscentTrajectory)
+**Refines Operation:** [ExecuteLaunchSequence](./04_apollo11_operations.md#ExecuteLaunchSequence)
 
 
 ### <a id="func_ObserveAscentDataFromCockpit"></a>ObserveAscentDataFromCockpit
@@ -92,6 +101,15 @@ Allows the crew to monitor spacecraft displays and provides manual inputs or abo
 Receives and analyzes telemetry on the ground to provide go/no-go decisions to the crew.
 
 **Refines Operation:** [MonitorAscentTrajectory](./04_apollo11_operations.md#MonitorAscentTrajectory)
+
+
+### <a id="func_VerifyReadinessForTranslunarInjection"></a>VerifyReadinessForTranslunarInjection
+
+*Parameters:* in currentStatus, out launchDecision
+
+Checks the launch vehicle and the spacecraft while the vehicle coasts in Earth parking orbit. The crew and the ground controllers use the result to decide if the translunar injection burn can start.
+
+**Refines Operation:** [CheckOutInEarthParkingOrbit](./04_apollo11_operations.md#CheckOutInEarthParkingOrbit)
 
 
 ### <a id="func_ProvideTranslunarInjectionThrust"></a>ProvideTranslunarInjectionThrust
@@ -121,6 +139,24 @@ Pilots the Command/Service Module after separation from the S-IVB stage.
 **Refines Operation:** [PerformTranspositionDockingExtraction](./04_apollo11_operations.md#PerformTranspositionDockingExtraction)
 
 
+### <a id="func_ExtractLanderFromLaunchVehicle"></a>ExtractLanderFromLaunchVehicle
+
+*Parameters:* in currentStatus, out extractedStatus
+
+Takes the Lunar Module out of its housing on the S-IVB stage after docking. Explosive devices release the Lunar Module. The thrusters of the Command and Service Module pull the docked vehicles away from the stage.
+
+**Refines Operation:** [PerformTranspositionDockingExtraction](./04_apollo11_operations.md#PerformTranspositionDockingExtraction)
+
+
+### <a id="func_DisposeOfUpperStage"></a>DisposeOfUpperStage
+
+*Parameters:* in currentStatus, out disposedStatus
+
+Moves the spent S-IVB stage away from the spacecraft. The stage dumps its residual propellant. Thrust from the auxiliary propulsion system and from propellant venting sends the stage on a path behind the Moon into solar orbit.
+
+**Refines Operation:** [PerformTranspositionDockingExtraction](./04_apollo11_operations.md#PerformTranspositionDockingExtraction)
+
+
 ### <a id="func_ProvideAttitudeControlThrust"></a>ProvideAttitudeControlThrust
 
 *Parameters:* in currentStatus, out newAttitudeStatus
@@ -137,6 +173,15 @@ Fires Reaction Control System thrusters to orient the spacecraft.
 Engages the docking probe and latches to form a rigid connection between two modules.
 
 **Refines Operation:** [PerformTranspositionDockingExtraction](./04_apollo11_operations.md#PerformTranspositionDockingExtraction)
+
+
+### <a id="func_UpdateNavigationState"></a>UpdateNavigationState
+
+*Parameters:* in currentStatus, out updatedStatus
+
+Determines the position and the velocity of the spacecraft from onboard measurements and from tracking data of the ground network. The result is the basis for each course correction.
+
+**Refines Operation:** [ConductMidCourseCorrections](./04_apollo11_operations.md#ConductMidCourseCorrections)
 
 
 ### <a id="func_CalculateCourseCorrection"></a>CalculateCourseCorrection
@@ -204,9 +249,18 @@ Manages the schedule for crew work, sleep, and meals.
 
 *Parameters:* in currentStatus, out postBurnStatus
 
-Fires the main engine to slow the spacecraft for lunar capture.
+Fires the main engine to slow the spacecraft into an elliptical lunar orbit. The function CircularizeLunarOrbit covers the second, shorter burn that later makes the orbit circular.
 
 **Refines Operation:** [ExecuteLOIBurn](./04_apollo11_operations.md#ExecuteLOIBurn)
+
+
+### <a id="func_CircularizeLunarOrbit"></a>CircularizeLunarOrbit
+
+*Parameters:* in currentStatus, out circularizedStatus
+
+Fires the main engine in a second, shorter burn in lunar orbit. The burn changes the elliptical orbit into a nearly circular orbit.
+
+**Refines Operation:** [ExecuteLunarOrbitCircularizationBurn](./04_apollo11_operations.md#ExecuteLunarOrbitCircularizationBurn)
 
 
 ### <a id="func_ControlLunarOrbitInsertionBurn"></a>ControlLunarOrbitInsertionBurn
@@ -216,6 +270,42 @@ Fires the main engine to slow the spacecraft for lunar capture.
 Guides the LOI burn to achieve the target orbit.
 
 **Refines Operation:** [ExecuteLOIBurn](./04_apollo11_operations.md#ExecuteLOIBurn)
+
+
+### <a id="func_ControlCabinEnvironment"></a>ControlCabinEnvironment
+
+*Parameters:* in currentStatus
+
+Keeps the cabin atmosphere fit for the crew. It controls the cabin pressure, supplies oxygen, and removes carbon dioxide and other metabolic by-products from the air. It also collects and stores the metabolic waste of the crew.
+
+**Refines Operation:** [MonitorSpacecraftSystems](./04_apollo11_operations.md#MonitorSpacecraftSystems)
+
+
+### <a id="func_GenerateAndDistributeElectricalPower"></a>GenerateAndDistributeElectricalPower
+
+*Parameters:* in currentStatus
+
+Generates electrical power on board and supplies it to the primary buses of the vehicle.
+
+**Refines Operation:** [MonitorSpacecraftSystems](./04_apollo11_operations.md#MonitorSpacecraftSystems)
+
+
+### <a id="func_ControlThermalEnvironment"></a>ControlThermalEnvironment
+
+*Parameters:* in currentStatus
+
+Removes the heat of the crew and of the equipment and keeps the cabin and the equipment inside the temperature range that they need.
+
+**Refines Operation:** [MonitorSpacecraftSystems](./04_apollo11_operations.md#MonitorSpacecraftSystems)
+
+
+### <a id="func_AlignInertialPlatform"></a>AlignInertialPlatform
+
+*Parameters:* in currentStatus, out alignedStatus
+
+Sets the inertial platform of the guidance system to a known reference direction. The crew uses star sightings. On the lunar surface the crew also uses the gravity field of the Moon.
+
+**Refines Operation:** [ConductLunarOrbitCheckouts](./04_apollo11_operations.md#ConductLunarOrbitCheckouts)
 
 
 ### <a id="func_PerformOrbitalSystemCheckouts"></a>PerformOrbitalSystemCheckouts
@@ -231,7 +321,7 @@ Performs system health checks while in lunar orbit.
 
 *Parameters:* in currentStatus, out preppedVehicle
 
-Activates and configures the Lunar Module for independent flight.
+Lets the crew transfer from the Command Module to the Lunar Module. Activates and configures the Lunar Module for independent flight.
 
 **Refines Operation:** [PrepareLMforUndocking](./04_apollo11_operations.md#PrepareLMforUndocking)
 
@@ -245,6 +335,15 @@ Physically separates the two spacecraft.
 **Refines Operation:** [PerformLMUndocking](./04_apollo11_operations.md#PerformLMUndocking)
 
 
+### <a id="func_ExecuteDescentOrbitInsertion"></a>ExecuteDescentOrbitInsertion
+
+*Parameters:* in currentStatus, out insertedStatus
+
+Fires the descent engine of the Lunar Module in a short burn. The burn moves the lander from the circular lunar orbit into the lower descent orbit.
+
+**Refines Operation:** [ExecuteDescentOrbitInsertion](./04_apollo11_operations.md#ExecuteDescentOrbitInsertion)
+
+
 ### <a id="func_ExecuteDescentBurn"></a>ExecuteDescentBurn
 
 *Parameters:* in currentStatus, out descentStatus
@@ -254,13 +353,58 @@ Manages the main engine burn for powered descent.
 **Refines Operation:** [ExecutePoweredDescentBurn](./04_apollo11_operations.md#ExecutePoweredDescentBurn)
 
 
+### <a id="func_AcquireLandingRadarData"></a>AcquireLandingRadarData
+
+*Parameters:* in currentStatus, out radarData
+
+Measures the altitude and the velocity of the lander relative to the lunar surface with the landing radar.
+
+**Refines Operation:** [MonitorDescentTelemetry](./04_apollo11_operations.md#MonitorDescentTelemetry)
+
+
+### <a id="func_ProcessDescentNavigation"></a>ProcessDescentNavigation
+
+*Parameters:* in radarData, out navigationData
+
+Combines the radar data with the inertial data of the lander. The result is the navigation information for the guidance system and for the crew.
+
+**Refines Operation:** [MonitorDescentTelemetry](./04_apollo11_operations.md#MonitorDescentTelemetry)
+
+
+### <a id="func_DisplayDescentData"></a>DisplayDescentData
+
+*Parameters:* in navigationData
+
+Shows altitude and velocity data to the crew on the cockpit displays during the landing.
+
+**Refines Operation:** [MonitorDescentTelemetry](./04_apollo11_operations.md#MonitorDescentTelemetry)
+
+
 ### <a id="func_MonitorDescent"></a>MonitorDescent
 
 *Parameters:* in currentStatus, out monitoredStatus
 
-Tracks altitude and velocity telemetry during landing.
+Lets the ground controllers track the altitude and velocity telemetry of the lander during the landing.
 
 **Refines Operation:** [MonitorDescentTelemetry](./04_apollo11_operations.md#MonitorDescentTelemetry)
+
+
+### <a id="func_SelectLandingSite"></a>SelectLandingSite
+
+*Parameters:* in currentStatus, out manualControl
+
+Lets the crew assess the landing site by eye at the point called low gate. The crew then decides to keep the automatic control or to take manual control for the landing.
+
+**Refines Operation:** [PerformManualPiloting](./04_apollo11_operations.md#PerformManualPiloting)
+
+
+### <a id="func_TouchDownAndShutDownEngine"></a>TouchDownAndShutDownEngine
+
+*Parameters:* in currentStatus, out vehicleOnSurface
+
+Detects the contact of the landing probes with the lunar surface and stops the descent engine. The landing gear then takes the touchdown loads.
+
+**Refines Operation:** [ExecutePoweredDescentBurn](./04_apollo11_operations.md#ExecutePoweredDescentBurn)
 
 
 ### <a id="func_ManuallyPilotLander"></a>ManuallyPilotLander
@@ -290,9 +434,9 @@ Prepares the cabin and suits for surface exploration.
 **Refines Operation:** [PrepareForEVA](./04_apollo11_operations.md#PrepareForEVA)
 
 
-### <a id="func_ProvideIndividualLifesupport"></a>ProvideIndividualLifesupport
+### <a id="func_ProvideIndividualLifeSupport"></a>ProvideIndividualLifeSupport
 
-Provide life support for crew member on the lunar surface outside the lander.
+Provides life support for a crew member on the lunar surface outside the lander.
 
 **Refines Operation:** [PerformLunarEVA](./04_apollo11_operations.md#PerformLunarEVA)
 
@@ -317,9 +461,18 @@ Collects and stores geological samples.
 
 ### <a id="func_DeploySurfaceExperiments"></a>DeploySurfaceExperiments
 
-*Parameters:* out scienceData
+*Parameters:* out deployedInstruments
 
-Sets up scientific instrument packages on the lunar surface.
+Sets up scientific instrument packages on the lunar surface. The function ReturnScientificData covers the data that the deployed instruments supply later.
+
+**Refines Operation:** [DeployScientificInstruments](./04_apollo11_operations.md#DeployScientificInstruments)
+
+
+### <a id="func_ReturnScientificData"></a>ReturnScientificData
+
+*Parameters:* in deployedInstruments, out scienceData
+
+Sends the data of the deployed instruments to Earth. The ground network receives the data and relays it to the science teams.
 
 **Refines Operation:** [DeployScientificInstruments](./04_apollo11_operations.md#DeployScientificInstruments)
 
@@ -459,7 +612,7 @@ Locates and recovers the crew and capsule from the ocean.
 
 ### <a id="func_ExecuteQuarantine"></a>ExecuteQuarantine
 
-*Parameters:* in crew
+*Parameters:* in crew, out securedCrew
 
 Implements biological isolation protocols for the crew.
 
@@ -475,6 +628,33 @@ Secures the collected lunar materials for scientific study.
 **Refines Operation:** [SecureLunarSamples](./04_apollo11_operations.md#SecureLunarSamples)
 
 
+### <a id="func_JettisonLaunchEscapeTower"></a>JettisonLaunchEscapeTower
+
+*Parameters:* in currentStatus, out jettisonedStatus
+
+Discards the unused launch escape tower from the spacecraft during ascent.
+
+**Refines Operation:** [JettisonLaunchEscapeSystem](./04_apollo11_operations.md#JettisonLaunchEscapeSystem)
+
+
+### <a id="func_InitiateAbort"></a>InitiateAbort
+
+*Parameters:* in ascentStatus, out abortedStatus
+
+Starts a launch abort on a command from the crew or from the automatic detection system during ascent.
+
+**Refines Operation:** [ManageAbortModes](./04_apollo11_operations.md#ManageAbortModes)
+
+
+### <a id="func_DiagnoseAndRecoverFromAlarm"></a>DiagnoseAndRecoverFromAlarm
+
+*Parameters:* in currentStatus, out recoveredStatus
+
+Finds the cause of a computer alarm and restores normal operation so that the landing can continue.
+
+**Refines Operation:** [RespondToProgramAlarms](./04_apollo11_operations.md#RespondToProgramAlarms)
+
+
 ### <a id="func_PerformLunarMission"></a>PerformLunarMission
 
 ![PerformLunarMission](../diagrams/PerformLunarMissionView.svg)
@@ -483,12 +663,14 @@ Secures the collected lunar materials for scientific study.
 
 The top-level function to transport a human crew to the lunar surface, enable exploration, and return them safely to Earth.
 
+**Refines Operation:** [Apollo11Mission](#Apollo11Mission)
+
 
 ### <a id="func_ExecuteOutboundJourney"></a>ExecuteOutboundJourney
 
 ![ExecuteOutboundJourney](../diagrams/ExecuteOutboundJourneyView.svg)
 
-*Parameters:* in launchReadySystem, in crew, out vehicleInLunarOrbit
+*Parameters:* in assembledSystem, in crew, out vehicleInLunarOrbit, out crewInLunarOrbit
 
 To execute all operations required to travel from a pre-launch state on Earth to achieving a stable orbit around the Moon.
 
@@ -497,7 +679,7 @@ To execute all operations required to travel from a pre-launch state on Earth to
 
 ![ConductLunarOperations](../diagrams/ConductLunarOperationsView.svg)
 
-*Parameters:* in vehicleInLunarOrbit, out returnReadyVehicle, out samples, out science
+*Parameters:* in vehicleInLunarOrbit, in crew, out returnReadyVehicle, out returnReadyCrew, out samples, out science
 
 To perform all operations in the lunar environment, including landing, exploration, and returning to the main vehicle in lunar orbit.
 
@@ -506,7 +688,7 @@ To perform all operations in the lunar environment, including landing, explorati
 
 ![ExecuteReturnJourney](../diagrams/ExecuteReturnJourneyView.svg)
 
-*Parameters:* in returnReadyVehicle, in samples, out recoveredCrew, out recoveredSamples
+*Parameters:* in returnReadyVehicle, in crew, in samples, out recoveredCrew, out recoveredSamples
 
 To execute all operations required to leave lunar orbit, travel back to Earth, and safely recover the crew and mission assets.
 
@@ -519,6 +701,8 @@ To execute all operations required to leave lunar orbit, travel back to Earth, a
 
 Covers final ground preparations. Corresponds to the PrepareForMissionPhase.
 
+**Refines Operation:** [PrepareForMissionPhase](./04_apollo11_operations.md#PrepareForMissionPhase)
+
 
 ### <a id="func_LaunchToOrbit"></a>LaunchToOrbit
 
@@ -528,6 +712,8 @@ Covers final ground preparations. Corresponds to the PrepareForMissionPhase.
 
 Applies motive force to overcome gravity and achieve a stable Earth orbit. Corresponds to the LaunchPhase.
 
+**Refines Operation:** [LaunchPhase](./04_apollo11_operations.md#LaunchPhase)
+
 
 ### <a id="func_SetTranslunarCourse"></a>SetTranslunarCourse
 
@@ -535,16 +721,20 @@ Applies motive force to overcome gravity and achieve a stable Earth orbit. Corre
 
 *Parameters:* in vehicleInEarthOrbit, out vehicleOnTranslunarTrajectory
 
-Executes a propulsive maneuver to leave Earth orbit and reconfigure the vehicle. Corresponds to the TransLunarInjectionPhase.
+Checks the vehicle in Earth parking orbit, then executes a propulsive maneuver to leave Earth orbit and reconfigure the vehicle. The reconfiguration ends with the extraction of the Lunar Module and the disposal of the S-IVB stage. Corresponds to the TransLunarInjectionPhase.
+
+**Refines Operation:** [TransLunarInjectionPhase](./04_apollo11_operations.md#TransLunarInjectionPhase)
 
 
 ### <a id="func_TraverseToMoon"></a>TraverseToMoon
 
 ![TraverseToMoon](../diagrams/TraverseToMoonView.svg)
 
-*Parameters:* in vehicleOnTranslunarTrajectory, out vehicleInLunarSphere
+*Parameters:* in vehicleOnTranslunarTrajectory, in crew, out vehicleInLunarSphere, out crewInLunarSphere
 
 Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastPhase.
+
+**Refines Operation:** [TransLunarCoastPhase](./04_apollo11_operations.md#TransLunarCoastPhase)
 
 
 ### <a id="func_AchieveLunarOrbit"></a>AchieveLunarOrbit
@@ -553,7 +743,9 @@ Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastP
 
 *Parameters:* in vehicleInLunarSphere, out vehicleInStableLunarOrbit
 
-Executes a propulsive maneuver for gravitational capture by the Moon. Corresponds to the LunarOrbitInsertionPhase.
+Executes a propulsive maneuver for gravitational capture by the Moon into an elliptical orbit. A second burn then changes the orbit into a nearly circular orbit. Corresponds to the LunarOrbitInsertionPhase.
+
+**Refines Operation:** [LunarOrbitInsertionPhase](./04_apollo11_operations.md#LunarOrbitInsertionPhase)
 
 
 ### <a id="func_PrepareForLanding"></a>PrepareForLanding
@@ -562,7 +754,9 @@ Executes a propulsive maneuver for gravitational capture by the Moon. Correspond
 
 *Parameters:* in combinedVehicle, out separatedLander, out separatedOrbiter
 
-Prepares and separates the landing vehicle from the main vehicle. Corresponds to the LunarOrbitOperationsDescentPreparationPhase.
+Prepares and separates the landing vehicle from the main vehicle, then lowers the orbit of the landing vehicle for the descent. Corresponds to the LunarOrbitOperationsDescentPreparationPhase.
+
+**Refines Operation:** [LunarOrbitOperationsDescentPreparationPhase](./04_apollo11_operations.md#LunarOrbitOperationsDescentPreparationPhase)
 
 
 ### <a id="func_LandOnSurface"></a>LandOnSurface
@@ -573,6 +767,8 @@ Prepares and separates the landing vehicle from the main vehicle. Corresponds to
 
 Executes a controlled, powered descent from lunar orbit to the surface. Corresponds to the PoweredDescentPhase.
 
+**Refines Operation:** [PoweredDescentPhase](./04_apollo11_operations.md#PoweredDescentPhase)
+
 
 ### <a id="func_ExploreLunarSurface"></a>ExploreLunarSurface
 
@@ -581,6 +777,8 @@ Executes a controlled, powered descent from lunar orbit to the surface. Correspo
 *Parameters:* in vehicleOnSurface, out collectedSamples, out deployedScience
 
 Conducts all planned extravehicular activities on the Moon. Corresponds to the LunarSurfaceOperationsPhase.
+
+**Refines Operation:** [LunarSurfaceOperationsPhase](./04_apollo11_operations.md#LunarSurfaceOperationsPhase)
 
 
 ### <a id="func_ReturnToOrbitAndDock"></a>ReturnToOrbitAndDock
@@ -591,6 +789,8 @@ Conducts all planned extravehicular activities on the Moon. Corresponds to the L
 
 Leaves the lunar surface, achieves orbit, and physically connects with the primary vehicle. Corresponds to the LunarAscentRendezvousPhase.
 
+**Refines Operation:** [LunarAscentRendezvousPhase](./04_apollo11_operations.md#LunarAscentRendezvousPhase)
+
 
 ### <a id="func_SetTransearthCourse"></a>SetTransearthCourse
 
@@ -599,6 +799,8 @@ Leaves the lunar surface, achieves orbit, and physically connects with the prima
 *Parameters:* in mainVehicleInLunarOrbit, out vehicleOnTransearthTrajectory
 
 Executes a propulsive maneuver to leave lunar orbit and begin the journey to Earth. Corresponds to the TransEarthInjectionPhase.
+
+**Refines Operation:** [TransEarthInjectionPhase](./04_apollo11_operations.md#TransEarthInjectionPhase)
 
 
 ### <a id="func_TraverseToEarth"></a>TraverseToEarth
@@ -609,14 +811,18 @@ Executes a propulsive maneuver to leave lunar orbit and begin the journey to Ear
 
 Navigates the vehicle to Earth and prepares for reentry. Corresponds to the TransEarthCoastPhase.
 
+**Refines Operation:** [TransEarthCoastPhase](./04_apollo11_operations.md#TransEarthCoastPhase)
+
 
 ### <a id="func_ReenterAndLand"></a>ReenterAndLand
 
 ![ReenterAndLand](../diagrams/ReenterAndLandView.svg)
 
-*Parameters:* in reentryReadyVehicle, out landedVehicle
+*Parameters:* in reentryReadyVehicle, in crew, out landedVehicle, out landedCrew
 
 Manages atmospheric entry and executes a safe landing. Corresponds to the ReentryLandingPhase.
+
+**Refines Operation:** [ReentryLandingPhase](./04_apollo11_operations.md#ReentryLandingPhase)
 
 
 ### <a id="func_RecoverCrewAndAssets"></a>RecoverCrewAndAssets
@@ -627,6 +833,8 @@ Manages atmospheric entry and executes a safe landing. Corresponds to the Reentr
 
 Retrieves the crew and vehicle and initiates post-mission protocols. Corresponds to the RecoveryQuarantinePhase.
 
+**Refines Operation:** [RecoveryQuarantinePhase](./04_apollo11_operations.md#RecoveryQuarantinePhase)
+
 
 
 ## 3. Coverage Summary
@@ -634,6 +842,6 @@ Retrieves the crew and vehicle and initiates post-mission protocols. Corresponds
 
 | Metric | Count |
 |--------|-------|
-| Total mission operations | 39 |
-| Operations with implementing functions documented | 39 |
+| Total mission operations | 45 |
+| Operations with implementing functions documented | 45 |
 

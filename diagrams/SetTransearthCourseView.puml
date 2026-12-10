@@ -14,10 +14,14 @@ portout "vehicleOnTransearthTrajectory" as E3
 rec usage "burn" as E5  <<(T,blue) action>> {
 }
 
+rec usage "^subfunctions" as E6  <<(T,blue) action>> {
+}
+
 }
 
 note as E4
 Executes a propulsive maneuver to leave lunar orbit and begin the journey to Earth. Corresponds to the TransEarthInjectionPhase.
 end note 
 E4 .. E1 
+E5 --|> E6 
 @enduml

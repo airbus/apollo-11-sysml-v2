@@ -10,7 +10,7 @@ This document places the Apollo 11 mission in the context of the broader Apollo 
 
 ## 2. Apollo Program
 
-The Apollo program, also known as Project Apollo, was the United States human spaceflight program led by NASA, which landed the first humans on the Moon in 1969.
+The Apollo program, also known as Project Apollo, was the United States human spaceflight program led by NASA, which landed the first humans on the Moon in 1969. Only Apollo 11 is modeled in detail. The other missions are summaries only. They have a text description and, for some, the crew. They have no goals, system or context. Source of the mission summaries: https://en.wikipedia.org/wiki/Apollo_program.
 
 
 

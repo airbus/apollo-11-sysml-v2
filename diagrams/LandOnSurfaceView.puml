@@ -14,10 +14,31 @@ portout "vehicleOnSurface" as E3
 rec usage "burn" as E5  <<(T,blue) action>> {
 }
 
-rec usage "monitor" as E6  <<(T,blue) action>> {
+rec usage "acquireData" as E6  <<(T,blue) action>> {
 }
 
-rec usage "pilot" as E7  <<(T,blue) action>> {
+rec usage "processNavigation" as E7  <<(T,blue) action>> {
+}
+
+rec usage "displayData" as E8  <<(T,blue) action>> {
+}
+
+rec usage "monitor" as E9  <<(T,blue) action>> {
+}
+
+rec usage "selectSite" as E10  <<(T,blue) action>> {
+}
+
+rec usage "pilot" as E11  <<(T,blue) action>> {
+}
+
+rec usage "touchDown" as E12  <<(T,blue) action>> {
+}
+
+rec usage "diagnoseAlarm" as E13  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E14  <<(T,blue) action>> {
 }
 
 }
@@ -26,4 +47,13 @@ note as E4
 Executes a controlled, powered descent from lunar orbit to the surface. Corresponds to the PoweredDescentPhase.
 end note 
 E4 .. E1 
+E5 --|> E14 
+E6 --|> E14 
+E7 --|> E14 
+E8 --|> E14 
+E9 --|> E14 
+E10 --|> E14 
+E11 --|> E14 
+E12 --|> E14 
+E13 --|> E14 
 @enduml

@@ -20,16 +20,28 @@ rec usage "provideThrust1" as E6  <<(T,blue) action>> {
 rec usage "provideThrust2" as E7  <<(T,blue) action>> {
 }
 
-rec usage "provideThrust3" as E8  <<(T,blue) action>> {
+rec usage "separateStage" as E8  <<(T,blue) action>> {
 }
 
-rec usage "guide" as E9  <<(T,blue) action>> {
+rec usage "provideThrust3" as E9  <<(T,blue) action>> {
 }
 
-rec usage "observe" as E10  <<(T,blue) action>> {
+rec usage "guide" as E10  <<(T,blue) action>> {
 }
 
-rec usage "analyze" as E11  <<(T,blue) action>> {
+rec usage "observe" as E11  <<(T,blue) action>> {
+}
+
+rec usage "analyze" as E12  <<(T,blue) action>> {
+}
+
+rec usage "jettisonTower" as E13  <<(T,blue) action>> {
+}
+
+rec usage "initiateAbort" as E14  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E15  <<(T,blue) action>> {
 }
 
 }
@@ -38,4 +50,14 @@ note as E4
 Applies motive force to overcome gravity and achieve a stable Earth orbit. Corresponds to the LaunchPhase.
 end note 
 E4 .. E1 
+E5 --|> E15 
+E6 --|> E15 
+E7 --|> E15 
+E8 --|> E15 
+E9 --|> E15 
+E10 --|> E15 
+E11 --|> E15 
+E12 --|> E15 
+E13 --|> E15 
+E14 --|> E15 
 @enduml

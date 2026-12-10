@@ -17,10 +17,19 @@ rec usage "burn" as E5  <<(T,blue) action>> {
 rec usage "control" as E6  <<(T,blue) action>> {
 }
 
+rec usage "circularize" as E7  <<(T,blue) action>> {
+}
+
+rec usage "^subfunctions" as E8  <<(T,blue) action>> {
+}
+
 }
 
 note as E4
-Executes a propulsive maneuver for gravitational capture by the Moon. Corresponds to the LunarOrbitInsertionPhase.
+Executes a propulsive maneuver for gravitational capture by the Moon into an elliptical orbit. A second burn then changes the orbit into a nearly circular orbit. Corresponds to the LunarOrbitInsertionPhase.
 end note 
 E4 .. E1 
+E5 --|> E8 
+E6 --|> E8 
+E7 --|> E8 
 @enduml
