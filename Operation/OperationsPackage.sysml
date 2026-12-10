@@ -52,7 +52,7 @@ package OperationsPackage {
 		doc /* A series of system health checks performed on the CSM and LM while in lunar orbit. */
 	}
 	action def PrepareLMforUndocking :> Operation {
-		doc /* The process of activating the Lunar Module's systems and configuring it for independent flight. */
+		doc /* The process of activating the Lunar Module's systems and configuring it for independent flight. The crew transfers from the Command Module to the Lunar Module. */
 	}
 	action def PerformLMUndocking :> Operation {
 		doc /* The physical separation of the Lunar Module from the Command Module in lunar orbit. */

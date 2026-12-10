@@ -16,7 +16,7 @@ package TechnicalIndividualsPackage {
 	individual part def 'SA-500D' :> SaturnV {
 		 doc /* Dynamic testing. Used to evaluate the vehicle's response to vibrations. On display at the U.S. Space & Rocket Center, Huntsville, Alabama. */
 	}
-	individual part def 'S-IC-T' :> SaturnV {
+	individual part def 'S-IC-T' :> 'S-IC' {
 		doc /*  All Systems Test. First stage used for static test firing at Marshall Space Flight Center. On display at Kennedy Space Center. */	
 	}
 	individual part def 'SA-501' :> SaturnV {	
@@ -34,8 +34,24 @@ package TechnicalIndividualsPackage {
 	individual part def 'SA-505' :> SaturnV {
 		doc /* Apollo 10. Second crewed trans-lunar injection of complete Apollo spacecraft with LM; Only Saturn V launched from Pad 39B. */	
 	}
+	individual part def 'S-IC-6' :> 'S-IC' {
+		doc /* The first stage of SA-506. */
+	}
+	individual part def 'S-II-6' :> 'S-II' {
+		doc /* The second stage of SA-506. */
+	}
+	individual part def 'S-IVB-506' :> 'S-IVB' {
+		doc /* The third stage of SA-506. */
+	}
+	individual part def 'IU-506' :> SaturnVInstrumentUnit {
+		doc /* The instrument unit of SA-506. */
+	}
 	individual part def 'SA-506' :> SaturnV {
 		doc /* Apollo 11. First crewed lunar landing, at Sea of Tranquility. */
+		individual part :>> stage1 : 'S-IC-6';
+		individual part :>> stage2 : 'S-II-6';
+		individual part :>> stage3 : 'S-IVB-506';
+		individual part :>> instrumentUnit : 'IU-506';
 	}
 	individual part def 'SA-507' :> SaturnV {
 		doc /* Apollo 12. Vehicle was struck twice by lightning shortly after liftoff, but did not suffer serious damage. Made second crewed lunar landing, near Surveyor 3 at Ocean of Storms*/

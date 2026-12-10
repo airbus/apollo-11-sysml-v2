@@ -60,7 +60,7 @@ package SystemSpecificationPackage {
 		requirement 'clr-R044' : LMStagingInterfaceSeparation;
 		requirement 'clr-R045' : EVAInterfaceSecureConnection;
 		requirement 'clr-R046' : LVPayloadInterfaceStructural;
-		requirement 'clr-R047' : SLALMDeployment;
+		requirement 'clr-R047' : SLAPanelJettisonLMRelease;
 		requirement 'clr-R048' : LESInterfaceStructuralIntegrity;
 		requirement 'clr-R049' : LESInterfaceCommandReliability;
 		requirement 'clr-R050' : LMDSVelocityLimits;	
@@ -79,7 +79,7 @@ package SystemSpecificationPackage {
 		requirement 'clr-R073' : MaterialVacuumResistance;
 		requirement 'clr-R075' : ImageResolutionStandard;
 		requirement 'clr-R076' : WasteStorageVolume;
-		requirement 'clr-R077' : VHFAudioBandwidth;
+		requirement 'clr-R077' : VHFLinkFrequencyBand;
 		requirement 'clr-R078' : SystemRedundancyMapping;
 		requirement 'clr-R079' : MedicalKitSpecification;
 		requirement 'clr-R080' : GroundArchivalProtocol;

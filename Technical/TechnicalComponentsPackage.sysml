@@ -83,7 +83,7 @@ package TechnicalComponentsPackage {
 		attribute :>> failureRate = 2.0E-6 [1/h];		
 		
 		port umbilicalPort : UmbilicalPort;
-		port launchVehicleInterfacePort : ~StagingPort;
+		port slaInterfacePort : ~StagingPort;
 	}
 
 	part def ApolloCommandServiceModule :> HardwareComponent, PowerConsumer, PowerProvider {
@@ -159,7 +159,7 @@ package TechnicalComponentsPackage {
 
 		interface cmLMDocking : DockingInterface connect commandServiceModule.commandModule.dockingPort to  lunarModule.lunarModuleAscentStage.dockingPort;
 		
-		interface : StagingInterface connect spacecraftLMAdapter.csmInterfacePort to commandServiceModule.serviceModule.launchVehicleInterfacePort;
+		interface : StagingInterface connect spacecraftLMAdapter.csmInterfacePort to commandServiceModule.serviceModule.slaInterfacePort;
 		interface lesConnection : LESInterface connect commandServiceModule.commandModule.lesInterfacePort to launchEscapeSystem.cmInterfacePort;
 	}
 
@@ -183,7 +183,7 @@ package TechnicalComponentsPackage {
 	}
 
 	part def 'F-1' :> RocketEngine {
-		doc /* A single-chamber liquid-propellant rocket engine, the most powerful ever built, used in the S-IC first stage. */
+		doc /* A single-chamber liquid-propellant rocket engine. It is the most powerful single-chamber liquid-fuel engine ever built. It powered the S-IC first stage. */
 		attribute thrustSeaLevel :> ISQ::force = 6770 ['kN'];
 		attribute :>> thrustVacuum = 7770 ['kN'];
 		attribute :>> specificImpulseVacuum = 304 ['s'];
@@ -191,7 +191,7 @@ package TechnicalComponentsPackage {
 	}
 
 	part def 'J-2' :> RocketEngine {
-		doc /* A liquid-fuel cryogenic rocket engine used in the S-II and S-IVB stages, notable for its restart capability. */
+		doc /* A liquid-fuel cryogenic rocket engine used in the S-II and S-IVB stages. The S-IVB engine could restart in orbit. The S-II engines had no restart role. */
 		attribute :>> thrustVacuum = 1033 ['kN'];
 		attribute :>> specificImpulseVacuum = 421 ['s'];
 	}
@@ -229,7 +229,8 @@ package TechnicalComponentsPackage {
 		doc /* The first stage of the Saturn V, providing about 7.6 million pounds of thrust for liftoff. */
 		attribute :>> propellantMass = 2077000 [kg];
 		attribute :>> dryMass = 137000 [kg];
-	   
+		attribute thrustSeaLevel :> ISQ::force = engine1.thrustSeaLevel + engine2.thrustSeaLevel + engine3.thrustSeaLevel + engine4.thrustSeaLevel + engine5.thrustSeaLevel;
+
 		port upperStagePort : StagingPort;
 		
 		part engine1 : 'F-1';

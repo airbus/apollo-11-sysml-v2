@@ -80,10 +80,10 @@ package Apollo11MissionExecutionPackage {
 				doc /* State Activation: LaunchPhase begins with liftoff. */
 				attribute missionTime :> ISQ::time = 0 [s];
 				snapshot missionSystemAtT0 :> apollo11MissionSystem {
-					attribute velocity :> ISQ::speed = 0 ['m⋅s⁻¹'];
+					attribute earthFixedVelocity :> ISQ::speed = 0 ['m⋅s⁻¹']; // Speed relative to the rotating Earth.
 					part :>> launchVehicle {
 						part :>> stage1 {
-							attribute thrust :> ISQ::force = 35100 ['kN'];
+							attribute liftoffThrust :> ISQ::force = launchVehicle.stage1.thrustSeaLevel; // The sum of the five F-1 sea-level thrust values.
 						}
 						perform LaunchSystem::provideStage1Thrust :>> provideStage1Thrust;
 						perform LaunchSystem::guideAscentTrajectory :>> guideAscentTrajectory;
@@ -99,11 +99,11 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atSICSeparation {
-				doc /* Separation Event: The S-IC first stage separates. */
-				attribute missionTime :> ISQ::time = 168 [s];
+				doc /* Separation Event: The S-IC first stage separates. The time is the S-IC engine cutoff at +2m 41.66s. Source: Saturn V Step-by-Step. */
+				attribute missionTime :> ISQ::time = 162 [s];
 				snapshot missionSystemAtS1Sep :> apollo11MissionSystem {
-					attribute velocity :> ISQ::speed = 2400 ['m⋅s⁻¹'];
-					attribute altitude :> ISQ::length = 67 ['km'];
+					attribute earthFixedVelocity :> ISQ::speed = 2400 ['m⋅s⁻¹']; // Probably relative to the rotating Earth (S-IC maximum velocity 7,882.9 ft/s, Saturn V Step-by-Step). The inertial speed at S-IC cutoff is 9,068.6 ft/s.
+					attribute altitude :> ISQ::length = 66.1 ['km']; // 35.7 nautical miles at S-IC cutoff.
 					part :>> launchVehicle {
 						perform LaunchSystem::provideStage2Thrust :>> provideStage2Thrust;
 					}
@@ -123,11 +123,11 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atSIISeparation {
-				doc /* Separation Event: The S-II second stage separates. */
-				attribute missionTime :> ISQ::time = 540 [s];
+				doc /* Separation Event: The S-II second stage separates. Source: Saturn V Step-by-Step, +9m 9s. */
+				attribute missionTime :> ISQ::time = 549 [s];
 				snapshot missionSystemAtS2Sep :> apollo11MissionSystem {
-					attribute velocity :> ISQ::speed = 6800 ['m⋅s⁻¹'];
-					attribute altitude :> ISQ::length = 185 ['km'];
+					attribute inertialVelocity :> ISQ::speed = 6800 ['m⋅s⁻¹']; // Speed relative to inertial space. The source value at S-II cutoff is 22,690.6 ft/s (6,916 m/s).
+					attribute altitude :> ISQ::length = 187.2 ['km']; // 101.1 nautical miles.
 					part :>> launchVehicle {
 						perform LaunchSystem::provideOrbitInsertionThrust :>> provideOrbitInsertionThrust;
 					}
@@ -156,7 +156,7 @@ package Apollo11MissionExecutionPackage {
 				attribute missionTime :> ISQ::time = 10203.1 [s];
 				snapshot missionSystemAtTLIEnd :> apollo11MissionSystem {
 					attribute status: String = "Translunar trajectory established";
-					attribute velocity :> ISQ::speed = 10840 ['m⋅s⁻¹'];
+					attribute inertialVelocity :> ISQ::speed = 10840 ['m⋅s⁻¹']; // Speed relative to inertial space.
 				}
 			}
 		}
@@ -247,10 +247,10 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atLOIComplete {
-				doc /* The LOI burn is complete and the spacecraft is in a stable orbit. The time is the LOI start plus the 360 s burn length. */
+				doc /* The LOI burn is complete and the spacecraft is in an elliptical lunar orbit. The time is the LOI start plus the 360 s burn length. */
 				attribute missionTime :> ISQ::time = 273350.4 [s];
 				snapshot missionSystemAtLOIEnd :> apollo11MissionSystem {
-					attribute status: String = "In stable elliptical lunar orbit";
+					attribute status: String = "In elliptical lunar orbit";
 					attribute orbitalParameters: String = "113km x 314km";
 				}
 			}

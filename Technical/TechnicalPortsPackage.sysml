@@ -41,7 +41,7 @@ package TechnicalPortsPackage {
 		doc /* A single definition for an umbilical port, viewed from the 'supplier' (e.g., Service Module). */
 		out item power : ElectricalPower;
 		out item lifeSupport : LifeSupportFlows;
-		out item dataAndControl : CommandSignal;
+		inout item dataAndControl : CommandSignal;
 	}
 	
 	port def DockingPort {
@@ -55,7 +55,8 @@ package TechnicalPortsPackage {
 		doc /* A single definition for the Lunar Module staging port, viewed from the 'platform' (Descent Stage). */
 		inout item loads : StructuralLoad;
 		out item commands : CommandSignal;
-		out item powerAndData : ElectricalPower;
+		out item power : ElectricalPower;
+		out item data : TelemetryData;
 	}
 	
 	port def EVAUmbilicalPort {

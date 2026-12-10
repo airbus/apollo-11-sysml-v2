@@ -477,17 +477,17 @@ package TechnicalRequirementsPackage {
 	requirement def <'CLR-R046'> LVPayloadInterfaceStructural {
 		doc /* The interface between the SaturnVInstrumentUnit and the ApolloSpacecraftLMAdapter shall withstand all structural loads during launch and ascent. */
 		@Rationale {
-			text = "This interface bears the entire mechanical load of the 45-ton Apollo spacecraft stack during its most violent flight phase.";
+			text = "This interface bears the entire mechanical load of the ApolloSpacecraft stack (see its mass attribute) during its most violent flight phase.";
 		}
 		#refinement dependency LVPayloadInterfaceStructural to FunctionalRequirementsPackage::'FLR-R008';
 	}
 	
-	requirement def <'CLR-R047'> SLALMDeployment {
-		doc /* The ApolloSpacecraftLMAdapter shall deploy the Lunar Module upon command with sufficient force to prevent re-contact. */
+	requirement def <'CLR-R047'> SLAPanelJettisonLMRelease {
+		doc /* The ApolloSpacecraftLMAdapter shall jettison its panels upon command and release the Lunar Module for extraction by the CSM without re-contact. */
 		@Rationale {
-			text = "A successful and clean deployment of the LM after transposition and docking is critical to beginning the lunar phase of the mission.";
+			text = "The SLA panels are jettisoned before docking. The CSM then docks with the LM and extracts it from the S-IVB stage. The SLA does not deploy the LM. A clean panel jettison gives the CSM and crew a clear path for the LM extraction.";
 		}
-		#refinement dependency SLALMDeployment to FunctionalRequirementsPackage::'FLR-R022';
+		#refinement dependency SLAPanelJettisonLMRelease to FunctionalRequirementsPackage::'FLR-R022';
 	}
 	
 	requirement def <'CLR-R048'> LESInterfaceStructuralIntegrity {
@@ -854,8 +854,8 @@ package TechnicalRequirementsPackage {
 	}	
 
 	requirement def <'CLR-R075'> ImageResolutionStandard {
-		doc /* The visual data capture system shall provide a minimum resolution of 2k for still images 
-			and 16mm equivalent for motion film. */
+		doc /* The visual data capture system shall record still images on 70 mm film
+			and motion pictures on 16 mm film. */
 		@Rationale {
 			text = "High-resolution imagery is necessary to meet scientific documentation and public prestige goals.";
 		}
@@ -871,7 +871,7 @@ package TechnicalRequirementsPackage {
 		#refinement dependency 'CLR-R076' to FunctionalRequirementsPackage::'FLR-R108';
 	}
 
-	requirement def <'CLR-R077'> VHFAudioBandwidth {
+	requirement def <'CLR-R077'> VHFLinkFrequencyBand {
 		doc /* The cross-vehicle audio link shall operate within the 250-300 MHz range with a signal-to-noise 
 			ratio of at least 20dB. */
 		@Rationale {
