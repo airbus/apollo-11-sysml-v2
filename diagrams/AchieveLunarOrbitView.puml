@@ -1,0 +1,26 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "AchieveLunarOrbit" as E1  <<(T,blue) action  def>> {
+portin "vehicleInLunarSphere" as E2  
+portout "vehicleInStableLunarOrbit" as E3  
+rec usage "burn" as E5  <<(T,blue) action>> {
+}
+
+rec usage "control" as E6  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Executes a propulsive maneuver for gravitational capture by the Moon. Corresponds to the LunarOrbitInsertionPhase.
+end note 
+E4 .. E1 
+@enduml

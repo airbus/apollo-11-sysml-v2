@@ -1,0 +1,28 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "PrepareForLaunch" as E1  <<(T,blue) action  def>> {
+portin "assembledVehicle" as E2  
+portin "crew" as E3  
+portout "launchReadyVehicle" as E4  
+portout "readyCrew" as E5  
+rec usage "load" as E7  <<(T,blue) action>> {
+}
+
+rec usage "board" as E8  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+Covers final ground preparations. Corresponds to the PrepareForMissionPhase.
+end note 
+E6 .. E1 
+@enduml

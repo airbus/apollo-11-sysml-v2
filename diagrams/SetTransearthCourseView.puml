@@ -1,0 +1,23 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "SetTransearthCourse" as E1  <<(T,blue) action  def>> {
+portin "mainVehicleInLunarOrbit" as E2  
+portout "vehicleOnTransearthTrajectory" as E3  
+rec usage "burn" as E5  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Executes a propulsive maneuver to leave lunar orbit and begin the journey to Earth. Corresponds to the TransEarthInjectionPhase.
+end note 
+E4 .. E1 
+@enduml

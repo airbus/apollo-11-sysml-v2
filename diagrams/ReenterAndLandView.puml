@@ -1,0 +1,32 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ReenterAndLand" as E1  <<(T,blue) action  def>> {
+portin "reentryReadyVehicle" as E2  
+portout "landedVehicle" as E3  
+rec usage "separate" as E5  <<(T,blue) action>> {
+}
+
+rec usage "guide" as E6  <<(T,blue) action>> {
+}
+
+rec usage "deploy" as E7  <<(T,blue) action>> {
+}
+
+rec usage "splashdown" as E8  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Manages atmospheric entry and executes a safe landing. Corresponds to the ReentryLandingPhase.
+end note 
+E4 .. E1 
+@enduml

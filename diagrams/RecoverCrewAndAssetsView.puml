@@ -1,0 +1,31 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "RecoverCrewAndAssets" as E1  <<(T,blue) action  def>> {
+portin "landedVehicle" as E2  
+portin "samplesOnboard" as E3  
+portout "securedCrew" as E4  
+portout "securedSamples" as E5  
+rec usage "retrieve" as E7  <<(T,blue) action>> {
+}
+
+rec usage "quarantine" as E8  <<(T,blue) action>> {
+}
+
+rec usage "secure" as E9  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+Retrieves the crew and vehicle and initiates post-mission protocols. Corresponds to the RecoveryQuarantinePhase.
+end note 
+E6 .. E1 
+@enduml

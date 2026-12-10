@@ -1,0 +1,34 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ExecuteReturnJourney" as E1  <<(T,blue) action  def>> {
+portin "returnReadyVehicle" as E2  
+portin "samples" as E3  
+portout "recoveredCrew" as E4  
+portout "recoveredSamples" as E5  
+rec usage "tei" as E7  <<(T,blue) action>> {
+}
+
+rec usage "coast" as E8  <<(T,blue) action>> {
+}
+
+rec usage "land" as E9  <<(T,blue) action>> {
+}
+
+rec usage "recover" as E10  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+To execute all operations required to leave lunar orbit, travel back to Earth, and safely recover the crew and mission assets.
+end note 
+E6 .. E1 
+@enduml

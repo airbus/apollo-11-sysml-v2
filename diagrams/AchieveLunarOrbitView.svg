@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="271px" preserveAspectRatio="none" style="width:627px;height:271px;" version="1.1" viewBox="0 0 627 271" width="627px" zoomAndPan="magnify"><defs><filter height="300%" id="fihine8xcqch5" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#fihine8xcqch5)" height="194.22" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="285" x="323.5" y="43.1855"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="285" x="323.5" y="43.1855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="70" x="431" y="60.6426">«action  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="100" x="416" y="75.7363">AchieveLunarOrbit</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="138" x="441.5" y="22.1094">vehicleInLunarSphere</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="504.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="163" x="384" y="257.9388">vehicleInStableLunarOrbit</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="459.5" y="231.4055"/><g id="E1.E5"><rect fill="#F8F8F8" filter="url(#fihine8xcqch5)" height="45.1875" id="E5" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="347.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="351" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="25" x="362" y="129.2363">burn</text></g><g id="E1.E6"><rect fill="#F8F8F8" filter="url(#fihine8xcqch5)" height="45.1875" id="E6" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="483.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="487" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="492" y="184.2363">control</text></g><path d="M6,13.6855 L6,72.7402 L307,72.7402 L307,23.6855 L297,13.6855 L6,13.6855 " fill="#ECECEC" filter="url(#fihine8xcqch5)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M297,13.6855 L297,23.6855 L307,23.6855 L297,13.6855 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="276" x="12" y="32.1807">Executes a propulsive maneuver for gravitational</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="237" x="12" y="48.5322">capture by the Moon. Corresponds to the</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="150" x="12" y="64.8838">LunarOrbitInsertionPhase.</text><!--MD5=[b52a7b50dc9c119e34bd1e8f1b1415df]
+link E4 to E1--><path d="M307.08,71.5755 C309.91,71.9555 312.72,72.3255 315.5,72.6855 C316.9372,72.869 318.3421,73.0383 319.7166,73.1945 C320.4039,73.2726 321.0836,73.3474 321.756,73.4191 C322.0922,73.4549 322.4266,73.4899 322.7591,73.5242 C322.9254,73.5413 323.0912,73.5583 323.2566,73.575 " fill="none" id="E4-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[41f375677e123ba7bd41f1533bfca801]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "AchieveLunarOrbit" as E1  <<(T,blue) action  def>> {
+portin "vehicleInLunarSphere" as E2  
+portout "vehicleInStableLunarOrbit" as E3  
+rec usage "burn" as E5  <<(T,blue) action>> {
+}
+
+rec usage "control" as E6  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Executes a propulsive maneuver for gravitational capture by the Moon. Corresponds to the LunarOrbitInsertionPhase.
+end note 
+E4 .. E1 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

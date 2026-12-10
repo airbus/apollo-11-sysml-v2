@@ -1,0 +1,34 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ConductLunarOperations" as E1  <<(T,blue) action  def>> {
+portin "vehicleInLunarOrbit" as E2  
+portout "returnReadyVehicle" as E3  
+portout "samples" as E4  
+portout "science" as E5  
+rec usage "prepLanding" as E7  <<(T,blue) action>> {
+}
+
+rec usage "land" as E8  <<(T,blue) action>> {
+}
+
+rec usage "explore" as E9  <<(T,blue) action>> {
+}
+
+rec usage "ascendAndDock" as E10  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+To perform all operations in the lunar environment, including landing, exploration, and returning to the main vehicle in lunar orbit.
+end note 
+E6 .. E1 
+@enduml

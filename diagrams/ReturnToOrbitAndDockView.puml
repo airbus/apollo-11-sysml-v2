@@ -1,0 +1,40 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ReturnToOrbitAndDock" as E1  <<(T,blue) action  def>> {
+portin "ascentVehicleOnSurface" as E2  
+portin "mainVehicleInOrbit" as E3  
+portin "samplesToTransfer" as E4  
+portout "mainVehicleWithCrew" as E5  
+rec usage "ascend" as E7  <<(T,blue) action>> {
+}
+
+rec usage "calculate" as E8  <<(T,blue) action>> {
+}
+
+rec usage "rendezvous" as E9  <<(T,blue) action>> {
+}
+
+rec usage "dock" as E10  <<(T,blue) action>> {
+}
+
+rec usage "transfer" as E11  <<(T,blue) action>> {
+}
+
+rec usage "jettison" as E12  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+Leaves the lunar surface, achieves orbit, and physically connects with the primary vehicle. Corresponds to the LunarAscentRendezvousPhase.
+end note 
+E6 .. E1 
+@enduml

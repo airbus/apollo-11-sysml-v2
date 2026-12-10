@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="263px" preserveAspectRatio="none" style="width:916px;height:263px;" version="1.1" viewBox="0 0 916 263" width="916px" zoomAndPan="magnify"><defs><filter height="300%" id="f104ofjkms37sh" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#f104ofjkms37sh)" height="186.22" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="594" x="303.5" y="43.1855"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="594" x="303.5" y="43.1855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="70" x="565.5" y="60.6426">«action  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="92" x="554.5" y="75.7363">TraverseToMoon</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="196" x="707.5" y="22.1094">vehicleOnTranslunarTrajectory</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="799.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="138" x="531.5" y="249.9388">vehicleInLunarSphere</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="594.5" y="223.4055"/><g id="E1.E5"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E5" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="60" x="642.5" y="88.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="649" y="106.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="648" y="121.2363">calculate</text></g><g id="E1.E6"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E6" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="553.5" y="88.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="557" y="106.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="562" y="121.2363">correct</text></g><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="101" x="417" y="88.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="444" y="106.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="90" x="422.5" y="121.2363">monitorOnboard</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="94" x="600.5" y="143.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="624" y="161.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="83" x="606" y="176.2363">monitorGround</text></g><g id="E1.E9"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E9" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="327.5" y="88.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="331" y="106.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="333.5" y="121.2363">comms</text></g><g id="E1.E10"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E10" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="89" x="378" y="143.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="399" y="161.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="78" x="383.5" y="176.2363">trackAndRelay</text></g><g id="E1.E11"><rect fill="#F8F8F8" filter="url(#f104ofjkms37sh)" height="45.1875" id="E11" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="778.5" y="143.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="782" y="161.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="21" x="795" y="176.2363">rest</text></g><path d="M6,21.6855 L6,64.3887 L287,64.3887 L287,31.6855 L277,21.6855 L6,21.6855 " fill="#ECECEC" filter="url(#f104ofjkms37sh)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M277,21.6855 L277,31.6855 L287,31.6855 L277,21.6855 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="256" x="12" y="40.1807">Navigates the vehicle across cislunar space.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="253" x="12" y="56.5322">Corresponds to the TransLunarCoastPhase.</text><!--MD5=[b52a7b50dc9c119e34bd1e8f1b1415df]
+link E4 to E1--><path d="M287.23,63.9955 C290.01,64.2455 292.77,64.4755 295.5,64.6855 C296.9716,64.8002 298.7212,64.9056 300.7314,65.0025 C301.2339,65.0267 301.7528,65.0504 302.2876,65.0736 C302.555,65.0852 302.8265,65.0966 303.1019,65.1079 " fill="none" id="E4-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[14802bd1c1dbb7c256fec0878eb20f95]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "TraverseToMoon" as E1  <<(T,blue) action  def>> {
+portin "vehicleOnTranslunarTrajectory" as E2  
+portout "vehicleInLunarSphere" as E3  
+rec usage "calculate" as E5  <<(T,blue) action>> {
+}
+
+rec usage "correct" as E6  <<(T,blue) action>> {
+}
+
+rec usage "monitorOnboard" as E7  <<(T,blue) action>> {
+}
+
+rec usage "monitorGround" as E8  <<(T,blue) action>> {
+}
+
+rec usage "comms" as E9  <<(T,blue) action>> {
+}
+
+rec usage "trackAndRelay" as E10  <<(T,blue) action>> {
+}
+
+rec usage "rest" as E11  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastPhase.
+end note 
+E4 .. E1 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

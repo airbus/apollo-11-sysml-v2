@@ -1,0 +1,41 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "LaunchToOrbit" as E1  <<(T,blue) action  def>> {
+portin "launchReadyVehicle" as E2  
+portout "vehicleInEarthOrbit" as E3  
+rec usage "countdown" as E5  <<(T,blue) action>> {
+}
+
+rec usage "provideThrust1" as E6  <<(T,blue) action>> {
+}
+
+rec usage "provideThrust2" as E7  <<(T,blue) action>> {
+}
+
+rec usage "provideThrust3" as E8  <<(T,blue) action>> {
+}
+
+rec usage "guide" as E9  <<(T,blue) action>> {
+}
+
+rec usage "observe" as E10  <<(T,blue) action>> {
+}
+
+rec usage "analyze" as E11  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Applies motive force to overcome gravity and achieve a stable Earth orbit. Corresponds to the LaunchPhase.
+end note 
+E4 .. E1 
+@enduml

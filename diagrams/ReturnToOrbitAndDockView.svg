@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="271px" preserveAspectRatio="none" style="width:859px;height:271px;" version="1.1" viewBox="0 0 859 271" width="859px" zoomAndPan="magnify"><defs><filter height="300%" id="f1r7uuqbnuq5t2" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#f1r7uuqbnuq5t2)" height="194.22" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="499" x="341.5" y="43.1855"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="499" x="341.5" y="43.1855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="70" x="556" y="60.6426">«action  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="126" x="528" y="75.7363">ReturnToOrbitAndDock</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="156" x="313.5" y="22.1094">ascentVehicleOnSurface</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="385.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="118" x="500.5" y="22.1094">mainVehicleInOrbit</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="553.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="123" x="666" y="22.1094">samplesToTransfer</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="721.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="136" x="522.5" y="257.9388">mainVehicleWithCrew</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="584.5" y="231.4055"/><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#f1r7uuqbnuq5t2)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="549.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="553" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="41" x="556" y="129.2363">ascend</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#f1r7uuqbnuq5t2)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="60" x="454.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="461" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="460" y="129.2363">calculate</text></g><g id="E1.E9"><rect fill="#F8F8F8" filter="url(#f1r7uuqbnuq5t2)" height="45.1875" id="E9" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="74" x="557.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="571" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="63" x="563" y="184.2363">rendezvous</text></g><g id="E1.E10"><rect fill="#F8F8F8" filter="url(#f1r7uuqbnuq5t2)" height="45.1875" id="E10" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="400.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="404" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="26" x="414.5" y="184.2363">dock</text></g><g id="E1.E11"><rect fill="#F8F8F8" filter="url(#f1r7uuqbnuq5t2)" height="45.1875" id="E11" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="365.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="369" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="371.5" y="129.2363">transfer</text></g><g id="E1.E12"><rect fill="#F8F8F8" filter="url(#f1r7uuqbnuq5t2)" height="45.1875" id="E12" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="700.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="704" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="40" x="707.5" y="184.2363">jettison</text></g><path d="M6,13.6855 L6,72.7402 L325,72.7402 L325,23.6855 L315,13.6855 L6,13.6855 " fill="#ECECEC" filter="url(#f1r7uuqbnuq5t2)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M315,13.6855 L315,23.6855 L325,23.6855 L315,13.6855 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="256" x="12" y="32.1807">Leaves the lunar surface, achieves orbit, and</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="258" x="12" y="48.5322">physically connects with the primary vehicle.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="298" x="12" y="64.8838">Corresponds to the LunarAscentRendezvousPhase.</text><!--MD5=[d3b0778c578c41f50a30781f070c4f67]
+link E6 to E1--><path d="M325.04,71.8055 C327.88,72.1155 330.7,72.4155 333.5,72.6855 C335.4913,72.8812 337.5778,73.0609 339.7537,73.226 C340.2977,73.2673 340.8473,73.3077 341.4023,73.3471 " fill="none" id="E6-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[6bc07b776e4d8f6f49a9a8a849d326a5]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ReturnToOrbitAndDock" as E1  <<(T,blue) action  def>> {
+portin "ascentVehicleOnSurface" as E2  
+portin "mainVehicleInOrbit" as E3  
+portin "samplesToTransfer" as E4  
+portout "mainVehicleWithCrew" as E5  
+rec usage "ascend" as E7  <<(T,blue) action>> {
+}
+
+rec usage "calculate" as E8  <<(T,blue) action>> {
+}
+
+rec usage "rendezvous" as E9  <<(T,blue) action>> {
+}
+
+rec usage "dock" as E10  <<(T,blue) action>> {
+}
+
+rec usage "transfer" as E11  <<(T,blue) action>> {
+}
+
+rec usage "jettison" as E12  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+Leaves the lunar surface, achieves orbit, and physically connects with the primary vehicle. Corresponds to the LunarAscentRendezvousPhase.
+end note 
+E6 .. E1 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

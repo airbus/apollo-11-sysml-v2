@@ -1,0 +1,30 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "PrepareForLanding" as E1  <<(T,blue) action  def>> {
+portin "combinedVehicle" as E2  
+portout "separatedLander" as E3  
+portout "separatedOrbiter" as E4  
+rec usage "checkout" as E6  <<(T,blue) action>> {
+}
+
+rec usage "prep" as E7  <<(T,blue) action>> {
+}
+
+rec usage "undock" as E8  <<(T,blue) action>> {
+}
+
+}
+
+note as E5
+Prepares and separates the landing vehicle from the main vehicle. Corresponds to the LunarOrbitOperationsDescentPreparationPhase.
+end note 
+E5 .. E1 
+@enduml

@@ -1,0 +1,73 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec usage "apollo11Phases" as E1  << exhibit state>> {
+rec usage "initial" as E2  <<(T,blue) state>> {
+}
+
+rec usage "preparation" as E3  <<(T,blue) state>> {
+}
+
+rec usage "launch" as E4  <<(T,blue) state>> {
+}
+
+rec usage "tli" as E5  <<(T,blue) state>> {
+}
+
+rec usage "tlc" as E6  <<(T,blue) state>> {
+}
+
+rec usage "loi" as E7  <<(T,blue) state>> {
+}
+
+rec usage "lunarOpsDescentPrep" as E8  <<(T,blue) state>> {
+}
+
+rec usage "poweredDescent" as E9  <<(T,blue) state>> {
+}
+
+rec usage "lunarSurfaceOps" as E10  <<(T,blue) state>> {
+}
+
+rec usage "lunarAscentRendezvous" as E11  <<(T,blue) state>> {
+}
+
+rec usage "tei" as E12  <<(T,blue) state>> {
+}
+
+rec usage "tec" as E13  <<(T,blue) state>> {
+}
+
+rec usage "reentryLanding" as E14  <<(T,blue) state>> {
+}
+
+rec usage "recoveryQuarantine" as E15  <<(T,blue) state>> {
+}
+
+rec usage "final" as E16  <<(T,blue) state>> {
+}
+
+}
+
+E2  --> E3 
+E3  --> E4 : PreparationPhaseCompletedNotification 
+E4  --> E5 : LaunchPhaseCompletedNotification 
+E5  --> E6 : TransLunarInjectionPhaseCompletedNotification 
+E6  --> E7 : TransLunarCoastPhaseCompletedNotification 
+E7  --> E8 : LunarOrbitInsertionPhaseCompletedNotification 
+E8  --> E9 : LunarOrbitOperationsDescentPreparationPhaseCompletedNotification 
+E9  --> E10 : PoweredDescentPhaseCompletedNotification 
+E10  --> E11 : LunarSurfaceOperationsPhaseCompletedNotification 
+E11  --> E12 : LunarAscentRendezvousPhaseCompletedNotification 
+E12  --> E13 : TransEarthInjectionPhaseCompletedNotification 
+E13  --> E14 : TransEarthCoastPhaseCompletedNotification 
+E14  --> E15 : ReentryLandingPhaseCompletedNotification 
+E15  --> E16 : RecoveryQuarantinePhaseCompletedNotification 
+@enduml

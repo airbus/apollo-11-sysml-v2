@@ -1,0 +1,35 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "SetTranslunarCourse" as E1  <<(T,blue) action  def>> {
+portin "vehicleInEarthOrbit" as E2  
+portout "vehicleOnTranslunarTrajectory" as E3  
+rec usage "executeTransposition" as E5  <<(T,blue) action>> {
+}
+
+rec usage "provideAttitudeControlAndThrust" as E6  <<(T,blue) action>> {
+}
+
+rec usage "reconfigure" as E7  <<(T,blue) action>> {
+}
+
+rec usage "burn" as E8  <<(T,blue) action>> {
+}
+
+rec usage "control" as E9  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Executes a propulsive maneuver to leave Earth orbit and reconfigure the vehicle. Corresponds to the TransLunarInjectionPhase.
+end note 
+E4 .. E1 
+@enduml

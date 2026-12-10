@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="271px" preserveAspectRatio="none" style="width:768px;height:271px;" version="1.1" viewBox="0 0 768 271" width="768px" zoomAndPan="magnify"><defs><filter height="300%" id="f1lry9aif8vbmx" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#f1lry9aif8vbmx)" height="194.22" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="411" x="338" y="43.1855"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="411" x="338" y="43.1855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="70" x="508.5" y="60.6426">«action  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="484" y="75.7363">PerformLunarMission</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="27" x="423.5" y="22.1094">plan</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="431" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="90" x="494" y="22.1094">vehicleSystem</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="533" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="62" x="610" y="22.1094">flightCrew</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="635" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="69" x="508.5" y="257.9388">finalReport</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="537" y="231.4055"/><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#f1lry9aif8vbmx)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="63" x="459.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="467.5" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="52" x="465" y="129.2363">outbound</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#f1lry9aif8vbmx)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="62" x="362" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="369.5" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="367.5" y="129.2363">lunarOps</text></g><g id="E1.E9"><rect fill="#F8F8F8" filter="url(#f1lry9aif8vbmx)" height="45.1875" id="E9" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="86" x="598" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="617.5" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="603.5" y="184.2363">returnJourney</text></g><path d="M6,13.6855 L6,72.7402 L322,72.7402 L322,23.6855 L312,13.6855 L6,13.6855 " fill="#ECECEC" filter="url(#f1lry9aif8vbmx)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M312,13.6855 L312,23.6855 L322,23.6855 L312,13.6855 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="291" x="12" y="32.1807">The top-level function to transport a human crew to</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="275" x="12" y="48.5322">the lunar surface, enable exploration, and return</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="121" x="12" y="64.8838">them safely to Earth.</text><!--MD5=[d3b0778c578c41f50a30781f070c4f67]
+link E6 to E1--><path d="M322.09,71.8155 C324.74,72.1255 327.38,72.4155 330,72.6855 C331.4516,72.8371 332.9728,72.9781 334.5592,73.1093 C335.3524,73.1749 336.162,73.2381 336.9873,73.2989 C337.1936,73.3141 337.4009,73.3291 337.6092,73.344 " fill="none" id="E6-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[53742041de82ba017e3293165cb8fe2d]
+@startuml
+skinparam titleBorderThickness 2
+skinparam titleBorderColor red
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "PerformLunarMission" as E1  <<(T,blue) action  def>> {
+portin "plan" as E2  
+portin "vehicleSystem" as E3  
+portin "flightCrew" as E4  
+portout "finalReport" as E5  
+rec usage "outbound" as E7  <<(T,blue) action>> {
+}
+
+rec usage "lunarOps" as E8  <<(T,blue) action>> {
+}
+
+rec usage "returnJourney" as E9  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+The top-level function to transport a human crew to the lunar surface, enable exploration, and return them safely to Earth.
+end note 
+E6 .. E1 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

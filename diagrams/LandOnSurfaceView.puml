@@ -1,0 +1,29 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "LandOnSurface" as E1  <<(T,blue) action  def>> {
+portin "landingVehicle" as E2  
+portout "vehicleOnSurface" as E3  
+rec usage "burn" as E5  <<(T,blue) action>> {
+}
+
+rec usage "monitor" as E6  <<(T,blue) action>> {
+}
+
+rec usage "pilot" as E7  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Executes a controlled, powered descent from lunar orbit to the surface. Corresponds to the PoweredDescentPhase.
+end note 
+E4 .. E1 
+@enduml

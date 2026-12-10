@@ -1,0 +1,33 @@
+@startuml
+skinparam titleBorderThickness 2
+skinparam titleBorderColor red
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "PerformLunarMission" as E1  <<(T,blue) action  def>> {
+portin "plan" as E2  
+portin "vehicleSystem" as E3  
+portin "flightCrew" as E4  
+portout "finalReport" as E5  
+rec usage "outbound" as E7  <<(T,blue) action>> {
+}
+
+rec usage "lunarOps" as E8  <<(T,blue) action>> {
+}
+
+rec usage "returnJourney" as E9  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+The top-level function to transport a human crew to the lunar surface, enable exploration, and return them safely to Earth.
+end note 
+E6 .. E1 
+@enduml

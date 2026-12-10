@@ -1,0 +1,41 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "TraverseToMoon" as E1  <<(T,blue) action  def>> {
+portin "vehicleOnTranslunarTrajectory" as E2  
+portout "vehicleInLunarSphere" as E3  
+rec usage "calculate" as E5  <<(T,blue) action>> {
+}
+
+rec usage "correct" as E6  <<(T,blue) action>> {
+}
+
+rec usage "monitorOnboard" as E7  <<(T,blue) action>> {
+}
+
+rec usage "monitorGround" as E8  <<(T,blue) action>> {
+}
+
+rec usage "comms" as E9  <<(T,blue) action>> {
+}
+
+rec usage "trackAndRelay" as E10  <<(T,blue) action>> {
+}
+
+rec usage "rest" as E11  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastPhase.
+end note 
+E4 .. E1 
+@enduml

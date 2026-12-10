@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="271px" preserveAspectRatio="none" style="width:1052px;height:271px;" version="1.1" viewBox="0 0 1052 271" width="1052px" zoomAndPan="magnify"><defs><filter height="300%" id="fu1h822ne8yjk" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#fu1h822ne8yjk)" height="194.22" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="692" x="341.5" y="43.1855"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="692" x="341.5" y="43.1855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="70" x="652.5" y="60.6426">«action  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="630" y="75.7363">ExploreLunarSurface</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="871.5" y="22.1094">vehicleOnSurface</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="921.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="110" x="566.5" y="257.9388">collectedSamples</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="615.5" y="231.4055"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="108" x="689.5" y="257.9388">deployedScience</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="737.5" y="231.4055"/><g id="E1.E6"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E6" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="63" x="747" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="755" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="52" x="752.5" y="129.2363">postLand</text></g><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="56" x="655.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="660" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="45" x="661" y="129.2363">prepEva</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="165" x="455" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="514" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="154" x="460.5" y="129.2363">provideIndividualLifesupport</text></g><g id="E1.E9"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E9" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="779.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="783" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="19" x="797" y="184.2363">eva</text></g><g id="E1.E10"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E10" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="625.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="629" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="35" x="635" y="184.2363">collect</text></g><g id="E1.E11"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E11" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="365.5" y="96.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="369" y="114.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="36" x="374.5" y="129.2363">deploy</text></g><g id="E1.E12"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E12" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="61" x="399" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="406" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="50" x="404.5" y="184.2363">conclude</text></g><g id="E1.E13"><rect fill="#F8F8F8" filter="url(#fu1h822ne8yjk)" height="45.1875" id="E13" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="900.5" y="151.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="904" y="169.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="21" x="917" y="184.2363">rest</text></g><path d="M6,13.6855 L6,72.7402 L325,72.7402 L325,23.6855 L315,13.6855 L6,13.6855 " fill="#ECECEC" filter="url(#fu1h822ne8yjk)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M315,13.6855 L315,23.6855 L325,23.6855 L315,13.6855 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="298" x="12" y="32.1807">Conducts all planned extravehicular activities on the</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="150" x="12" y="48.5322">Moon. Corresponds to the</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="180" x="12" y="64.8838">LunarSurfaceOperationsPhase.</text><!--MD5=[62f1a7026b5746ece68c476bcfdcffcd]
+link E5 to E1--><path d="M325.04,71.8555 C327.88,72.1455 330.7,72.4255 333.5,72.6855 C335.2081,72.8434 337.2392,72.9891 339.5732,73.1238 C340.1566,73.1574 340.759,73.1904 341.3801,73.2227 " fill="none" id="E5-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[742804d0ba64da924c915342002d75f6]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ExploreLunarSurface" as E1  <<(T,blue) action  def>> {
+portin "vehicleOnSurface" as E2  
+portout "collectedSamples" as E3  
+portout "deployedScience" as E4  
+rec usage "postLand" as E6  <<(T,blue) action>> {
+}
+
+rec usage "prepEva" as E7  <<(T,blue) action>> {
+}
+
+rec usage "provideIndividualLifesupport" as E8  <<(T,blue) action>> {
+}
+
+rec usage "eva" as E9  <<(T,blue) action>> {
+}
+
+rec usage "collect" as E10  <<(T,blue) action>> {
+}
+
+rec usage "deploy" as E11  <<(T,blue) action>> {
+}
+
+rec usage "conclude" as E12  <<(T,blue) action>> {
+}
+
+rec usage "rest" as E13  <<(T,blue) action>> {
+}
+
+}
+
+note as E5
+Conducts all planned extravehicular activities on the Moon. Corresponds to the LunarSurfaceOperationsPhase.
+end note 
+E5 .. E1 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

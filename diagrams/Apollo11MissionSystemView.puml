@@ -1,0 +1,47 @@
+@startuml
+skinparam titleBorderThickness 2
+skinparam titleBorderColor red
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+package "SystemPackage" as E1   {
+rec def "Apollo11MissionSystem" as E2  <<(T,blue) part  def>> {
+rec usage "launchVehicle: SA-506:>SystemOfSystems::constituentSystems" as E3 {
+rec usage "^instrumentUnit: SaturnVInstrumentUnit" as E4 {
+portout "^payloadInterfacePort: PayloadInterfacePort  " as E5  <<(T,blue) port>> 
+}
+}
+rec usage "spacecraft: ApolloSpacecraft:>SystemOfSystems::constituentSystems" as E6 {
+rec usage "csm: CSM-107\n//:>>ApolloSpacecraft::commandServiceModule// " as E7 {
+}
+rec usage "lm: LM-5\n//:>>ApolloSpacecraft::lunarModule// " as E8 {
+}
+rec usage "^spacecraftLMAdapter: ApolloSpacecraftLMAdapter" as E9 {
+portin "^launchVehicleInterfacePort: ~PayloadInterfacePort  " as E10  <<(T,blue) port>> 
+}
+}
+rec usage "spaceSuits: ExtravehicularMobilityUnit:>SystemOfSystems::constituentSystems" as E11 {
+}
+rec usage "^constituentSystems: ConstituentSystem" as E12 {
+}
+}
+rec usage "<APOLLO11> apollo11MissionSystem: Apollo11MissionSystem" as E13 {
+}
+rec usage "Apollo11MissionSystemView" as E14 {
+rec usage "asInterconnectionDiagram::> Views::asInterconnectionDiagram" as E15 {
+}
+}
+}
+E3 --|> E12 
+E6 --|> E12 
+E11 --|> E12 
+E5 -[thickness=3]- E10 
+E13 --:|> E2 
+E14 ..> E1 : <<import>>*
+@enduml

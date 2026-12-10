@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1230px" preserveAspectRatio="none" style="width:500px;height:1230px;" version="1.1" viewBox="0 0 500 1230" width="500px" zoomAndPan="magnify"><defs><filter height="300%" id="f1d8nt9upofayr" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#f1d8nt9upofayr)" height="1204" id="E1" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="469" x="7" y="7"/><rect fill="#F8F8F8" height="40.1875" rx="10" ry="10" style="stroke: #F8F8F8; stroke-width: 1.5;" width="469" x="7" y="7"/><rect fill="#F8F8F8" height="10" style="stroke: #F8F8F8; stroke-width: 1.5;" width="469" x="7" y="37.1875"/><rect fill="none" height="1204" id="E1" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="469" x="7" y="7"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="80" x="201.5" y="24.457">«exhibit state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="91" x="196" y="39.5508">apollo11Phases</text><line style="stroke: #383838; stroke-width: 1.0;" x1="7" x2="476" y1="47.1875" y2="47.1875"/><g id="E1.E2"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E2" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="65" y="61"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="78.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="29" x="75.5" y="93.5508">initial</text></g><g id="E1.E3"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E3" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="74" x="53" y="123"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="140.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="63" x="58.5" y="155.5508">preparation</text></g><g id="E1.E4"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E4" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="65" y="202"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="219.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="71.5" y="234.5508">launch</text></g><g id="E1.E5"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E5" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="65" y="281"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="298.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="9" x="85.5" y="313.5508">tli</text></g><g id="E1.E6"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E6" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="65" y="360"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="377.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="12" x="84" y="392.5508">tlc</text></g><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="65" y="439"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="456.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="13" x="83.5" y="471.5508">loi</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="134" x="23" y="518"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="70" y="535.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="28.5" y="550.5508">lunarOpsDescentPrep</text></g><g id="E1.E9"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E9" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="105" x="32.5" y="597"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="65" y="614.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="94" x="38" y="629.5508">poweredDescent</text></g><g id="E1.E10"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E10" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="104" x="39" y="676"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="71" y="693.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="93" x="44.5" y="708.5508">lunarSurfaceOps</text></g><g id="E1.E11"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E11" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="144" x="23" y="755"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="75" y="772.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="28.5" y="787.5508">lunarAscentRendezvous</text></g><g id="E1.E12"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E12" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="70" y="834"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="75" y="851.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="13" x="88.5" y="866.5508">tei</text></g><g id="E1.E13"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E13" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="70" y="913"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="75" y="930.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="16" x="87" y="945.5508">tec</text></g><g id="E1.E14"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E14" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="93" x="48.5" y="992"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="75" y="1009.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="54" y="1024.5508">reentryLanding</text></g><g id="E1.E15"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E15" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="117" x="36.5" y="1071"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="75" y="1088.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="42" y="1103.5508">recoveryQuarantine</text></g><g id="E1.E16"><rect fill="#F8F8F8" filter="url(#f1d8nt9upofayr)" height="45.1875" id="E16" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="50" x="70" y="1150"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="40" x="75" y="1167.457">«state»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="23" x="83.5" y="1182.5508">final</text></g><!--MD5=[2720a5a1f2c3fca2055b230370638851]
+link E2 to E3--><path d="M90,106.16 C90,109.85 90,113.73 90,117.54 " fill="none" id="E2-&gt;E3" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="90,122.67,94,113.67,90,117.67,86,113.67,90,122.67" style="stroke: #383838; stroke-width: 1.0;"/><!--MD5=[af87c684e3b0d8be13c1a698a818ef1e]
+link E3 to E4--><path d="M90,168.36 C90,177.21 90,187.52 90,196.81 " fill="none" id="E3-&gt;E4" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="90,201.85,94,192.85,90,196.85,86,192.85,90,201.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="229" x="91" y="190.4951">PreparationPhaseCompletedNotification</text><!--MD5=[1b7591eae5389033d8d09a9d6721a717]
+link E4 to E5--><path d="M90,247.36 C90,256.21 90,266.52 90,275.81 " fill="none" id="E4-&gt;E5" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="90,280.85,94,271.85,90,275.85,86,271.85,90,280.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="205" x="91" y="269.4951">LaunchPhaseCompletedNotification</text><!--MD5=[9120cf2e5df3bff93db8f754bbbc09b4]
+link E5 to E6--><path d="M90,326.36 C90,335.21 90,345.52 90,354.81 " fill="none" id="E5-&gt;E6" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="90,359.85,94,350.85,90,354.85,86,350.85,90,359.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="275" x="91" y="348.4951">TransLunarInjectionPhaseCompletedNotification</text><!--MD5=[02c70b7c851c11e3980e4e90450dc5dd]
+link E6 to E7--><path d="M90,405.36 C90,414.21 90,424.52 90,433.81 " fill="none" id="E6-&gt;E7" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="90,438.85,94,429.85,90,433.85,86,429.85,90,438.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="261" x="91" y="427.4951">TransLunarCoastPhaseCompletedNotification</text><!--MD5=[79bc8f324ef4d02c541433f2e6e513c3]
+link E7 to E8--><path d="M90,484.36 C90,493.21 90,503.52 90,512.81 " fill="none" id="E7-&gt;E8" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="90,517.85,94,508.85,90,512.85,86,508.85,90,517.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="272" x="91" y="506.4951">LunarOrbitInsertionPhaseCompletedNotification</text><!--MD5=[ed10624c06dd9a4fa49ccf290e8b16a8]
+link E8 to E9--><path d="M88.58,563.36 C88.01,572.21 87.34,582.52 86.73,591.81 " fill="none" id="E8-&gt;E9" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="86.41,596.85,90.9915,588.1317,86.7379,591.8608,83.0088,587.6071,86.41,596.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="400" x="88" y="585.4951">LunarOrbitOperationsDescentPreparationPhaseCompletedNotification</text><!--MD5=[35e5f1cbde42fa304a029880aa2bc7f2]
+link E9 to E10--><path d="M86.7,642.36 C87.39,651.21 88.2,661.52 88.92,670.81 " fill="none" id="E9-&gt;E10" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="89.31,675.85,92.6039,666.5683,88.9243,670.8649,84.6277,667.1853,89.31,675.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="261" x="89" y="664.4951">PoweredDescentPhaseCompletedNotification</text><!--MD5=[7e01d6273c142173bd6ca4b66f8f251a]
+link E10 to E11--><path d="M92.14,721.36 C92.6,730.21 93.13,740.52 93.61,749.81 " fill="none" id="E10-&gt;E11" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="93.88,754.85,97.4111,745.6559,93.6225,749.8566,89.4217,746.068,93.88,754.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="302" x="94" y="743.4951">LunarSurfaceOperationsPhaseCompletedNotification</text><!--MD5=[af958fd05df90222939acd9f9c9878a2]
+link E11 to E12--><path d="M95,800.36 C95,809.21 95,819.52 95,828.81 " fill="none" id="E11-&gt;E12" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="95,833.85,99,824.85,95,828.85,91,824.85,95,833.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="306" x="96" y="822.4951">LunarAscentRendezvousPhaseCompletedNotification</text><!--MD5=[e2a9ac97dcd3257bb5342dae06547bad]
+link E12 to E13--><path d="M95,879.36 C95,888.21 95,898.52 95,907.81 " fill="none" id="E12-&gt;E13" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="95,912.85,99,903.85,95,907.85,91,903.85,95,912.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="274" x="96" y="901.4951">TransEarthInjectionPhaseCompletedNotification</text><!--MD5=[772a0835e11e9a2434102a50bc66526d]
+link E13 to E14--><path d="M95,958.36 C95,967.21 95,977.52 95,986.81 " fill="none" id="E13-&gt;E14" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="95,991.85,99,982.85,95,986.85,91,982.85,95,991.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="260" x="96" y="980.4951">TransEarthCoastPhaseCompletedNotification</text><!--MD5=[3afbdc645381407e1bc99677323a2513]
+link E14 to E15--><path d="M95,1037.36 C95,1046.21 95,1056.52 95,1065.81 " fill="none" id="E14-&gt;E15" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="95,1070.85,99,1061.85,95,1065.85,91,1061.85,95,1070.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="253" x="96" y="1059.4951">ReentryLandingPhaseCompletedNotification</text><!--MD5=[f8b155c46b092be73bb522b0a8fc72a2]
+link E15 to E16--><path d="M95,1116.36 C95,1125.21 95,1135.52 95,1144.81 " fill="none" id="E15-&gt;E16" style="stroke: #383838; stroke-width: 1.0;"/><polygon fill="#383838" points="95,1149.85,99,1140.85,95,1144.85,91,1140.85,95,1149.85" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="279" x="96" y="1138.4951">RecoveryQuarantinePhaseCompletedNotification</text><!--MD5=[4ff53a59617614bd0b793589d5d7fa41]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec usage "apollo11Phases" as E1  << exhibit state>> {
+rec usage "initial" as E2  <<(T,blue) state>> {
+}
+
+rec usage "preparation" as E3  <<(T,blue) state>> {
+}
+
+rec usage "launch" as E4  <<(T,blue) state>> {
+}
+
+rec usage "tli" as E5  <<(T,blue) state>> {
+}
+
+rec usage "tlc" as E6  <<(T,blue) state>> {
+}
+
+rec usage "loi" as E7  <<(T,blue) state>> {
+}
+
+rec usage "lunarOpsDescentPrep" as E8  <<(T,blue) state>> {
+}
+
+rec usage "poweredDescent" as E9  <<(T,blue) state>> {
+}
+
+rec usage "lunarSurfaceOps" as E10  <<(T,blue) state>> {
+}
+
+rec usage "lunarAscentRendezvous" as E11  <<(T,blue) state>> {
+}
+
+rec usage "tei" as E12  <<(T,blue) state>> {
+}
+
+rec usage "tec" as E13  <<(T,blue) state>> {
+}
+
+rec usage "reentryLanding" as E14  <<(T,blue) state>> {
+}
+
+rec usage "recoveryQuarantine" as E15  <<(T,blue) state>> {
+}
+
+rec usage "final" as E16  <<(T,blue) state>> {
+}
+
+}
+
+E2  - -> E3 
+E3  - -> E4 : PreparationPhaseCompletedNotification 
+E4  - -> E5 : LaunchPhaseCompletedNotification 
+E5  - -> E6 : TransLunarInjectionPhaseCompletedNotification 
+E6  - -> E7 : TransLunarCoastPhaseCompletedNotification 
+E7  - -> E8 : LunarOrbitInsertionPhaseCompletedNotification 
+E8  - -> E9 : LunarOrbitOperationsDescentPreparationPhaseCompletedNotification 
+E9  - -> E10 : PoweredDescentPhaseCompletedNotification 
+E10  - -> E11 : LunarSurfaceOperationsPhaseCompletedNotification 
+E11  - -> E12 : LunarAscentRendezvousPhaseCompletedNotification 
+E12  - -> E13 : TransEarthInjectionPhaseCompletedNotification 
+E13  - -> E14 : TransEarthCoastPhaseCompletedNotification 
+E14  - -> E15 : ReentryLandingPhaseCompletedNotification 
+E15  - -> E16 : RecoveryQuarantinePhaseCompletedNotification 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

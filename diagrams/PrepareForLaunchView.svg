@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="263px" preserveAspectRatio="none" style="width:631px;height:263px;" version="1.1" viewBox="0 0 631 263" width="631px" zoomAndPan="magnify"><defs><filter height="300%" id="fd74gvxglww2k" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[fbc87193dbaf4d95561dea2c320d4a47]
+cluster E1--><rect fill="#FFFFFF" filter="url(#fd74gvxglww2k)" height="186.22" id="E1" style="stroke: #383838; stroke-width: 1.5;" width="285" x="327.5" y="43.1855"/><rect fill="#F8F8F8" height="40.1875" style="stroke: #383838; stroke-width: 1.5;" width="285" x="327.5" y="43.1855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="70" x="435" y="60.6426">«action  def»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="103" x="418.5" y="75.7363">PrepareForLaunch</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="114" x="331.5" y="22.1094">assembledVehicle</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="382.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="29" x="500" y="22.1094">crew</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="508.5" y="37.1855"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="129" x="329" y="249.9388">launchReadyVehicle</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="387.5" y="223.4055"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="68" x="501.5" y="249.9388">readyCrew</text><rect fill="#383838" height="12" style="stroke: #F8F8F8; stroke-width: 1.5;" width="12" x="529.5" y="223.4055"/><g id="E1.E7"><rect fill="#F8F8F8" filter="url(#fd74gvxglww2k)" height="45.1875" id="E7" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="351.5" y="88.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="355" y="106.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="24" x="366.5" y="121.2363">load</text></g><g id="E1.E8"><rect fill="#F8F8F8" filter="url(#fd74gvxglww2k)" height="45.1875" id="E8" rx="10" ry="10" style="stroke: #383838; stroke-width: 1.5;" width="54" x="487.5" y="143.6855"/><text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="47" x="491" y="161.1426">«action»</text><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="32" x="498.5" y="176.2363">board</text></g><path d="M6,21.6855 L6,64.3887 L311,64.3887 L311,31.6855 L301,21.6855 L6,21.6855 " fill="#ECECEC" filter="url(#fd74gvxglww2k)" style="stroke: #383838; stroke-width: 1.0;"/><path d="M301,21.6855 L301,31.6855 L311,31.6855 L301,21.6855 " fill="#ECECEC" style="stroke: #383838; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="280" x="12" y="40.1807">Covers final ground preparations. Corresponds to</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="172" x="12" y="56.5322">the PrepareForMissionPhase.</text><!--MD5=[d3b0778c578c41f50a30781f070c4f67]
+link E6 to E1--><path d="M311.02,63.8055 C313.87,64.1055 316.7,64.3955 319.5,64.6855 C320.9412,64.8327 322.3499,64.968 323.7281,65.0924 C324.4171,65.1546 325.0986,65.214 325.7726,65.2709 C326.1096,65.2993 326.4448,65.327 326.7782,65.3541 C326.9448,65.3677 327.1111,65.3811 327.2768,65.3943 " fill="none" id="E6-E1" style="stroke: #383838; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[61913c3b981393ccfcedfbd402d6b31f]
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "PrepareForLaunch" as E1  <<(T,blue) action  def>> {
+portin "assembledVehicle" as E2  
+portin "crew" as E3  
+portout "launchReadyVehicle" as E4  
+portout "readyCrew" as E5  
+rec usage "load" as E7  <<(T,blue) action>> {
+}
+
+rec usage "board" as E8  <<(T,blue) action>> {
+}
+
+}
+
+note as E6
+Covers final ground preparations. Corresponds to the PrepareForMissionPhase.
+end note 
+E6 .. E1 
+@enduml
+
+PlantUML version 1.2020.13(Sat Jun 13 14:26:38 CEST 2020)
+(EPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: de
+Country: DE
+--></g></svg>

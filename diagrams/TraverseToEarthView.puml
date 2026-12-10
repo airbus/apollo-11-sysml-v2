@@ -1,0 +1,35 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "TraverseToEarth" as E1  <<(T,blue) action  def>> {
+portin "vehicleOnTransearthTrajectory" as E2  
+portout "reentryReadyVehicle" as E3  
+rec usage "monitorSystems" as E5  <<(T,blue) action>> {
+}
+
+rec usage "monitorTelemetry" as E6  <<(T,blue) action>> {
+}
+
+rec usage "transmitAndReceive" as E7  <<(T,blue) action>> {
+}
+
+rec usage "trackAndRelay" as E8  <<(T,blue) action>> {
+}
+
+rec usage "prep" as E9  <<(T,blue) action>> {
+}
+
+}
+
+note as E4
+Navigates the vehicle to Earth and prepares for reentry. Corresponds to the TransEarthCoastPhase.
+end note 
+E4 .. E1 
+@enduml

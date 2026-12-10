@@ -1,0 +1,36 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ExecuteOutboundJourney" as E1  <<(T,blue) action  def>> {
+portin "launchReadySystem" as E2  
+portin "crew" as E3  
+portout "vehicleInLunarOrbit" as E4  
+rec usage "prep" as E6  <<(T,blue) action>> {
+}
+
+rec usage "launch" as E7  <<(T,blue) action>> {
+}
+
+rec usage "tli" as E8  <<(T,blue) action>> {
+}
+
+rec usage "coast" as E9  <<(T,blue) action>> {
+}
+
+rec usage "loi" as E10  <<(T,blue) action>> {
+}
+
+}
+
+note as E5
+To execute all operations required to travel from a pre-launch state on Earth to achieving a stable orbit around the Moon.
+end note 
+E5 .. E1 
+@enduml

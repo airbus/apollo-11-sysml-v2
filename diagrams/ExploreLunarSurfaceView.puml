@@ -1,0 +1,45 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "ExploreLunarSurface" as E1  <<(T,blue) action  def>> {
+portin "vehicleOnSurface" as E2  
+portout "collectedSamples" as E3  
+portout "deployedScience" as E4  
+rec usage "postLand" as E6  <<(T,blue) action>> {
+}
+
+rec usage "prepEva" as E7  <<(T,blue) action>> {
+}
+
+rec usage "provideIndividualLifesupport" as E8  <<(T,blue) action>> {
+}
+
+rec usage "eva" as E9  <<(T,blue) action>> {
+}
+
+rec usage "collect" as E10  <<(T,blue) action>> {
+}
+
+rec usage "deploy" as E11  <<(T,blue) action>> {
+}
+
+rec usage "conclude" as E12  <<(T,blue) action>> {
+}
+
+rec usage "rest" as E13  <<(T,blue) action>> {
+}
+
+}
+
+note as E5
+Conducts all planned extravehicular activities on the Moon. Corresponds to the LunarSurfaceOperationsPhase.
+end note 
+E5 .. E1 
+@enduml
