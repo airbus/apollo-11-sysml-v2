@@ -159,9 +159,9 @@ package FunctionalRequirementsPackage {
 	}
 
 	requirement def <'FLR-R019'> TliThrustInitiationRequirement {
-		doc /* The system shall provide a propulsive force to cause the vehicle to escape Earth's orbit. */
+		doc /* The system shall provide a propulsive force to place the vehicle on a translunar trajectory. */
 		@Rationale {
-			 text = "A major propulsive maneuver is required to increase velocity from orbital to escape speed.";
+			 text = "A major propulsive maneuver is required to increase velocity from orbital speed to the speed that takes the vehicle to the Moon.";
 		}
 		#refinement dependency 'FLR-R019' to MissionRequirementsPackage::'HLR-R003';
 	}

@@ -152,7 +152,7 @@ package FunctionSpecificationPackage {
 		satisfy 'flr-R020' by performLunarMission.outbound.tli.control;
 		satisfy 'flr-R021' by performLunarMission.outbound.tli.executeTransposition;
 		satisfy 'flr-R022' by performLunarMission.outbound.tli.executeTransposition;
-		satisfy 'flr-R023' by performLunarMission.outbound.tli.reconfigure;
+		satisfy 'flr-R023' by performLunarMission.outbound.tli.dock;
 		satisfy 'flr-R024' by performLunarMission.outbound.loi.burn;
 		satisfy 'flr-R024' by performLunarMission.returnJourney.tei.burn;
 		satisfy 'flr-R025' by performLunarMission.outbound.tli.provideAttitudeControlAndThrust;

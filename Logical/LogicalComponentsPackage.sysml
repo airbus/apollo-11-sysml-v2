@@ -32,6 +32,7 @@ package LogicalComponentsPackage {
 		perform action controlLunarOrbitInsertionBurn : ControlLunarOrbitInsertionBurn;
 		perform action separateLanderFromOrbiter : SeparateLanderFromOrbiter;
 		perform action executeDescentBurn : ExecuteDescentBurn;
+		perform action monitorDescent : MonitorDescent;
 		perform action executeAscentBurn : ExecuteAscentBurn;
 		perform action calculateRendezvousManeuvers : CalculateRendezvousManeuvers;
 		perform action executeRendezvousBurns : ExecuteRendezvousBurns;

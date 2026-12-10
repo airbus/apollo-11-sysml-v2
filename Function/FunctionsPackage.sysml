@@ -65,7 +65,7 @@ package FunctionsPackage {
 	action def GuideAscentTrajectory :> Function {
 		in ascentStatus: VehicleStatus;
 		out guidedStatus: VehicleStatus;
-		doc /* Autonomously executes the pre-programmed flight plan, controlling engine gimbaling and staging events. */
+		doc /* Autonomously executes the pre-programmed flight plan and controls engine gimbaling. The launch vehicle computer also commands the stage and interstage separation events. The crew jettisons the launch escape tower. */
 		#refinement dependency GuideAscentTrajectory to OperationsPackage::ExecuteLaunchSequence;
 	}
 	action def ObserveAscentDataFromCockpit :> Function {
@@ -150,7 +150,7 @@ package FunctionsPackage {
 	action def ProvideLunarOrbitInsertionThrust :> Function {
 		in currentStatus: VehicleStatus;
 		out postBurnStatus: VehicleStatus;
-		doc /* Fires the main engine to slow the spacecraft for lunar capture. */
+		doc /* Fires the main engine to slow the spacecraft into an elliptical lunar orbit. A second, shorter burn later makes the orbit circular. The model has no function for the second burn. */
 		#refinement dependency ProvideLunarOrbitInsertionThrust to OperationsPackage::ExecuteLOIBurn;
 	}
 	
@@ -170,7 +170,7 @@ package FunctionsPackage {
 	action def PrepareLanderForSeparation :> Function {
 		in currentStatus: VehicleStatus;
 		out preppedVehicle: VehicleStatus;
-		doc /* Activates and configures the Lunar Module for independent flight. */
+		doc /* Lets the crew transfer from the Command Module to the Lunar Module. Activates and configures the Lunar Module for independent flight. */
 		#refinement dependency PrepareLanderForSeparation to OperationsPackage::PrepareLMforUndocking;
 	}
 	action def SeparateLanderFromOrbiter :> Function {
@@ -225,7 +225,7 @@ package FunctionsPackage {
 	}
 	action def DeploySurfaceExperiments :> Function {
 		out scienceData: ScientificData;
-		doc /* Sets up scientific instrument packages on the lunar surface. */
+		doc /* Sets up scientific instrument packages on the lunar surface. The deployed instruments then supply scientific data. */
 		#refinement dependency DeploySurfaceExperiments to OperationsPackage::DeployScientificInstruments;
 	}
 	
@@ -363,9 +363,9 @@ package FunctionsPackage {
 		in flightCrew: CrewStatus;
 		out finalReport: MissionReport;
 		doc /* The top-level function to transport a human crew to the lunar surface, enable exploration, and return them safely to Earth. */
-		action outbound: ExecuteOutboundJourney;
-		action lunarOps: ConductLunarOperations;
-		action returnJourney: ExecuteReturnJourney;
+		action outbound: ExecuteOutboundJourney :> subfunctions;
+		action lunarOps: ConductLunarOperations :> subfunctions;
+		action returnJourney: ExecuteReturnJourney :> subfunctions;
 
 		view PerformLunarMissionView {
 			expose PerformLunarMission::*;
@@ -380,11 +380,11 @@ package FunctionsPackage {
 		out vehicleInLunarOrbit: VehicleStatus;
 		out crewInLunarOrbit: CrewStatus;
 		doc /* To execute all operations required to travel from a pre-launch state on Earth to achieving a stable orbit around the Moon. */
-		action prep: PrepareForLaunch;
-		action launch: LaunchToOrbit;
-		action tli: SetTranslunarCourse;
-		action coast: TraverseToMoon;
-		action loi: AchieveLunarOrbit;
+		action prep: PrepareForLaunch :> subfunctions;
+		action launch: LaunchToOrbit :> subfunctions;
+		action tli: SetTranslunarCourse :> subfunctions;
+		action coast: TraverseToMoon :> subfunctions;
+		action loi: AchieveLunarOrbit :> subfunctions;
 
 		view ExecuteOutboundJourneyView {
 			expose ExecuteOutboundJourney::*;
@@ -401,10 +401,10 @@ package FunctionsPackage {
 		out samples: LunarSamples;
 		out science: ScientificData;
 		doc /* To perform all operations in the lunar environment, including landing, exploration, and returning to the main vehicle in lunar orbit. */
-		action prepLanding: PrepareForLanding;
-		action land: LandOnSurface;
-		action explore: ExploreLunarSurface;
-		action ascendAndDock: ReturnToOrbitAndDock;
+		action prepLanding: PrepareForLanding :> subfunctions;
+		action land: LandOnSurface :> subfunctions;
+		action explore: ExploreLunarSurface :> subfunctions;
+		action ascendAndDock: ReturnToOrbitAndDock :> subfunctions;
 
 		view ConductLunarOperationsView {
 			expose ConductLunarOperations::*;
@@ -420,10 +420,10 @@ package FunctionsPackage {
 		out recoveredCrew: CrewStatus;
 		out recoveredSamples: LunarSamples;
 		doc /* To execute all operations required to leave lunar orbit, travel back to Earth, and safely recover the crew and mission assets. */
-		action tei: SetTransearthCourse;
-		action coast: TraverseToEarth;
-		action land: ReenterAndLand;
-        action recover: RecoverCrewAndAssets;
+		action tei: SetTransearthCourse :> subfunctions;
+		action coast: TraverseToEarth :> subfunctions;
+		action land: ReenterAndLand :> subfunctions;
+        action recover: RecoverCrewAndAssets :> subfunctions;
 
 		view ExecuteReturnJourneyView {
 			expose ExecuteReturnJourney::*;
@@ -438,8 +438,8 @@ package FunctionsPackage {
 		out launchReadyVehicle: VehicleStatus;
 		out readyCrew: CrewStatus;
 		doc /* Covers final ground preparations. Corresponds to the PrepareForMissionPhase. */
-		action load: PerformPropellantLoading;
-		action board: PerformCrewIngress;
+		action load: PerformPropellantLoading :> subfunctions;
+		action board: PerformCrewIngress :> subfunctions;
 
 		view PrepareForLaunchView {
 			expose PrepareForLaunch::*;
@@ -452,15 +452,15 @@ package FunctionsPackage {
 		in launchReadyVehicle: VehicleStatus;
 		out vehicleInEarthOrbit: VehicleStatus;
 		doc /* Applies motive force to overcome gravity and achieve a stable Earth orbit. Corresponds to the LaunchPhase. */
-		action countdown: ExecuteTerminalCountdown;
-		action provideThrust1: ProvideStage1Thrust;
-		action provideThrust2: ProvideStage2Thrust;
-		action provideThrust3: ProvideOrbitInsertionThrust;
-		action guide: GuideAscentTrajectory;
-		action observe: ObserveAscentDataFromCockpit;
-		action analyze: AnalyzeLaunchTelemetryFromGround;
-		action jettisonTower: JettisonLaunchEscapeTower;
-		action initiateAbort: InitiateAbort;
+		action countdown: ExecuteTerminalCountdown :> subfunctions;
+		action provideThrust1: ProvideStage1Thrust :> subfunctions;
+		action provideThrust2: ProvideStage2Thrust :> subfunctions;
+		action provideThrust3: ProvideOrbitInsertionThrust :> subfunctions;
+		action guide: GuideAscentTrajectory :> subfunctions;
+		action observe: ObserveAscentDataFromCockpit :> subfunctions;
+		action analyze: AnalyzeLaunchTelemetryFromGround :> subfunctions;
+		action jettisonTower: JettisonLaunchEscapeTower :> subfunctions;
+		action initiateAbort: InitiateAbort :> subfunctions;
 
 		view LaunchToOrbitView {
 			expose LaunchToOrbit::*;
@@ -473,11 +473,12 @@ package FunctionsPackage {
 		in vehicleInEarthOrbit: VehicleStatus;
 		out vehicleOnTranslunarTrajectory: VehicleStatus;
 		doc /* Executes a propulsive maneuver to leave Earth orbit and reconfigure the vehicle. Corresponds to the TransLunarInjectionPhase. */
-		action executeTransposition: ExecuteTranspositionManeuver;
-		action provideAttitudeControlAndThrust: ProvideAttitudeControlThrust;
-		action reconfigure: MechanicallyLatchModules;
-		action burn: ProvideTranslunarInjectionThrust;
-		action control: ControlTranslunarInjectionBurn;
+		action burn: ProvideTranslunarInjectionThrust :> subfunctions;
+		action control: ControlTranslunarInjectionBurn :> subfunctions;
+		action executeTransposition: ExecuteTranspositionManeuver :> subfunctions;
+		action provideAttitudeControlAndThrust: ProvideAttitudeControlThrust :> subfunctions;
+		action dock: MechanicallyLatchModules :> subfunctions;
+		bind vehicleOnTranslunarTrajectory = dock.dockedStatus;
 
 		view SetTranslunarCourseView {
 			expose SetTranslunarCourse::*;
@@ -492,13 +493,13 @@ package FunctionsPackage {
 		out vehicleInLunarSphere: VehicleStatus;
 		out crewInLunarSphere: CrewStatus;
 		doc /* Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastPhase. */
-		action calculate: CalculateCourseCorrection;
-		action correct: ExecuteCourseCorrectionBurn;
-		action monitorOnboard: MonitorOnboardSystems;
-		action monitorGround: MonitorDownlinkedTelemetry;
-		action comms: TransmitAndReceiveSpacecraftSignals;
-		action trackAndRelay: TrackAndRelayGroundSignals;
-		action rest: ManageCrewSchedules;
+		action calculate: CalculateCourseCorrection :> subfunctions;
+		action correct: ExecuteCourseCorrectionBurn :> subfunctions;
+		action monitorOnboard: MonitorOnboardSystems :> subfunctions;
+		action monitorGround: MonitorDownlinkedTelemetry :> subfunctions;
+		action comms: TransmitAndReceiveSpacecraftSignals :> subfunctions;
+		action trackAndRelay: TrackAndRelayGroundSignals :> subfunctions;
+		action rest: ManageCrewSchedules :> subfunctions;
 
 		view TraverseToMoonView {
 			expose TraverseToMoon::*;
@@ -510,9 +511,9 @@ package FunctionsPackage {
 	action def AchieveLunarOrbit :> Function {
 		in vehicleInLunarSphere: VehicleStatus;
 		out vehicleInStableLunarOrbit: VehicleStatus;
-		doc /* Executes a propulsive maneuver for gravitational capture by the Moon. Corresponds to the LunarOrbitInsertionPhase. */
-		action burn: ProvideLunarOrbitInsertionThrust;
-		action control : ControlLunarOrbitInsertionBurn;
+		doc /* Executes a propulsive maneuver for gravitational capture by the Moon into an elliptical orbit. The later circularization burn is not part of this function. Corresponds to the LunarOrbitInsertionPhase. */
+		action burn: ProvideLunarOrbitInsertionThrust :> subfunctions;
+		action control : ControlLunarOrbitInsertionBurn :> subfunctions;
 
 		view AchieveLunarOrbitView {
 			expose AchieveLunarOrbit::*;
@@ -526,9 +527,9 @@ package FunctionsPackage {
 		out separatedLander: VehicleStatus;
 		out separatedOrbiter: VehicleStatus;
 		doc /* Prepares and separates the landing vehicle from the main vehicle. Corresponds to the LunarOrbitOperationsDescentPreparationPhase. */
-		action checkout: PerformOrbitalSystemCheckouts;
-		action prep: PrepareLanderForSeparation;
-		action undock: SeparateLanderFromOrbiter;
+		action checkout: PerformOrbitalSystemCheckouts :> subfunctions;
+		action prep: PrepareLanderForSeparation :> subfunctions;
+		action undock: SeparateLanderFromOrbiter :> subfunctions;
 
 		view PrepareForLandingView {
 			expose PrepareForLanding::*;
@@ -541,10 +542,10 @@ package FunctionsPackage {
 		in landingVehicle: VehicleStatus;
 		out vehicleOnSurface: VehicleStatus;
 		doc /* Executes a controlled, powered descent from lunar orbit to the surface. Corresponds to the PoweredDescentPhase. */
-		action burn: ExecuteDescentBurn;
-		action monitor: MonitorDescent;
-		action pilot: ManuallyPilotLander;
-		action diagnoseAlarm: DiagnoseAndRecoverFromAlarm;
+		action burn: ExecuteDescentBurn :> subfunctions;
+		action monitor: MonitorDescent :> subfunctions;
+		action pilot: ManuallyPilotLander :> subfunctions;
+		action diagnoseAlarm: DiagnoseAndRecoverFromAlarm :> subfunctions;
 
 		view LandOnSurfaceView {
 			expose LandOnSurface::*;
@@ -558,14 +559,14 @@ package FunctionsPackage {
 		out collectedSamples: LunarSamples;
 		out deployedScience: ScientificData;
 		doc /* Conducts all planned extravehicular activities on the Moon. Corresponds to the LunarSurfaceOperationsPhase. */
-		action postLand: PerformPostLandingCheck;
-		action prepEva: PrepareForExtravehicularActivity;
-		action provideIndividualLifeSupport : ProvideIndividualLifeSupport;
-		action eva: ConductSurfaceExploration;
-		action collect: GatherLunarSamples;
-		action deploy: DeploySurfaceExperiments;
-		action conclude: CompleteExtravehicularActivity;
-		action rest: ConductSurfaceRestPeriod;
+		action postLand: PerformPostLandingCheck :> subfunctions;
+		action prepEva: PrepareForExtravehicularActivity :> subfunctions;
+		action provideIndividualLifeSupport : ProvideIndividualLifeSupport :> subfunctions;
+		action eva: ConductSurfaceExploration :> subfunctions;
+		action collect: GatherLunarSamples :> subfunctions;
+		action deploy: DeploySurfaceExperiments :> subfunctions;
+		action conclude: CompleteExtravehicularActivity :> subfunctions;
+		action rest: ConductSurfaceRestPeriod :> subfunctions;
 
 		view ExploreLunarSurfaceView {
 			expose ExploreLunarSurface::*;
@@ -580,12 +581,12 @@ package FunctionsPackage {
 		in samplesToTransfer: LunarSamples;
 		out mainVehicleWithCrew: VehicleStatus;
 		doc /* Leaves the lunar surface, achieves orbit, and physically connects with the primary vehicle. Corresponds to the LunarAscentRendezvousPhase. */
-		action ascend: ExecuteAscentBurn;
-		action calculate : CalculateRendezvousManeuvers;
-		action rendezvous: ExecuteRendezvousBurns;
-		action dock: ConnectSpacecraft;
-		action transfer: TransferCrewAndMaterials;
-		action jettison: DiscardAscentStage;
+		action ascend: ExecuteAscentBurn :> subfunctions;
+		action calculate : CalculateRendezvousManeuvers :> subfunctions;
+		action rendezvous: ExecuteRendezvousBurns :> subfunctions;
+		action dock: ConnectSpacecraft :> subfunctions;
+		action transfer: TransferCrewAndMaterials :> subfunctions;
+		action jettison: DiscardAscentStage :> subfunctions;
 
 		view ReturnToOrbitAndDockView {
 			expose ReturnToOrbitAndDock::*;
@@ -598,7 +599,7 @@ package FunctionsPackage {
 		in mainVehicleInLunarOrbit: VehicleStatus;
 		out vehicleOnTransearthTrajectory: VehicleStatus;
 		doc /* Executes a propulsive maneuver to leave lunar orbit and begin the journey to Earth. Corresponds to the TransEarthInjectionPhase. */
-		action burn: ExecuteTransearthBurn;
+		action burn: ExecuteTransearthBurn :> subfunctions;
 
 		view SetTransearthCourseView {
 			expose SetTransearthCourse::*;
@@ -611,11 +612,11 @@ package FunctionsPackage {
 		in vehicleOnTransearthTrajectory: VehicleStatus;
 		out reentryReadyVehicle: VehicleStatus;
 		doc /* Navigates the vehicle to Earth and prepares for reentry. Corresponds to the TransEarthCoastPhase. */
-		action monitorSystems: MonitorOnboardSystems;
-		action monitorTelemetry : MonitorDownlinkedTelemetry;
-		action transmitAndReceive: TransmitAndReceiveSpacecraftSignals;
-		action trackAndRelay: TrackAndRelayGroundSignals;
-		action prep: PrepareVehicleForReentry;
+		action monitorSystems: MonitorOnboardSystems :> subfunctions;
+		action monitorTelemetry : MonitorDownlinkedTelemetry :> subfunctions;
+		action transmitAndReceive: TransmitAndReceiveSpacecraftSignals :> subfunctions;
+		action trackAndRelay: TrackAndRelayGroundSignals :> subfunctions;
+		action prep: PrepareVehicleForReentry :> subfunctions;
 
 		view TraverseToEarthView {
 			expose TraverseToEarth::*;
@@ -630,10 +631,10 @@ package FunctionsPackage {
 		out landedVehicle: VehicleStatus;
 		out landedCrew: CrewStatus;
 		doc /* Manages atmospheric entry and executes a safe landing. Corresponds to the ReentryLandingPhase. */
-		action separate: SeparateReturnCapsule;
-		action guide: GuideAtmosphericEntry;
-		action deploy: DeployDecelerators;
-		action splashdown: PerformSplashdown;
+		action separate: SeparateReturnCapsule :> subfunctions;
+		action guide: GuideAtmosphericEntry :> subfunctions;
+		action deploy: DeployDecelerators :> subfunctions;
+		action splashdown: PerformSplashdown :> subfunctions;
 
 		view ReenterAndLandView {
 			expose ReenterAndLand::*;
@@ -648,9 +649,9 @@ package FunctionsPackage {
 		out securedCrew: CrewStatus;
 		out securedSamples: LunarSamples;
 		doc /* Retrieves the crew and vehicle and initiates post-mission protocols. Corresponds to the RecoveryQuarantinePhase. */
-		action retrieve: RetrieveVehicleAndCrew;
-		action quarantine: ExecuteQuarantine;
-		action secure: SecureReturnedSamples;
+		action retrieve: RetrieveVehicleAndCrew :> subfunctions;
+		action quarantine: ExecuteQuarantine :> subfunctions;
+		action secure: SecureReturnedSamples :> subfunctions;
 
 		view RecoverCrewAndAssetsView {
 			expose RecoverCrewAndAssets::*;
