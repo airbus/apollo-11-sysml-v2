@@ -169,27 +169,22 @@ package SystemSpecificationPackage {
 		satisfy 'clr-R043' by apollo11MissionSystem.spacecraft.cmLMDocking;
 		satisfy 'clr-R044' by apollo11MissionSystem.spacecraft.lm.lmInterstage;
 		satisfy 'clr-R045' by apollo11MissionSystem.spaceSuits.suitToPLSSUmbilical;	
-		satisfy 'clr-R046' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R046' by apollo11MissionSystem.spacecraft.spacecraftLMAdapter;
+		satisfy 'clr-R046' by apollo11MissionSystem.lvToPayload;
 		satisfy 'clr-R047' by apollo11MissionSystem.spacecraft.spacecraftLMAdapter;
 		satisfy 'clr-R048' by apollo11MissionSystem.spacecraft.lesConnection;
 		satisfy 'clr-R049' by apollo11MissionSystem.spacecraft.lesConnection;				
-		satisfy 'clr-R050' by apollo11MissionSystem.spacecraft.lm.lunarModuleDescentStage;		
 
 		satisfy 'clr-R086' by apollo11MissionSystem.launchVehicle.stage1;
 		satisfy 'clr-R087' by apollo11MissionSystem.launchVehicle.stage2;
 		satisfy 'clr-R088' by apollo11MissionSystem.launchVehicle.stage3;
 		satisfy 'clr-R091' by apollo11MissionSystem.launchVehicle.stage3;
 		
-		satisfy 'clr-R008' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R052' by apollo11MissionSystem.launchVehicle.instrumentUnit;
+		satisfy 'clr-R052' by apollo11MissionSystem.spacecraft.csm.commandModule;
 		satisfy 'clr-R071' by apollo11MissionSystem.launchVehicle.instrumentUnit;
 		satisfy 'clr-R082' by apollo11MissionSystem.launchVehicle.instrumentUnit;
 		satisfy 'clr-R085' by apollo11MissionSystem.launchVehicle.instrumentUnit;
 		satisfy 'clr-R090' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R094' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R095' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R114' by apollo11MissionSystem.launchVehicle.instrumentUnit;
+		satisfy 'clr-R094' by apollo11MissionSystem.spacecraft.csm.commandModule;
 
 		satisfy 'clr-R051' by apollo11MissionSystem.spacecraft.csm.commandModule;
 		satisfy 'clr-R060' by apollo11MissionSystem.spacecraft.csm.commandModule;
@@ -206,7 +201,6 @@ package SystemSpecificationPackage {
 		satisfy 'clr-R053' by apollo11MissionSystem.spacecraft.csm.serviceModule;
 		satisfy 'clr-R056' by apollo11MissionSystem.spacecraft.csm.serviceModule;
 		satisfy 'clr-R073' by apollo11MissionSystem.spacecraft.csm.serviceModule;
-		satisfy 'clr-R078' by apollo11MissionSystem.spacecraft.csm.serviceModule;
 		satisfy 'clr-R093' by apollo11MissionSystem.spacecraft.csm.serviceModule;
 		satisfy 'clr-R101' by apollo11MissionSystem.spacecraft.csm.serviceModule;
 
@@ -227,21 +221,11 @@ package SystemSpecificationPackage {
 		satisfy 'clr-R116' by apollo11MissionSystem.spacecraft.lm.lunarModuleAscentStage;
 
 		satisfy 'clr-R068' by apollo11MissionSystem.spaceSuits.psa;
-		satisfy 'clr-R110' by apollo11MissionSystem.spaceSuits.psa;
-		satisfy 'clr-R111' by apollo11MissionSystem.spaceSuits.psa;
-		satisfy 'clr-R113' by apollo11MissionSystem.spaceSuits.psa;
-		satisfy 'clr-R024' by apollo11MissionSystem.spaceSuits.plss;
-		satisfy 'clr-R025' by apollo11MissionSystem.spaceSuits.plss;
-		satisfy 'clr-R035' by apollo11MissionSystem.spaceSuits.plss;
+		satisfy 'clr-R113' by apollo11MissionSystem.spaceSuits.plss;
 
 
-		satisfy 'clr-R113' by apollo11MissionSystem.spacecraft.cmLMDocking;
 		satisfy 'clr-R092' by apollo11MissionSystem.spacecraft.spacecraftLMAdapter;
 		satisfy 'clr-R083' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R096' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R097' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R098' by apollo11MissionSystem.launchVehicle.instrumentUnit;
-		satisfy 'clr-R080' by apollo11MissionSystem.launchVehicle.instrumentUnit;		
 		
 	}
 }

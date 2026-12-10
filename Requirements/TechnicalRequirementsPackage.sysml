@@ -260,7 +260,7 @@ package TechnicalRequirementsPackage {
 
 	requirement def <'CLR-R051'> CabinEnvironmentalControlRequirement {
 		doc /* The Apollo 11 Mission's spacecraft environmental control system shall maintain cabin temperature between 20°C and 25°C
-			and oxygen partial pressure between 2.5 pounds per square inch and 4.0 pounds per square inch for all 8 days of the mission, for a crew of three. */
+			and oxygen partial pressure between 2.5 pounds per square inch and 5.0 pounds per square inch for all 8 days of the mission, for a crew of three. */
 		@Rationale {
 			text = "Maintaining a stable and safe cabin environment is crucial for astronaut health, comfort, and performance throughout the mission duration, directly supporting the 'Go to Moon' goal and human safety.";
 		}
@@ -273,7 +273,7 @@ package TechnicalRequirementsPackage {
 		attribute actualOxygenPressureMin :> ISQ::pressure;
 		attribute actualOxygenPressureMax :> ISQ::pressure;
 		attribute minOxygenPressureReqd :> ISQ::pressure = 2.5 ['pound-force per square inch (psi)'];
-		attribute maxOxygenPressureReqd :> ISQ::pressure = 4.0 ['pound-force per square inch (psi)'];
+		attribute maxOxygenPressureReqd :> ISQ::pressure = 5.0 ['pound-force per square inch (psi)'];
 
 		attribute missionDuration :> ISQ::time;
 
@@ -300,7 +300,7 @@ package TechnicalRequirementsPackage {
 		@Rationale {
 			text = "The landing gear must prevent structural damage to the lander and protect the crew from the forces of the final landing impact.";
 		}
-		#refinement dependency LMDSLandingGear to FunctionalRequirementsPackage::'FLR-R002';
+		#refinement dependency LMDSLandingGear to FunctionalRequirementsPackage::'FLR-R101';
 	}
 
 	requirement def <'CLR-R032'> LMDSLaunchPlatform {
@@ -375,7 +375,7 @@ package TechnicalRequirementsPackage {
 		@Rationale {
 			text = "A finite supply of oxygen is required for the duration of the extravehicular activity.";
 		}
-		#refinement dependency PLSSOxygenSupply to FunctionalRequirementsPackage::'FLR-R054';
+		#refinement dependency PLSSOxygenSupply to FunctionalRequirementsPackage::'FLR-R104';
 	}
 	
 	requirement def <'CLR-R025'> PLSSContaminantRemoval {
@@ -507,13 +507,13 @@ package TechnicalRequirementsPackage {
 	}	
 
 	requirement def <'CLR-R055'> SICThrustMagnitude {
-		doc /* The Apollo 11 Mission's launch vehicle's first stage propulsion shall provide a minimum thrust of 34.5 Meganewtons at liftoff. */
+		doc /* The Apollo 11 Mission's launch vehicle's first stage propulsion shall provide a minimum thrust of 33.0 Meganewtons at liftoff. */
 		@Rationale {
 			text = "Sufficient thrust from the first stage is fundamental to overcome Earth's gravity and initiate the launch sequence, enabling the entire mission.";
 		}
 
 		attribute actualLiftoffThrust :> ISQ::force;
-		attribute minLiftoffThrust :> ISQ::force = 34.5 [MN];
+		attribute minLiftoffThrust :> ISQ::force = 33.0 [MN];
 
 		require constraint { actualLiftoffThrust >= minLiftoffThrust }
 	
@@ -560,14 +560,14 @@ package TechnicalRequirementsPackage {
 	}
 
 	requirement def <'CLR-R058'> LMASBurnDuration {
-		doc /* The Apollo 11 Mission's lunar lander's ascent propulsion system shall achieve a burn duration of <= 400 seconds
-			to insert the ascent stage into lunar orbit. */
+		doc /* The Apollo 11 Mission's lunar lander's ascent propulsion system shall achieve a burn duration of <= 460 seconds
+			to insert the ascent stage into lunar orbit. The value is an example. */
 		@Rationale {
 			text = "A specific burn duration is required to ensure the ascent stage achieves the correct lunar orbit for rendezvous, directly enabling the crew's return to the Command Module.";
 		}
 
 		attribute actualAscentBurnDuration :> ISQ::time;
-		attribute maxAscentBurnDuration :> ISQ::time = 400 [s];
+		attribute maxAscentBurnDuration :> ISQ::time = 460 [s];
 
 		require constraint { actualAscentBurnDuration <= maxAscentBurnDuration }
 		#refinement dependency 'CLR-R058' to FunctionalRequirementsPackage::'FLR-R066';
@@ -647,17 +647,17 @@ package TechnicalRequirementsPackage {
 	}
 
 	requirement def <'CLR-R063'> LMDSLandingGearEnergy {
-		doc /* The Apollo 11 Mission's lunar lander's landing gear shall absorb impact energy equivalent to a 3 meters per second vertical velocity
-			and 1 meter per second horizontal velocity at touchdown without structural failure. */
+		doc /* The Apollo 11 Mission's lunar lander's landing gear shall absorb impact energy equivalent to a 3.05 meters per second vertical velocity
+			and 1.22 meters per second horizontal velocity at touchdown without structural failure. */
 		@Rationale {
 			text = "The landing gear must reliably absorb the forces of lunar touchdown to protect the lander structure, its internal systems, and the crew.";
 		}
 
 		attribute maxImpactVerticalVelocityAbsorbed :> ISQ::speed;
-		attribute minImpactVerticalVelocityRequired :> ISQ::speed = 3 [m/s];
+		attribute minImpactVerticalVelocityRequired :> ISQ::speed = 3.05 [m/s];
 
 		attribute maxImpactHorizontalVelocityAbsorbed :> ISQ::speed;
-		attribute minImpactHorizontalVelocityRequired :> ISQ::speed = 1 [m/s];
+		attribute minImpactHorizontalVelocityRequired :> ISQ::speed = 1.22 [m/s];
 
 		attribute structuralFailureOccurred: Boolean;
 
@@ -951,7 +951,7 @@ package TechnicalRequirementsPackage {
 	}
 
 	requirement def <'CLR-R086'> EngineStartLatency {
-		doc /* The S-IC engine ignition sequence shall complete within 150ms of the authenticated launch command. */
+		doc /* The S-IC engine ignition sequence shall start all five engines within 0.6 seconds after the first engine start command. */
 		@Rationale {
 			text = "Timely ignition is critical to meet the planetary launch window and intended trajectory.";
 		}
