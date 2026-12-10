@@ -46,7 +46,7 @@ package OperationsPackage {
 	}
 
 	action def ExecuteLOIBurn :> Operation {
-		doc /* The engine burn of the Service Module to slow the spacecraft, allowing it to be captured into a stable lunar orbit. */
+		doc /* The engine burn of the Service Module to slow the spacecraft, allowing it to be captured into an elliptical lunar orbit. A second burn makes the orbit circular. This second burn is not an operation in the model. */
 	}
 	action def ConductLunarOrbitCheckouts :> Operation {
 		doc /* A series of system health checks performed on the CSM and LM while in lunar orbit. */

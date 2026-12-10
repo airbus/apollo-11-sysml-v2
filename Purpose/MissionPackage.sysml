@@ -34,7 +34,7 @@ package MissionPackage {
 		individual part lunarModulePilot : 'Buzz Aldrin' :> crew;   
 		
 		attribute :>> plannedDuration = 195.3 [h] {
-			doc /* Known mission duration: 8 days, 3 hours, 18 minutes. */
+			doc /* Known mission duration: 8 days, 3 hours, 18 minutes. This value is the time from launch to splashdown. It does not include the preparation and the recovery and quarantine phases. */
 		}
 
 		comment cost /* All costs are estimations and more a best guess */        
@@ -110,7 +110,7 @@ package MissionPackage {
 			}
 
 			transition first loi accept LunarOrbitInsertionPhaseCompletedNotification then lunarOpsDescentPrep {
-				doc /* if "Successful LOI burn, achieving stable lunar orbit" and
+				doc /* if "Successful first LOI burn, achieving elliptical lunar orbit" and
 						"Mission Control confirms planned lunar orbit" and
 						"Post-LOI checks confirm no anomalies"
 					*/
@@ -161,7 +161,7 @@ package MissionPackage {
 			}
 
 			transition first tec accept TransEarthCoastPhaseCompletedNotification then reentryLanding {
-				doc /* if "CM positioned correctly for atmospheric re-entry (separated from SM)" and
+				doc /* if "CM aligned for atmospheric re-entry" and
 				"Final navigation updates confirm precise re-entry trajectory and landing zone" and
 				"All Command Module re-entry systems verified 'go'" and
 				"Recovery forces in position and landing zone clear"
@@ -208,117 +208,141 @@ package MissionPackage {
 		part extravehicularActivitySupport:ExtravehicularActivitySupport :> requiredCapabilities;
 		part lunarMobility:LunarMobility :> requiredCapabilities;
 		part scientificDataAcquisitionAndSampleReturn:ScientificDataAcquisitionAndSampleReturn :> requiredCapabilities;
-		part planetaryProtection:PlanetaryProtection :> requiredCapabilities;
+		part planetaryProtectionPractice:PlanetaryProtectionPractice :> requiredCapabilities;
 		part robustCommunicationAndTelemetry:RobustCommunicationAndTelemetry :> requiredCapabilities;
 		part toolDevelopment:ToolDevelopment :> requiredCapabilities;
 
 		connection : CapabilityToGoalDerivation {
-			end capa ::> programmaticAndPublicAffairsManagement;
-			end goal ::> goToMoon;
+			end :>> capability ::> programmaticAndPublicAffairsManagement;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> heavyLiftLaunch;
-			end goal ::> goToMoon;
+			end :>> capability ::> heavyLiftLaunch;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> multiStagePropulsion;
-			end goal ::> goToMoon;
+			end :>> capability ::> multiStagePropulsion;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> precisionOrbitalMechanics;
-			end goal ::> goToMoon;
+			end :>> capability ::> precisionOrbitalMechanics;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> atmosphericReentryAndLanding;
-			end goal ::> goToMoon;
+			end :>> capability ::> atmosphericReentryAndLanding;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> deepSpaceHabitationAndLifeSupport;
-			end goal ::> goToMoon;
+			end :>> capability ::> deepSpaceHabitationAndLifeSupport;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> autonomousAndAssistedNavigationGuidanceAndControl;
-			end goal ::> goToMoon;
+			end :>> capability ::> autonomousAndAssistedNavigationGuidanceAndControl;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> inSpacePropulsion;
-			end goal ::> goToMoon;
+			end :>> capability ::> inSpacePropulsion;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> powerGenerationAndDistribution;
-			end goal ::> goToMoon;
+			end :>> capability ::> powerGenerationAndDistribution;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> lunarSurfaceLandingAndAscent;
-			end goal1 ::> goToMoon;
-			end goal2 ::> samples;
-			end goal3 ::> deploy;
+			end :>> capability ::> lunarSurfaceLandingAndAscent;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> globalTrackingAndCommunication;
-			end goal ::> goToMoon;
+			end :>> capability ::> lunarSurfaceLandingAndAscent;
+			end :>> goals ::> samples;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> realtimeMissionControl;
-			end goal ::> goToMoon;
+			end :>> capability ::> lunarSurfaceLandingAndAscent;
+			end :>> goals ::> deploy;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> contingencyPlanningAndRapidResponse;
-			end goal ::> goToMoon;
+			end :>> capability ::> globalTrackingAndCommunication;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> crewTrainingAndSimulation;
-			end goal ::> goToMoon;
+			end :>> capability ::> realtimeMissionControl;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> humanPerformanceUnderExtremeStress;
-			end goal1 ::> goToMoon;
-			end goal2 ::> pictures;
+			end :>> capability ::> contingencyPlanningAndRapidResponse;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> complexSoftwareDevelopment;
-			end goal ::> goToMoon;
+			end :>> capability ::> crewTrainingAndSimulation;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> complexLogisticsAndIntegration;
-			end goal ::> goToMoon;
+			end :>> capability ::> humanPerformanceUnderExtremeStress;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> launchOperationsManagement;
-			end goal ::> goToMoon;
+			end :>> capability ::> humanPerformanceUnderExtremeStress;
+			end :>> goals ::> pictures;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> adaptabilityAndProblemSolving;
-			end goal ::> goToMoon;
+			end :>> capability ::> complexSoftwareDevelopment;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> extravehicularActivitySupport;
-			end goal1 ::> flag;
-			end goal2 ::> samples;
-			end goal3 ::> pictures;
-			end goal4 ::> deploy;
+			end :>> capability ::> complexLogisticsAndIntegration;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> lunarMobility;
-			end goal ::> flag;
+			end :>> capability ::> launchOperationsManagement;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> scientificDataAcquisitionAndSampleReturn;
-			end goal1 ::> samples;
-			end goal2 ::> pictures;
-			end goal3 ::> deploy;
+			end :>> capability ::> adaptabilityAndProblemSolving;
+			end :>> goals ::> goToMoon;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> planetaryProtection;
-			end goal ::> samples;
+			end :>> capability ::> extravehicularActivitySupport;
+			end :>> goals ::> flag;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> robustCommunicationAndTelemetry;
-			end goal ::> pictures;
+			end :>> capability ::> extravehicularActivitySupport;
+			end :>> goals ::> samples;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
-			end capa ::> toolDevelopment;
-			end goal ::> deploy;
+			end :>> capability ::> extravehicularActivitySupport;
+			end :>> goals ::> pictures;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> extravehicularActivitySupport;
+			end :>> goals ::> deploy;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> lunarMobility;
+			end :>> goals ::> flag;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> scientificDataAcquisitionAndSampleReturn;
+			end :>> goals ::> samples;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> scientificDataAcquisitionAndSampleReturn;
+			end :>> goals ::> pictures;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> scientificDataAcquisitionAndSampleReturn;
+			end :>> goals ::> deploy;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> planetaryProtectionPractice;
+			end :>> goals ::> samples;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> robustCommunicationAndTelemetry;
+			end :>> goals ::> pictures;
+		} :> capabilityToGoals;
+		connection : CapabilityToGoalDerivation {
+			end :>> capability ::> toolDevelopment;
+			end :>> goals ::> deploy;
 		} :> capabilityToGoals;
 	}
 

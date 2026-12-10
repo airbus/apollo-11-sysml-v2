@@ -69,6 +69,7 @@ package MissionPhasesPackage {
 	}
 	}
 	state def LunarOrbitInsertionPhase :> Phase {
+		doc /* The first burn puts the spacecraft into an elliptical lunar orbit. A second burn later makes the orbit nearly circular. The model has only the first burn as an operation. */
 		do action loiPhaseOperations {
 			first start;
 			then action executeLOIBurn : ExecuteLOIBurn;
@@ -165,7 +166,9 @@ package MissionPhasesPackage {
 
 	// Special states
 	state def Initial;
-	state def MissionComplete;
+	state def MissionComplete {
+		doc /* The mission is complete when the quarantine period begins. The 21-day quarantine continues after this state. */
+	}
 
 
 }

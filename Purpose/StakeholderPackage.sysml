@@ -48,6 +48,7 @@ package StakeholderPackage {
 	}
 
 	part Apollo11Crew : Stakeholder {
+		doc /* This stakeholder stands for the three crew members. They are the individuals commander, commandModulePilot and lunarModulePilot of Apollo11Mission. */
 		:> influenceLevel = StakeholderInfluenceLevel::high;
 		:> influenceKind = StakeholderInfluenceKind::direct;
 		item concern1 : Concern {
@@ -72,7 +73,7 @@ package StakeholderPackage {
 		requirement environmentalHazardProtection:EnvironmentalHazardProtection :> needs;
 	}
 
-	part MissionControl : MissionControlPersonnel {
+	part MissionControlTeam : MissionControlPersonnel {
 		:> influenceLevel = StakeholderInfluenceLevel::high;
 		:> influenceKind = StakeholderInfluenceKind::direct;
 		item concern1 : Concern {

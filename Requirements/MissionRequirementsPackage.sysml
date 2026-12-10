@@ -7,6 +7,8 @@
 
 package MissionRequirementsPackage {
 
+	doc /* The short IDs of the mission requirements are not continuous. Some numbers are not used. This is a numbering choice. It does not mean that requirements were deleted. */
+
 	private import SI::*;
 	private import ISQ::*;
 	private import ScalarValues::*;
@@ -18,7 +20,7 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R001'> CrewReturnSafetyRequirement {
 		doc /* The Apollo 11 Mission shall safely return all three crew members to Earth,
-			with no life-threatening injuries or long-term health impacts, by July 24, 1969. */
+			with no life-threatening injuries or long-term health impacts, by July 24, 1969 (US Eastern time). */
 		@Rationale {
 			text = "This requirement is paramount for fulfilling the core mission objective (Go to Moon) and directly addresses the primary concern of all stakeholders (NASA, Astronauts, Families, Public, U.S. Government) regarding human life safety.";
 		}
@@ -34,7 +36,7 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R002'> LunarLanderSoftLandingRequirement {
 		doc /* The Apollo 11 Mission shall achieve a soft landing of the crewed lunar lander on the lunar surface
-			within the designated landing zone (Site 2, Sea of Tranquility), by July 20, 1969.
+			within the designated landing zone (Site 2, Sea of Tranquility), by July 20, 1969 (US Eastern time).
 			The limit of 1000 m is a deliberate example. It is stricter than the flown result. */
 		@Rationale {
 			text = "A soft and precise lunar landing is fundamental to the 'Go to Moon' goal and ensures the integrity of the lander and safety of the crew for surface operations and subsequent ascent.";
@@ -63,7 +65,7 @@ package MissionRequirementsPackage {
 	requirement def <'HLR-R003'> TransLunarInjectionAccuracyRequirement {
 		doc /* The Apollo 11 Mission launch system shall successfully place the spacecraft into a Trans-Lunar Injection (TLI) trajectory
 			with a delta-V accuracy of +/- 0.5 meters per second and a path leading to lunar orbit insertion within 76 hours from launch,
-			on July 16, 1969. Apollo 11 flew this time in 75 hours 49 minutes 50 seconds. */
+			on July 16, 1969 (US Eastern time). Apollo 11 flew this time in 75 hours 49 minutes 50 seconds. */
 		@Rationale {
 			text = "Accurate Trans-Lunar Injection is essential for reaching the Moon efficiently and correctly, directly supporting the 'Go to Moon' goal and minimizing the need for costly and time-consuming mid-course corrections.";
 		}
@@ -96,12 +98,12 @@ package MissionRequirementsPackage {
 		attribute actualCommunicationUptimePercentage: RatioValue; // Represents a percentage (0-100)
 		attribute minCommunicationUptimePercentage: RatioValue = 95['%'];
 
-		attribute maxSingleBlackoutDuration :> ISQ::time; // Excludes planned loss of signal behind the Moon
+		attribute actualMaxBlackoutDuration :> ISQ::time; // Excludes planned loss of signal behind the Moon
 		attribute allowedSingleBlackoutDuration :> ISQ::time = 10 [min];
 
 		require constraint {
 			(actualCommunicationUptimePercentage >= minCommunicationUptimePercentage) and
-			(maxSingleBlackoutDuration <= allowedSingleBlackoutDuration)
+			(actualMaxBlackoutDuration <= allowedSingleBlackoutDuration)
 		}
 		#refinement dependency 'HLR-R004' to CapabilitiesPackage::GlobalTrackingAndCommunication;
 		#refinement dependency 'HLR-R004' to CapabilitiesPackage::RobustCommunicationAndTelemetry;		
@@ -118,20 +120,15 @@ package MissionRequirementsPackage {
 	requirement def <'HLR-R006'> LunarSampleCollectionQuantityRequirement {
 		doc /* The Apollo 11 Mission shall collect a minimum of 20 kilograms of documented lunar surface material,
 			including contingency and bulk samples, and return them to Earth within the Mobile Quarantine Facility,
-			by July 24, 1969. */
+			by July 24, 1969 (US Eastern time). The limit for contamination of the samples is in HLR-R038. */
 		@Rationale {
 			text = "This requirement directly fulfills the 'samples' goal, providing crucial scientific data for understanding the Moon's origin and geology, and supports the scientific community's objectives.";
 		}
 
 		attribute actualSampleMass :> ISQ::mass;
 		attribute minRequiredSampleMass :> ISQ::mass = 20 [kg];
-		attribute contaminationPercentage: RatioValue;
-		attribute maxContaminationPercentage: RatioValue = 0.1['%'];
 
-		require constraint {
-			(actualSampleMass >= minRequiredSampleMass) and
-			(contaminationPercentage <= maxContaminationPercentage)
-		}
+		require constraint { actualSampleMass >= minRequiredSampleMass }
 		#refinement dependency 'HLR-R006' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
 		#refinement dependency 'HLR-R006' to CapabilitiesPackage::ExtravehicularActivitySupport;		
 		#refinement dependency 'HLR-R006' to MissionPackage::Apollo11Mission::samples;
@@ -167,7 +164,7 @@ package MissionRequirementsPackage {
 	requirement def <'HLR-R008'> LunarVisualDocumentationRequirement {
 		doc /* The Apollo 11 Mission shall capture and return to Earth at least 1,000 high-resolution still photographs
 			and at least 30 minutes of motion picture footage documenting the lunar terrain, deployed equipment,
-			and crew activities, by July 24, 1969. */
+			and crew activities, by July 24, 1969 (US Eastern time). */
 		@Rationale {
 			text = "This requirement directly supports the 'pictures' goal, providing vital visual data for scientific analysis, historical record, and public inspiration and engagement.";
 		}
@@ -189,7 +186,7 @@ package MissionRequirementsPackage {
 	requirement def <'HLR-R009'> NationalSymbolDeploymentRequirement {
 		doc /* The Apollo 11 Mission shall successfully plant a national symbol on the lunar surface,
 			ensuring it remains upright and visible for subsequent observation (if possible),
-			during the initial Extravehicular Activity on July 20, 1969. */
+			during the initial Extravehicular Activity on July 20, 1969 (US Eastern time). */
 		@Rationale {
 			text = "This requirement directly fulfills the 'flag' goal, serving as a powerful symbolic demonstration of national achievement and technological prowess, addressing the U.S. Government's and American Public's interests.";
 		}
@@ -226,7 +223,7 @@ package MissionRequirementsPackage {
 			not biologicalContaminationDetected and
 			not contaminationThresholdExceeded
 		}
-		#refinement dependency 'HLR-R010' to CapabilitiesPackage::PlanetaryProtection;
+		#refinement dependency 'HLR-R010' to CapabilitiesPackage::PlanetaryProtectionPractice;
 	}
 
     requirement def <'HLR-R011'> TrajectoryNavigationPrecision {
@@ -378,7 +375,7 @@ package MissionRequirementsPackage {
 
 		require constraint { actualTerrestrialContamination <= maxTerrestrialContamination }
 		#refinement dependency 'HLR-R038' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
-		#refinement dependency 'HLR-R038' to CapabilitiesPackage::PlanetaryProtection;		
+		#refinement dependency 'HLR-R038' to CapabilitiesPackage::PlanetaryProtectionPractice;		
 		#refinement dependency 'HLR-R038' to MissionPackage::Apollo11Mission::samples;
 	}
 

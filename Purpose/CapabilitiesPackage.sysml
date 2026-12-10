@@ -138,9 +138,9 @@ package CapabilitiesPackage {
 		#refinement dependency ScientificDataAcquisitionAndSampleReturn to 'SHN-N021';
 	}
 
-	part def PlanetaryProtection :> Capability {
+	part def PlanetaryProtectionPractice :> Capability {
 		doc /* Implementing stringent protocols to prevent the biological contamination of Earth from returned extraterrestrial samples and to minimize contamination of the extraterrestrial body. */
-		#refinement dependency PlanetaryProtection to 'SHN-N006';
+		#refinement dependency PlanetaryProtectionPractice to 'SHN-N006';
 	}
 
 	part def RobustCommunicationAndTelemetry :> Capability {
