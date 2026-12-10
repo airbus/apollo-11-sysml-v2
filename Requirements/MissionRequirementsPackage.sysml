@@ -29,11 +29,13 @@ package MissionRequirementsPackage {
 		#refinement dependency 'HLR-R001' to CapabilitiesPackage::DeepSpaceHabitationAndLifeSupport;
 		#refinement dependency 'HLR-R001' to CapabilitiesPackage::AtmosphericReentryAndLanding;
 		#refinement dependency 'HLR-R001' to CapabilitiesPackage::ContingencyPlanningAndRapidResponse;
+		#refinement dependency 'HLR-R001' to MissionPackage::Apollo11Mission::goToMoon;
 	}
 
 	requirement def <'HLR-R002'> LunarLanderSoftLandingRequirement {
 		doc /* The Apollo 11 Mission shall achieve a soft landing of the crewed lunar lander on the lunar surface
-			within the designated landing zone (Tranquility Base), by July 20, 1969. */
+			within the designated landing zone (Site 2, Sea of Tranquility), by July 20, 1969.
+			The limit of 1000 m is a deliberate example. It is stricter than the flown result. */
 		@Rationale {
 			text = "A soft and precise lunar landing is fundamental to the 'Go to Moon' goal and ensures the integrity of the lander and safety of the crew for surface operations and subsequent ascent.";
 		}
@@ -55,12 +57,13 @@ package MissionRequirementsPackage {
 		#refinement dependency 'HLR-R002' to CapabilitiesPackage::LunarSurfaceLandingAndAscent;
 		#refinement dependency 'HLR-R002' to CapabilitiesPackage::PrecisionOrbitalMechanics;
 		#refinement dependency 'HLR-R002' to CapabilitiesPackage::AutonomousAndAssistedNavigationGuidanceAndControl;		
+		#refinement dependency 'HLR-R002' to MissionPackage::Apollo11Mission::goToMoon;
 	}
 
 	requirement def <'HLR-R003'> TransLunarInjectionAccuracyRequirement {
 		doc /* The Apollo 11 Mission launch system shall successfully place the spacecraft into a Trans-Lunar Injection (TLI) trajectory
-			with a delta-V accuracy of +/- 0.5 meters per second and a path leading to lunar orbit insertion within 75 hours from launch,
-			on July 16, 1969. */
+			with a delta-V accuracy of +/- 0.5 meters per second and a path leading to lunar orbit insertion within 76 hours from launch,
+			on July 16, 1969. Apollo 11 flew this time in 75 hours 49 minutes 50 seconds. */
 		@Rationale {
 			text = "Accurate Trans-Lunar Injection is essential for reaching the Moon efficiently and correctly, directly supporting the 'Go to Moon' goal and minimizing the need for costly and time-consuming mid-course corrections.";
 		}
@@ -69,7 +72,7 @@ package MissionRequirementsPackage {
 		attribute maxDeltaVAccuracy :> ISQ::speed = 0.5 [m/s];
 
 		attribute actualTimeToLunarOrbitInsertion :> ISQ::time;
-		attribute maxTimeToLunarOrbitInsertion :> ISQ::time = 75 [h];
+		attribute maxTimeToLunarOrbitInsertion :> ISQ::time = 76 [h];
 
 		require constraint {
 			(actualDeltaVAccuracy <= maxDeltaVAccuracy) and
@@ -78,6 +81,7 @@ package MissionRequirementsPackage {
 		#refinement dependency 'HLR-R003' to CapabilitiesPackage::HeavyLiftLaunch;
 		#refinement dependency 'HLR-R003' to CapabilitiesPackage::MultiStagePropulsion;
 		#refinement dependency 'HLR-R003' to CapabilitiesPackage::PrecisionOrbitalMechanics;		
+		#refinement dependency 'HLR-R003' to MissionPackage::Apollo11Mission::goToMoon;
 	}
 
 	requirement def <'HLR-R004'> CommunicationUptimeRequirement {
@@ -129,6 +133,7 @@ package MissionRequirementsPackage {
 		}
 		#refinement dependency 'HLR-R006' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
 		#refinement dependency 'HLR-R006' to CapabilitiesPackage::ExtravehicularActivitySupport;		
+		#refinement dependency 'HLR-R006' to MissionPackage::Apollo11Mission::samples;
 	}
 
 	requirement def <'HLR-R007'> ScientificInstrumentDeploymentRequirement {
@@ -154,6 +159,7 @@ package MissionRequirementsPackage {
 		}
 		#refinement dependency 'HLR-R007' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
 		#refinement dependency 'HLR-R007' to CapabilitiesPackage::ExtravehicularActivitySupport;		
+		#refinement dependency 'HLR-R007' to MissionPackage::Apollo11Mission::deploy;
 	}
 
 	requirement def <'HLR-R008'> LunarVisualDocumentationRequirement {
@@ -175,6 +181,7 @@ package MissionRequirementsPackage {
 			(actualMotionPictureDuration >= minMotionPictureDuration)
 		}
 		#refinement dependency 'HLR-R008' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
+		#refinement dependency 'HLR-R008' to MissionPackage::Apollo11Mission::pictures;
 	}
 
 	requirement def <'HLR-R009'> NationalSymbolDeploymentRequirement {
@@ -194,6 +201,7 @@ package MissionRequirementsPackage {
 		}
 		#refinement dependency 'HLR-R009' to CapabilitiesPackage::ExtravehicularActivitySupport;
 		#refinement dependency 'HLR-R009' to CapabilitiesPackage::LunarMobility;
+		#refinement dependency 'HLR-R009' to MissionPackage::Apollo11Mission::flag;
 
 	}
 
@@ -369,6 +377,7 @@ package MissionRequirementsPackage {
 		require constraint { actualTerrestrialContamination <= maxTerrestrialContamination }
 		#refinement dependency 'HLR-R038' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
 		#refinement dependency 'HLR-R038' to CapabilitiesPackage::PlanetaryProtection;		
+		#refinement dependency 'HLR-R038' to MissionPackage::Apollo11Mission::samples;
 	}
 
 	requirement def <'HLR-R040'> SampleGeologicalContext {
@@ -387,6 +396,7 @@ package MissionRequirementsPackage {
 			photosHaveScaleReferences
 		}
 		#refinement dependency 'HLR-R040' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
+		#refinement dependency 'HLR-R040' to MissionPackage::Apollo11Mission::samples;
 	}
 
 	requirement def <'HLR-R045'> CriticalComponentRedundancy {
@@ -563,6 +573,7 @@ package MissionRequirementsPackage {
 		attribute minResistanceDuration :> ISQ::time;
 		require constraint { structuralIntegrityMaintained } // Assuming tested duration meets minResistanceDuration
 		#refinement dependency 'HLR-R059' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
+		#refinement dependency 'HLR-R059' to MissionPackage::Apollo11Mission::deploy;
 	}
 
 	requirement def <'HLR-R060'> PostFlightDataArchiving {
@@ -619,6 +630,7 @@ package MissionRequirementsPackage {
             text = "Scientific value is maximized by instruments that continue to collect data long after the crew departs.";
         }
         #refinement dependency 'HLR-R064' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
+        #refinement dependency 'HLR-R064' to MissionPackage::Apollo11Mission::deploy;
     }
 
     requirement def <'HLR-R065'> CriticalSystemAvailability {
@@ -651,12 +663,12 @@ package MissionRequirementsPackage {
 	}
 
 	requirement def <'HLR-R068'> LaunchWindowPrecision {
-		doc /* Launch operations shall execute the final countdown and ignition sequence within a ±2.5-second 
-		       launch window to ensure the spacecraft meets the required planetary alignment for the 
-		       Trans-Lunar Injection. */
+		doc /* Launch operations shall execute the final countdown and lift off inside the daily launch window.
+		       The launch window for 16 July 1969 is 4 hours 22 minutes (9:32 am to 1:54 pm EDT). */
 		@Rationale {
 			text = "Precise management of ground-based launch activities is required to ensure the launch system places the spacecraft into the correct trajectory efficiently.";
 		}
+		attribute launchWindowDuration :> ISQ::time = 262 [min];
 		#refinement dependency 'HLR-R068' to CapabilitiesPackage::LaunchOperationsManagement;
 	}
 

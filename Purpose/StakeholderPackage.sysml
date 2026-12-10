@@ -60,7 +60,7 @@ package StakeholderPackage {
 			doc /* Managing Stress & Performance Pressure */
 		} :> concerns;
 		item concern4 : Concern {
-			doc /* Adeq :> concerns;uate Training & Preparation */
+			doc /* Adequate Training & Preparation */
 		} :> concerns;
 		item concern5 : Concern {
 			doc /* Unknowns of Lunar Environment (e.g., dust, regolith stability) */
@@ -213,7 +213,7 @@ package StakeholderPackage {
 		:> influenceLevel = StakeholderInfluenceLevel::low;
 		:> influenceKind = StakeholderInfluenceKind::indirect;
 		item concern1 : Concern {
-			doc /* Legacy of Exploration) */
+			doc /* Legacy of Exploration */
 		} :> concerns;
 		item concern2 : Concern {
 			doc /* Preservation of Knowledge */
