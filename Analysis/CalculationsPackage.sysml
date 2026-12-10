@@ -112,24 +112,28 @@ package CalculationsPackage {
 	}
 	
 	calc def calculateLaunchStageDeltaV {
-		doc /* Calculates the delta-v provided by a launch stage (like S-IC or S-II) carrying an upper stack. */
+		doc /* Calculates the delta-v of one burn of a launch stage (like S-IC, S-II or S-IVB). The stage carries an upper stack. The stage has the given propellant at ignition and burns the given propellant mass. The specific impulse is the vacuum value of the first engine. The model has no sea-level specific impulse, so the value for the S-IC is too high. */
 		in stage: RocketStage;
 		in payloadStack: HardwareComponent[*];
+		in propellantAtIgnition :> ISQ::mass;
+		in propellantBurned :> ISQ::mass;
 		
 		payloadMass = sumGrossMass(payloadStack);
-		initialMass = stage.dryMass + stage.propellantMass + payloadMass;
-		finalMass = stage.dryMass + payloadMass;
-		isp = stage.engines.specificImpulseVacuum;
+		initialMass = stage.dryMass + propellantAtIgnition + payloadMass;
+		finalMass = initialMass - propellantBurned;
+		isp = stage.engines.specificImpulseVacuum#(1);
 		
 		return deltaV :> ISQ::speed = calculateDeltaV(isp, initialMass, finalMass);
 	}
 
 	calc def calculateSpacecraftBurnDeltaV {
-		doc /* Calculates the delta-v provided by a self-propelled spacecraft (CSM or LM stages). */
+		doc /* Calculates the delta-v of one burn of a self-propelled spacecraft (CSM or LM stage). The burn uses all propellant of the spacecraft. The payload stack is every part that the spacecraft carries during the burn. */
 		in spacecraft: PropelledSpacecraft;
+		in payloadStack: HardwareComponent[*];
 
-		initialMass = spacecraft.dryMass + spacecraft.propellantMass;
-		finalMass = spacecraft.dryMass;
+		payloadMass = sumGrossMass(payloadStack);
+		initialMass = spacecraft.dryMass + spacecraft.propellantMass + payloadMass;
+		finalMass = spacecraft.dryMass + payloadMass;
 		isp = spacecraft.specificImpulse;
 		
 		return deltaV :> ISQ::speed = calculateDeltaV(isp, initialMass, finalMass);
