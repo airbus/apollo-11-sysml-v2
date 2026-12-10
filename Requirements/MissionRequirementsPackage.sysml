@@ -95,10 +95,14 @@ package MissionRequirementsPackage {
 			text = "Reliable communication is vital for real-time mission control, astronaut safety, and public engagement, addressing concerns of Mission Control, NASA, and the public.";
 		}
 
-		attribute actualCommunicationUptimePercentage: RatioValue; // Represents a percentage (0-100)
+		attribute actualCommunicationUptimePercentage: RatioValue {
+			doc /* A percentage between 0 and 100. */
+		}
 		attribute minCommunicationUptimePercentage: RatioValue = 95['%'];
 
-		attribute actualMaxBlackoutDuration :> ISQ::time; // Excludes planned loss of signal behind the Moon
+		attribute actualMaxBlackoutDuration :> ISQ::time {
+			doc /* Excludes planned loss of signal behind the Moon. */
+		}
 		attribute allowedSingleBlackoutDuration :> ISQ::time = 10 [min];
 
 		require constraint {
@@ -148,7 +152,9 @@ package MissionRequirementsPackage {
 		attribute actualDeployedSciencePackages: Integer;
 		attribute minRequiredSciencePackages: Integer = 2;
 
-		attribute actualDataTransmissionDuration :> ISQ::time; // Of the seismic experiment package
+		attribute actualDataTransmissionDuration :> ISQ::time {
+			doc /* Of the seismic experiment package. */
+		}
 		attribute minDataTransmissionDuration :> ISQ::time = 30 [d];
 
 		require constraint {
@@ -279,7 +285,7 @@ package MissionRequirementsPackage {
 		attribute maxAlarmResponseTime :> ISQ::time = 1 [s];
 
 		require constraint { actualAlarmResponseTime <= maxAlarmResponseTime }
-		#refinement dependency 'HLR-R030' to CapabilitiesPackage::DeepSpaceHabitationAndLifeSupport;
+		#refinement dependency 'HLR-R030' to CapabilitiesPackage::ContingencyPlanningAndRapidResponse;
 	}
 
 	requirement def <'HLR-R032'> LunarLanderToOrbiterVoiceComm {
@@ -400,7 +406,8 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R045'> CriticalComponentRedundancy {
 		doc /* The Apollo 11 Mission shall have redundancy (N+1 or greater) for all critical single-point-of-failure components
-			in propulsion, Guidance, Navigation, and Control, and life support systems, ensuring continued operation after a single failure. */
+			in propulsion, Guidance, Navigation, and Control, and life support systems, ensuring continued operation after a single failure.
+			Traced at technical level only. */
 		@Rationale {
 			text = "Redundancy for single points of failure is a fundamental safety and reliability measure, allowing the mission to continue even if a critical component fails.";
 		}
@@ -437,7 +444,7 @@ package MissionRequirementsPackage {
 		attribute maxOverrideResponseTime :> ISQ::time = 1 [s];
 
 		require constraint { actualOverrideResponseTime <= maxOverrideResponseTime }
-		#refinement dependency 'HLR-R047' to CapabilitiesPackage::HumanPerformanceUnderExtremeStress;
+		#refinement dependency 'HLR-R047' to CapabilitiesPackage::AutonomousAndAssistedNavigationGuidanceAndControl;
 	}
 
 	requirement def <'HLR-R048'> GroundSegmentDataUpdateFrequency {
@@ -480,11 +487,13 @@ package MissionRequirementsPackage {
 
 		require constraint { actualSoftwareUpdateDuration <= maxSoftwareUpdateDuration }
 		#refinement dependency 'HLR-R050' to CapabilitiesPackage::ComplexSoftwareDevelopment;
+		#refinement dependency 'HLR-R050' to CapabilitiesPackage::RealtimeMissionControl;
 	}
 
 	requirement def <'HLR-R052'> CrewEmergencyMedicalProficiency {
 		doc /* The Apollo 11 Mission crew shall demonstrate proficiency in emergency medical procedures
-			to handle common in-flight illnesses or minor injuries without external assistance for up to 72 hours. */
+			to handle common in-flight illnesses or minor injuries without external assistance for up to 72 hours.
+			Traced at technical level only. */
 		@Rationale {
 			text = "Crew self-sufficiency in basic medical emergencies is essential given the vast distances and isolation of lunar missions, where immediate external medical aid is impossible.";
 		}
@@ -514,6 +523,7 @@ package MissionRequirementsPackage {
 
 		require constraint { actualProcedureErrorRate <= maxProcedureErrorRate }
 		#refinement dependency 'HLR-R053' to CapabilitiesPackage::HumanPerformanceUnderExtremeStress;
+		#refinement dependency 'HLR-R053' to CapabilitiesPackage::CrewTrainingAndSimulation;
 	}
 
 	requirement def <'HLR-R054'> CrewNutritionAndHydration {
@@ -540,7 +550,7 @@ package MissionRequirementsPackage {
 			text = "Crew psychological well-being is vital for effective teamwork, decision-making, and overall mission performance, especially during long periods of isolation and stress.";
 		}
 
-		attribute actualPsychologicalStateScore: Real; // e.g., on a positive/negative scale (0-100)
+		attribute actualPsychologicalStateScore: Real;
 		attribute minPsychologicalStateScore: Real = 75;
 
 		require constraint { actualPsychologicalStateScore >= minPsychologicalStateScore }
@@ -549,13 +559,16 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R057'> MicrometeoroidPenetrationRisk {
 		doc /* The Apollo 11 Mission spacecraft shall be designed to minimize micro-meteoroid penetration risk
-			to critical habitable volumes to less than 1 event in 1,000 missions. */
+			to critical habitable volumes to less than 1 event in 1,000 missions.
+			Traced at technical level only. */
 		@Rationale {
 			text = "Minimizing micrometeoroid penetration risk is a key safety requirement to protect the crew and critical systems from space debris impacts that could cause depressurization or damage.";
 		}
 
-		attribute actualPenetrationProbabilityPerMission: Real; // Represents a probability (0-1)
-		attribute maxAcceptablePenetrationProbability: Real = 0.001; // 1/1000
+		attribute actualPenetrationProbabilityPerMission: Real {
+			doc /* A probability between 0 and 1. */
+		}
+		attribute maxAcceptablePenetrationProbability: Real = 0.001;
 
 		require constraint { actualPenetrationProbabilityPerMission <= maxAcceptablePenetrationProbability }
 		#refinement dependency 'HLR-R057' to CapabilitiesPackage::DeepSpaceHabitationAndLifeSupport;
@@ -571,7 +584,7 @@ package MissionRequirementsPackage {
 
 		attribute structuralIntegrityMaintained: Boolean;
 		attribute actualResistanceDuration :> ISQ::time;
-		attribute minResistanceDuration :> ISQ::time = 90 [d]; // 3 months
+		attribute minResistanceDuration :> ISQ::time = 90 [d];
 		require constraint {
 			structuralIntegrityMaintained and
 			(actualResistanceDuration >= minResistanceDuration)
@@ -597,7 +610,7 @@ package MissionRequirementsPackage {
 			(actualDataAvailabilityPercentage >= minDataAvailabilityPercentage) and
 			(actualArchivalDuration >= minArchivalDuration)
 		}
-		#refinement dependency 'HLR-R060' to CapabilitiesPackage::ComplexLogisticsAndIntegration;
+		#refinement dependency 'HLR-R060' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
 	}
 
     requirement def <'HLR-R061'> PropulsionSystemMissionReliability {
@@ -643,7 +656,7 @@ package MissionRequirementsPackage {
         @Rationale {
             text = "High availability is the cornerstone of safety, ensuring that single-point failures do not result in the loss of crew or spacecraft.";
         }
-        #refinement dependency 'HLR-R065' to CapabilitiesPackage::ComplexLogisticsAndIntegration;
+        #refinement dependency 'HLR-R065' to CapabilitiesPackage::ContingencyPlanningAndRapidResponse;
     }	
 
 	requirement def <'HLR-R066'> PublicSupportAndAffairsManagement {
@@ -684,6 +697,213 @@ package MissionRequirementsPackage {
 			text = "The inherent human capacity to adjust to unexpected challenges is a critical safety function that allows for mission success when automated systems encounter unforeseen conditions.";
 		}
 		#refinement dependency 'HLR-R069' to CapabilitiesPackage::AdaptabilityAndProblemSolving;
+	}
+
+	requirement def <'HLR-R070'> EntryCorridorAccuracy {
+		doc /* The Apollo 11 Mission shall guide the Command Module through atmospheric entry inside the entry corridor,
+			so that the Command Module splashes down close to the target point of the recovery area.
+			The limit for the splashdown miss distance has no value: no source in the repository gives a planned limit.
+			Source for the narrow entry corridor: Chariots for Apollo (line 5076). The appendix of Chariots for Apollo gives no miss distance for Apollo 11 ("miss distance, not available"). */
+		@Rationale {
+			text = "A Command Module that enters outside the corridor either skips out of the atmosphere or is loaded beyond the limits of the crew and the heat shield. The return of the crew depends on an accurate entry.";
+		}
+
+		attribute entryWithinCorridor: Boolean;
+
+		attribute actualSplashdownMissDistance :> ISQ::length;
+		attribute maxSplashdownMissDistance :> ISQ::length {
+			doc /* No value: no source gives a planned limit. */
+		}
+
+		require constraint {
+			entryWithinCorridor and
+			(actualSplashdownMissDistance <= maxSplashdownMissDistance)
+		}
+		#refinement dependency 'HLR-R070' to CapabilitiesPackage::AtmosphericReentryAndLanding;
+		#refinement dependency 'HLR-R070' to CapabilitiesPackage::AutonomousAndAssistedNavigationGuidanceAndControl;
+		#refinement dependency 'HLR-R070' to CapabilitiesPackage::PrecisionOrbitalMechanics;
+		#refinement dependency 'HLR-R070' to MissionPackage::Apollo11Mission::goToMoon;
+	}
+
+	requirement def <'HLR-R071'> SplashdownRecoveryTime {
+		doc /* The Apollo 11 Mission shall bring the Command Module down in the planned recovery area,
+			and the recovery forces shall have the crew aboard the recovery ship within a set time after splashdown.
+			The time limit has no value: no source in the repository gives a planned limit.
+			Apollo 11 flew this time in 63 minutes: splashdown at 16:50 GMT and crew aboard U.S.S. Hornet at 17:53 GMT on 24 July 1969.
+			Source: Chariots for Apollo, Apollo 11 Recovery Sequence (lines 17239-17255). */
+		@Rationale {
+			text = "A short recovery time reduces the risk for a crew in a floating capsule. It also starts the biological isolation of the crew early.";
+		}
+
+		attribute splashdownInRecoveryArea: Boolean;
+
+		attribute actualCrewRecoveryTime :> ISQ::time;
+		attribute maxCrewRecoveryTime :> ISQ::time {
+			doc /* No value: no source gives a planned limit. */
+		}
+
+		require constraint {
+			splashdownInRecoveryArea and
+			(actualCrewRecoveryTime <= maxCrewRecoveryTime)
+		}
+		#refinement dependency 'HLR-R071' to CapabilitiesPackage::AtmosphericReentryAndLanding;
+		#refinement dependency 'HLR-R071' to CapabilitiesPackage::ContingencyPlanningAndRapidResponse;
+		#refinement dependency 'HLR-R071' to MissionPackage::Apollo11Mission::goToMoon;
+	}
+
+	requirement def <'HLR-R072'> RendezvousAndDockingSuccess {
+		doc /* The Apollo 11 Mission shall complete both dockings of the flight without a failure that stops the plan:
+			the docking of the Command and Service Module with the Lunar Module after translunar injection,
+			and the rendezvous and docking of the Lunar Module ascent stage with the Command and Service Module after lunar liftoff.
+			Apollo 11 flew the first docking at 03:24:03.1 and the docking in lunar orbit at 128:03:00.0.
+			Source: Chariots for Apollo, Apollo 11 Mission Events Sequence. */
+		@Rationale {
+			text = "Without the first docking, the crew cannot extract the Lunar Module. Without the second docking, the crew cannot return to the Command Module and cannot go back to Earth.";
+		}
+
+		attribute transpositionDockingSuccessful: Boolean;
+		attribute rendezvousDockingSuccessful: Boolean;
+
+		require constraint {
+			transpositionDockingSuccessful and
+			rendezvousDockingSuccessful
+		}
+		#refinement dependency 'HLR-R072' to CapabilitiesPackage::PrecisionOrbitalMechanics;
+		#refinement dependency 'HLR-R072' to CapabilitiesPackage::AutonomousAndAssistedNavigationGuidanceAndControl;
+		#refinement dependency 'HLR-R072' to MissionPackage::Apollo11Mission::goToMoon;
+	}
+
+	requirement def <'HLR-R073'> EVADuration {
+		doc /* The Apollo 11 Mission shall plan the extravehicular activity on the lunar surface for a duration of not more than 2 hours and 40 minutes.
+			Source for the 2 hours and 40 minutes of the schedule: Chariots for Apollo (line 16782).
+			Apollo 11 flew an EVA of 2 hours 31 minutes 40 seconds: egress at 109:07:33.0 and ingress at 111:39:13.0 (Chariots for Apollo, Apollo 11 Mission Events Sequence). */
+		@Rationale {
+			text = "The planned EVA duration sets the consumables of the Extravehicular Mobility Unit and the work that the crew can do on the surface. It must be known before the mission.";
+		}
+
+		attribute actualEVADuration :> ISQ::time;
+		attribute maxEVADuration :> ISQ::time = 160 [min] {
+			doc /* 2 h 40 min, Chariots for Apollo line 16782. */
+		}
+
+		require constraint { actualEVADuration <= maxEVADuration }
+		#refinement dependency 'HLR-R073' to CapabilitiesPackage::ExtravehicularActivitySupport;
+		#refinement dependency 'HLR-R073' to MissionPackage::Apollo11Mission::flag;
+	}
+
+	requirement def <'HLR-R074'> UpperStageDisposal {
+		doc /* The Apollo 11 Mission shall move the S-IVB stage away from the spacecraft after the transposition, docking and extraction,
+			and shall dispose of it so that it does not endanger the spacecraft.
+			On Apollo 8, 10, 11 and 12 the S-IVB passed the Moon on a slingshot trajectory and entered solar orbit.
+			Source: Saturn V Step-by-Step (lines 3447-3448). */
+		@Rationale {
+			text = "A spent stage on a path close to the spacecraft is a collision risk. A planned disposal path removes the risk.";
+		}
+
+		attribute upperStageSafelyDisposed: Boolean;
+
+		require constraint { upperStageSafelyDisposed }
+		#refinement dependency 'HLR-R074' to CapabilitiesPackage::PrecisionOrbitalMechanics;
+		#refinement dependency 'HLR-R074' to CapabilitiesPackage::InSpacePropulsion;
+	}
+
+	requirement def <'HLR-R075'> DescentAndSurfaceAbortCapability {
+		doc /* The Apollo 11 Mission shall keep the capability to abort the Lunar Module descent at any time during powered descent,
+			and to launch the ascent stage in an emergency at any time during the stay on the lunar surface. */
+		@Rationale {
+			text = "The crew has no rescue possibility on the Moon. An abort capability in these phases is the only protection against a failure of the descent stage or of the landing site.";
+		}
+
+		attribute abortAvailableDuringDescent: Boolean;
+		attribute abortAvailableOnSurface: Boolean;
+
+		require constraint {
+			abortAvailableDuringDescent and
+			abortAvailableOnSurface
+		}
+		#refinement dependency 'HLR-R075' to CapabilitiesPackage::ContingencyPlanningAndRapidResponse;
+		#refinement dependency 'HLR-R075' to CapabilitiesPackage::LunarSurfaceLandingAndAscent;
+		#refinement dependency 'HLR-R075' to MissionPackage::Apollo11Mission::goToMoon;
+	}
+
+	requirement def <'HLR-R076'> LunarDustExposure {
+		doc /* The Apollo 11 Mission shall limit the effect of lunar dust on the crew and on the Lunar Module.
+			During the final descent, the crew shall keep enough view of the surface to judge altitude and speed over the ground.
+			After the EVA, the dust that the crew brings into the cabin shall not stop the crew from doing the ascent procedures.
+			No limit value is set: no source in the repository gives a numeric limit for dust.
+			Source for the effect on the landing: Chariots for Apollo (line 16574): a semitransparent sheet of dust, kicked up 30 meters above the surface, nearly obscured the surface.
+			Source for the dust on the crew: Chariots for Apollo (line 16740): the powdery soil adheres to the clothing. */
+		@Rationale {
+			text = "The Crew has the concern 'Unknowns of Lunar Environment (e.g., dust, regolith stability)'. The need N011 names abrasive dust as a hazard. Dust can hide the landing site and can damage seals and equipment.";
+		}
+
+		attribute landingVisibilityAdequate: Boolean;
+		attribute cabinDustControlled: Boolean;
+
+		require constraint {
+			landingVisibilityAdequate and
+			cabinDustControlled
+		}
+		#refinement dependency 'HLR-R076' to CapabilitiesPackage::ExtravehicularActivitySupport;
+		#refinement dependency 'HLR-R076' to CapabilitiesPackage::LunarSurfaceLandingAndAscent;
+		#refinement dependency 'HLR-R076' to CapabilitiesPackage::DeepSpaceHabitationAndLifeSupport;
+	}
+
+	requirement def <'HLR-R077'> SurfaceBearingStability {
+		doc /* The landing gear of the Lunar Module shall hold the Lunar Module upright and stable at touchdown and during the stay on the lunar surface.
+			This applies to the slopes, small craters and soil strength of the landing site, so that the crew can leave the Lunar Module and the ascent stage can lift off.
+			The limits for tilt angle and footpad sink depth have no value: no source in the repository gives a design limit.
+			Apollo 11 landed with a tilt of 4.5 degrees from the vertical (Chariots for Apollo, line 16611), and the footpads sank about 5 centimeters into the soil (Chariots for Apollo, line 16833).
+			The footpad diameter of 91 centimeters comes from the larger-footpad decision (Chariots for Apollo, line 7708). */
+		@Rationale {
+			text = "The need N011 names unstable ground as a hazard. An unstable landing site can tilt the Lunar Module so that the crew cannot leave it or so that the ascent stage cannot lift off.";
+		}
+
+		attribute actualLanderTilt :> ISQ::angularMeasure;
+		attribute maxLanderTilt :> ISQ::angularMeasure {
+			doc /* No value: no source gives a design limit. */
+		}
+
+		attribute actualFootpadSinkDepth :> ISQ::length;
+		attribute maxFootpadSinkDepth :> ISQ::length {
+			doc /* No value: no source gives a design limit. */
+		}
+
+		require constraint {
+			(actualLanderTilt <= maxLanderTilt) and
+			(actualFootpadSinkDepth <= maxFootpadSinkDepth)
+		}
+		#refinement dependency 'HLR-R077' to CapabilitiesPackage::LunarSurfaceLandingAndAscent;
+		#refinement dependency 'HLR-R077' to MissionPackage::Apollo11Mission::goToMoon;
+	}
+
+	requirement def <'HLR-R078'> IntegratedInterfaceCompatibility {
+		doc /* The major interfaces of the Apollo 11 Mission systems (for example the spacecraft stack and the docking mechanisms)
+			shall show 100% compatibility in full-scale integrated fit checks and electrical interface tests before final assembly.
+			The value of 100% is an example value. It is not a historical Apollo value. */
+		@Rationale {
+			text = "An interface that does not fit or does not connect electrically can cause a physical or electrical failure between joined spacecraft parts. Fit checks and interface tests before final assembly find these faults on the ground.";
+		}
+
+		attribute actualInterfaceCompatibility: RatioValue;
+		attribute minInterfaceCompatibility: RatioValue = 100['%'];
+
+		require constraint { actualInterfaceCompatibility >= minInterfaceCompatibility }
+		#refinement dependency 'HLR-R078' to CapabilitiesPackage::ComplexLogisticsAndIntegration;
+	}
+
+	requirement def <'HLR-R079'> CrewSimulatorTrainingDuration {
+		doc /* Each flight crew member of the Apollo 11 Mission shall complete at least 200 hours of lunar lander simulator training before launch.
+			The value of 200 hours is an example value. It is not a historical Apollo value. */
+		@Rationale {
+			text = "Long simulator training makes the crew proficient in complex and critical operations such as the lunar landing. This increases safety and the chance of success.";
+		}
+
+		attribute actualSimulatorTrainingDuration :> ISQ::time;
+		attribute minSimulatorTrainingDuration :> ISQ::time = 200 [h];
+
+		require constraint { actualSimulatorTrainingDuration >= minSimulatorTrainingDuration }
+		#refinement dependency 'HLR-R079' to CapabilitiesPackage::CrewTrainingAndSimulation;
 	}
 
 }

@@ -22,6 +22,8 @@ package TechnicalRequirementsPackage {
 			text = "This configuration is required to generate the necessary thrust to lift the massive Saturn V vehicle off the launch pad.";
 		}
 		#refinement dependency SICEngineConfiguration to FunctionalRequirementsPackage::'FLR-R008';
+		subject stage : TechnicalComponentsPackage::'S-IC';
+		require constraint { SequenceFunctions::size(stage.engines) == 5 }
 	}
 
 	requirement def <'CLR-R002'> SICPropellantCompatibility {
@@ -55,6 +57,8 @@ package TechnicalRequirementsPackage {
 			text = "This configuration provides the required thrust for second-stage flight in the upper atmosphere and vacuum where efficiency is paramount.";
 		}
 		#refinement dependency SIIEngineConfiguration to FunctionalRequirementsPackage::'FLR-R010';
+		subject stage : TechnicalComponentsPackage::'S-II';
+		require constraint { SequenceFunctions::size(stage.engines) == 5 }
 	}
 
 	requirement def <'CLR-R005'> SIIPropellantType {
@@ -81,6 +85,8 @@ package TechnicalRequirementsPackage {
 			text = "A single, highly reliable engine provides the required thrust for both Earth orbit insertion and the subsequent Translunar Injection maneuver.";
 		}
 		#refinement dependency SIVBEngineConfiguration to FunctionalRequirementsPackage::'FLR-R011';
+		subject stage : TechnicalComponentsPackage::'S-IVB';
+		require constraint { SequenceFunctions::size(stage.engines) == 1 }
 	}
 
 	requirement def <'CLR-R007'> SIVBRestartCapability {
@@ -106,12 +112,14 @@ package TechnicalRequirementsPackage {
 			text = "A dedicated computer is required to process trajectory data and execute the complex ascent flight plan autonomously.";
 		}
 		#refinement dependency IUGuidanceComputer to FunctionalRequirementsPackage::'FLR-R013';
+		subject unit : TechnicalComponentsPackage::SaturnVInstrumentUnit;
+		require constraint { SequenceFunctions::size(unit.lvdc) == 1 }
 	}
 
 	requirement def <'CLR-R009'> IUCommandAuthority {
-		doc /* The SaturnVInstrumentUnit shall issue all primary commands for engine ignition, cutoff, and stage separation during ascent. */
+		doc /* The SaturnVInstrumentUnit shall issue the primary commands for engine ignition, engine cutoff and stage separation of the S-II stage and the S-IVB stage during ascent. It shall also issue the primary commands for engine cutoff and stage separation of the S-IC stage. The ground launch sequence gives the S-IC engine ignition command at T-8.9 seconds. This command is not in this requirement. Source: A12 line 14433. */
 		@Rationale {
-			text = "A single, authoritative control unit is necessary to ensure precise and synchronized execution of mission-critical events.";
+			text = "One control unit in flight gives precise and synchronized execution of the mission-critical events of the ascent. The S-IC ignition happens before liftoff. The ground launch sequence controls it.";
 		}
 		#refinement dependency IUCommandAuthority to FunctionalRequirementsPackage::'FLR-R014';
 	}
@@ -203,7 +211,7 @@ package TechnicalRequirementsPackage {
 		attribute maxAttitudeDeviation :> ISQ::angularMeasure = 0.5 ['°'];
 
 		require constraint { actualAttitudeDeviation <= maxAttitudeDeviation }
-		#refinement dependency 'CLR-R053' to FunctionalRequirementsPackage::'FLR-R096';
+		#refinement dependency 'CLR-R053' to FunctionalRequirementsPackage::'FLR-R025';
 	}
 	
 	requirement def <'CLR-R054'> LMDSRadarPrecision {
@@ -223,7 +231,7 @@ package TechnicalRequirementsPackage {
 			(actualAltitudeAccuracy <= maxAltitudeAccuracy) and
 			(actualVelocityAccuracy <= maxVelocityAccuracy)
 		}
-		#refinement dependency 'CLR-R054' to FunctionalRequirementsPackage::'FLR-R097';
+		#refinement dependency 'CLR-R054' to FunctionalRequirementsPackage::'FLR-R047';
 	}		
 
 	requirement def <'CLR-R015'> SMMainPropulsion {
@@ -420,6 +428,8 @@ package TechnicalRequirementsPackage {
 
 	requirement def <'CLR-R039'> GuidanceInterfaceTelemetryLatency {
 		doc /* The GuidanceInterface shall provide real-time telemetry from the stage to the controller with a latency of less than 10 milliseconds. */
+		subject guidanceInterface : TechnicalPortsPackage::GuidanceInterface;
+		require constraint { guidanceInterface.telemetryLatency < 0.01 [s] }
 		@Rationale {
 			text = "Low latency is critical for the guidance computer to make timely adjustments to the vehicle's trajectory.";
 		}
@@ -428,6 +438,8 @@ package TechnicalRequirementsPackage {
 
 	requirement def <'CLR-R040'> CSMInterfacePowerTransfer {
 		doc /* The CSMInterface shall transfer electrical power from the supplier to the consumer with a voltage drop of less than 2%. */
+		subject csmInterface : TechnicalPortsPackage::CSMInterface;
+		require constraint { csmInterface.voltageDrop < 2 ['%'] }
 		@Rationale {
 			text = "Efficient power transfer is necessary to ensure all Command Module systems are adequately powered.";
 		}
@@ -507,12 +519,13 @@ package TechnicalRequirementsPackage {
 	}	
 
 	requirement def <'CLR-R055'> SICThrustMagnitude {
-		doc /* The Apollo 11 Mission's launch vehicle's first stage propulsion shall provide a minimum thrust of 33.0 Meganewtons at liftoff. */
+		doc /* The Apollo 11 Mission's launch vehicle's first stage propulsion shall provide a minimum thrust of 33.0 Meganewtons at liftoff. The subject is the first stage. Its thrustSeaLevel is the sum of the sea-level thrust of the five F-1 engines (5 x 6770 kN = 33.85 MN), which is more than 33.0 MN. */
 		@Rationale {
 			text = "Sufficient thrust from the first stage is fundamental to overcome Earth's gravity and initiate the launch sequence, enabling the entire mission.";
 		}
 
-		attribute actualLiftoffThrust :> ISQ::force;
+		subject stage : TechnicalComponentsPackage::'S-IC';
+		attribute actualLiftoffThrust :> ISQ::force = stage.thrustSeaLevel;
 		attribute minLiftoffThrust :> ISQ::force = 33.0 [MN];
 
 		require constraint { actualLiftoffThrust >= minLiftoffThrust }
@@ -556,7 +569,7 @@ package TechnicalRequirementsPackage {
 			(actualMinThrottlePercentage <= minRequiredThrottlePercentage) and
 			(actualMaxThrottlePercentage >= maxRequiredThrottlePercentage)
 		}
-		#refinement dependency 'CLR-R057' to FunctionalRequirementsPackage::'FLR-R099';
+		#refinement dependency 'CLR-R057' to FunctionalRequirementsPackage::'FLR-R046';
 	}
 
 	requirement def <'CLR-R058'> LMASBurnDuration {
@@ -609,7 +622,7 @@ package TechnicalRequirementsPackage {
 			(actualInternalTemperatureRise < maxInternalTemperatureRise) and
 			heatShieldAblationAsDesigned
 		}
-		#refinement dependency 'CLR-R060' to FunctionalRequirementsPackage::'FLR-R100';
+		#refinement dependency 'CLR-R060' to FunctionalRequirementsPackage::'FLR-R080';
 	}
 
 	requirement def <'CLR-R061'> PyrotechnicInitiationReliability {
@@ -828,8 +841,8 @@ package TechnicalRequirementsPackage {
 			text = "Material robustness in the extreme space environment is fundamental to ensuring the long-term integrity and functionality of the spacecraft, directly impacting mission safety and success.";
 		}
 
-		attribute actualDegradationLevel: RatioValue; // e.g., % loss of strength/performance (0-100)
-		attribute maxDegradationLevel: RatioValue = 0['%']; // 'without critical degradation'
+		attribute actualDegradationLevel: RatioValue;
+		attribute maxDegradationLevel: RatioValue = 0['%'];
 
 		attribute actualExposureDuration :> ISQ::time;
 		attribute minExposureDurationReqd :> ISQ::time = 14 [d];

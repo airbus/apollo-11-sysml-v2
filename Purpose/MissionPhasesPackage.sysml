@@ -10,7 +10,6 @@ package MissionPhasesPackage {
 	private import CoSMAPackage::*;
 	private import OperationsPackage::*;
 
-	// --- Item Definitions (Representing Completion Notifications/Triggers) ---
 	item def PreparationPhaseCompletedNotification;
 	item def LaunchPhaseCompletedNotification;
 	item def TransLunarInjectionPhaseCompletedNotification;
@@ -25,7 +24,6 @@ package MissionPhasesPackage {
 	item def ReentryLandingPhaseCompletedNotification;
 	item def RecoveryQuarantinePhaseCompletedNotification;
 
-	// States
 	state def PrepareForMissionPhase :> Phase {
 		do action prepareForMissionPhaseOperations {
 			first start;
@@ -168,7 +166,6 @@ package MissionPhasesPackage {
 	}
 	}
 
-	// Special states
 	state def Initial;
 	state def MissionComplete {
 		doc /* The mission is complete when the quarantine period begins. The 21-day quarantine continues after this state. */

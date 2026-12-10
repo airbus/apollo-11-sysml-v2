@@ -103,8 +103,9 @@ package CalculationsPackage {
 	calc def calculateDeltaV {
 		doc /* Calculates the maximum change in velocity a stage can provide using the Tsiolkovsky Rocket Equation. */
 		in isp :> specificImpulse;
-		// Standard gravity converts specific impulse (a duration) to effective exhaust velocity.
-		attribute g0 :> ISQ::acceleration = 1 [gn];
+		attribute g0 :> ISQ::acceleration = 1 [gn] {
+			doc /* Standard gravity. It converts the specific impulse (a duration) to the effective exhaust velocity. */
+		}
 		in m0 :> ISQ::mass;
 		in mf :> ISQ::mass;
 		return deltaV :> ISQ::speed = isp * g0 * ln(m0 / mf);
@@ -148,5 +149,61 @@ package CalculationsPackage {
 		doc /* A utility to sum the dry mass of a set of components. */
 		in components: FuelledComponent[*];
 		return totalMass :> ISQ::mass = sum(components.dryMass);
+	}
+
+	calc def SumPowerGenerated {
+		doc /* Sums the generated power of the power providers of one power domain. The caller names the parts of the domain. A part of another domain does not count. */
+		in providers: PowerProvider[*];
+		return total :> ISQ::power = sum(providers.powerGenerated);
+	}
+
+	calc def SumPowerLoad {
+		doc /* Sums the electrical load of the power consumers of one power domain. The caller names the parts of the domain. A part of another domain does not count. */
+		in consumers: PowerConsumer[*];
+		return total :> ISQ::power = sum(consumers.powerLoad);
+	}
+
+	calc def CalculatePhaseEnergy {
+		doc /* Calculates the energy that a constant power gives or takes in one mission phase. */
+		in phasePower :> ISQ::power;
+		in phaseDuration :> ISQ::duration;
+		return phaseEnergy :> ISQ::energy = phasePower * phaseDuration;
+	}
+
+	calc def CalculateBatteryEnergy {
+		doc /* Calculates the stored energy of identical batteries from the nominal voltage and the capacity of one battery. */
+		in nominalVoltage :> ISQ::voltage;
+		in capacityEach :> ISQ::electricCharge;
+		in batteryCount : Integer;
+		return storedEnergy :> ISQ::energy = batteryCount * nominalVoltage * capacityEach;
+	}
+
+	calc def CalculateRelativeDeviation {
+		doc /* Calculates the deviation of a model mass from a reference mass, as a ratio of the reference mass. A negative value means that the model mass is less than the reference mass. */
+		in modelMass :> ISQ::mass;
+		in referenceMass :> ISQ::mass;
+		return deviation : RatioValue = (modelMass - referenceMass) / referenceMass;
+	}
+
+	calc def IsWithinTolerance {
+		doc /* Checks that the size of a relative deviation is not more than the tolerance. */
+		in deviation : RatioValue;
+		in tolerance : RatioValue;
+		return withinTolerance : Boolean = abs(deviation) <= tolerance;
+	}
+
+	calc def CalculateCommunicationAvailability {
+		doc /* Calculates the share of the mission duration with an open communication link. The blackout duration is the sum of the unplanned blackouts. */
+		in missionDuration :> ISQ::duration;
+		in blackoutDuration :> ISQ::duration;
+		return availability : RatioValue = 1 - blackoutDuration / missionDuration;
+	}
+
+	calc def CombineIndependentErrors {
+		doc /* Combines three independent position errors with the root sum square. */
+		in firstError :> ISQ::length;
+		in secondError :> ISQ::length;
+		in thirdError :> ISQ::length;
+		return combinedError :> ISQ::length = (firstError^2 + secondError^2 + thirdError^2)^(1/2);
 	}
 }

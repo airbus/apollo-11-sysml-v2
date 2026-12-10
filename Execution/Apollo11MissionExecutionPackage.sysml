@@ -52,11 +52,11 @@ package Apollo11MissionExecutionPackage {
 							}
 						}
 					}
-				}
-				snapshot groundSystemAtIngress :> context : Apollo11MissionContext {
-					part :>> launchControlCenter {
-						perform GroundSupportSystem::performCrewIngress :>> performCrewIngress;
-					}	
+					part :>> groundSegment {
+						part :>> launchComplex39A {
+							perform LaunchOperationsSystem::performCrewIngress :>> performCrewIngress;
+						}
+					}
 				}
 				snapshot crewAtIngress :> crew {
 					attribute location: String = "Ingressing Command Module 'Columbia'";
@@ -92,30 +92,38 @@ package Apollo11MissionExecutionPackage {
 				doc /* State Activation: LaunchPhase begins with liftoff. */
 				attribute :>> missionTime = 0 [s];
 				snapshot missionSystemAtT0 :> apollo11MissionSystem {
-					attribute earthFixedVelocity :> ISQ::speed = 0 ['m⋅s⁻¹']; // Speed relative to the rotating Earth.
+					attribute earthFixedVelocity :> ISQ::speed = 0 ['m⋅s⁻¹'] {
+						doc /* Speed relative to the rotating Earth. */
+					}
 					part :>> launchVehicle {
 						part :>> stage1 {
-							attribute liftoffThrust :> ISQ::force = launchVehicle.stage1.thrustSeaLevel; // The sum of the five F-1 sea-level thrust values.
+							attribute liftoffThrust :> ISQ::force = launchVehicle.stage1.thrustSeaLevel {
+								doc /* The sum of the five F-1 sea-level thrust values. */
+							}
 						}
 						perform LaunchSystem::provideStage1Thrust :>> provideStage1Thrust;
 						perform LaunchSystem::guideAscentTrajectory :>> guideAscentTrajectory;
 					}
+					part :>> groundSegment {
+						part :>> launchComplex39A {
+							perform LaunchOperationsSystem::analyzeLaunchTelemetryFromGround :>> analyzeLaunchTelemetryFromGround;
+						}
+					}
 				}
 				snapshot crewAtT0 :> crew {
 					perform Crew::observeAscentDataFromCockpit :>> observeAscentDataFromCockpit;
-				}
-				snapshot groundSystemAtT0 :> context : Apollo11MissionContext {
-					part :>> launchControlCenter {
-						perform GroundSupportSystem::analyzeLaunchTelemetryFromGround :>> analyzeLaunchTelemetryFromGround;
-					}
 				}
 			}
 			snapshot atSICSeparation : MissionEventSnapshot {
 				doc /* Separation Event: The S-IC first stage separates. The time is the S-IC engine cutoff at +2m 41.66s. Source: Saturn V Step-by-Step. */
 				attribute :>> missionTime = 162 [s];
 				snapshot missionSystemAtS1Sep :> apollo11MissionSystem {
-					attribute earthFixedVelocity :> ISQ::speed = 2400 ['m⋅s⁻¹']; // Probably relative to the rotating Earth (S-IC maximum velocity 7,882.9 ft/s, Saturn V Step-by-Step). The inertial speed at S-IC cutoff is 9,068.6 ft/s.
-					attribute altitude :> ISQ::length = 66.1 ['km']; // 35.7 nautical miles at S-IC cutoff.
+					attribute earthFixedVelocity :> ISQ::speed = 2400 ['m⋅s⁻¹'] {
+						doc /* Probably relative to the rotating Earth (S-IC maximum velocity 7,882.9 ft/s, Saturn V Step-by-Step). The inertial speed at S-IC cutoff is 9,068.6 ft/s. */
+					}
+					attribute altitude :> ISQ::length = 66.1 ['km'] {
+						doc /* 35.7 nautical miles at S-IC cutoff. */
+					}
 					part :>> launchVehicle {
 						perform LaunchSystem::provideStage2Thrust :>> provideStage2Thrust;
 					}
@@ -154,8 +162,12 @@ package Apollo11MissionExecutionPackage {
 				doc /* Separation Event: The S-II second stage separates. Source: Saturn V Step-by-Step, +9m 9s. */
 				attribute :>> missionTime = 549 [s];
 				snapshot missionSystemAtS2Sep :> apollo11MissionSystem {
-					attribute inertialVelocity :> ISQ::speed = 6800 ['m⋅s⁻¹']; // Speed relative to inertial space. The source value at S-II cutoff is 22,690.6 ft/s (6,916 m/s).
-					attribute altitude :> ISQ::length = 187.2 ['km']; // 101.1 nautical miles.
+					attribute inertialVelocity :> ISQ::speed = 6800 ['m⋅s⁻¹'] {
+						doc /* Speed relative to inertial space. The source value at S-II cutoff is 22,690.6 ft/s (6,916 m/s). */
+					}
+					attribute altitude :> ISQ::length = 187.2 ['km'] {
+						doc /* 101.1 nautical miles. */
+					}
 					part :>> launchVehicle {
 						perform LaunchSystem::provideOrbitInsertionThrust :>> provideOrbitInsertionThrust;
 					}
@@ -195,7 +207,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 10203.1 [s];
 				snapshot missionSystemAtTLIEnd :> apollo11MissionSystem {
 					attribute status: String = "Translunar trajectory established";
-					attribute inertialVelocity :> ISQ::speed = 10840 ['m⋅s⁻¹']; // Speed relative to inertial space.
+					attribute inertialVelocity :> ISQ::speed = 10840 ['m⋅s⁻¹'] {
+						doc /* Speed relative to inertial space. */
+					}
 				}
 			}
 		}
@@ -213,8 +227,8 @@ package Apollo11MissionExecutionPackage {
 						part :>> csm {
 							attribute relativeVelocity :> ISQ::speed = 0.5 [m/s];
 							attribute status: String = "Separated and maneuvering";
+							perform CommandServiceModuleSystem::provideAttitudeControlThrust :>> provideAttitudeControlThrust;
 						}
-						perform Spacecraft::provideAttitudeControlThrust :>> provideAttitudeControlThrust;
 					}
 				}
 				snapshot crewAtCSMSep :> crew {
@@ -230,9 +244,9 @@ package Apollo11MissionExecutionPackage {
 							part :>> commandModule {
 								attribute dockingProbeStatus: String = "Capture latches engaged";
 							}
+							perform CommandServiceModuleSystem::mechanicallyLatchModules :>> mechanicallyLatchModules;
 						}
 						attribute status: String = "Soft docked";
-						perform Spacecraft::mechanicallyLatchModules :>> mechanicallyLatchModules;
 					}
 				}
 				snapshot crewAtDocking :> crew {
@@ -261,7 +275,9 @@ package Apollo11MissionExecutionPackage {
 				snapshot missionSystemAtTLC :> apollo11MissionSystem {
 					part :>> spacecraft {
 						attribute status: String = "Passive thermal control (barbecue roll) initiated";
-						perform Spacecraft::provideAttitudeControlThrust :>> provideAttitudeControlThrust;
+						part :>> csm {
+							perform CommandServiceModuleSystem::provideAttitudeControlThrust :>> provideAttitudeControlThrust;
+						}
 					}
 				}
 				snapshot crewAtTLC :> crew {
@@ -280,7 +296,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 96298.7 [s];
 				snapshot missionSystemAtFirstMidCourseCorrection :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeCourseCorrectionBurn :>> executeCourseCorrectionBurn;
+						part :>> csm {
+							perform CommandServiceModuleSystem::executeCourseCorrectionBurn :>> executeCourseCorrectionBurn;
+						}
 					}
 				}
 			}
@@ -301,9 +319,9 @@ package Apollo11MissionExecutionPackage {
 								attribute engineStatus: String = "Burning (SPS)";
 								attribute fuelRemaining :> ISQ::mass = 18400 [kg];
 							}
+							perform CommandServiceModuleSystem::provideLunarOrbitInsertionThrust :>> provideLunarOrbitInsertionThrust;
+							perform CommandServiceModuleSystem::controlLunarOrbitInsertionBurn :>> controlLunarOrbitInsertionBurn;
 						}
-						perform Spacecraft::provideLunarOrbitInsertionThrust :>> provideLunarOrbitInsertionThrust;
-						perform Spacecraft::controlLunarOrbitInsertionBurn :>> controlLunarOrbitInsertionBurn;
 					}
 				}
 			}
@@ -350,7 +368,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 360720 [s];
 				snapshot missionSystemAtUndocking :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::separateLanderFromOrbiter :>> separateLanderFromOrbiter;
+						part :>> lm {
+							perform LunarModuleSystem::separateLanderFromOrbiter :>> separateLanderFromOrbiter;
+						}
 					}
 				}
 			}
@@ -384,8 +404,8 @@ package Apollo11MissionExecutionPackage {
 								attribute engineStatus: String = "Burning";
 								attribute throttleLevel :> ratio = 90['%'];
 							}
+							perform LunarModuleSystem::executeDescentBurn :>> executeDescentBurn;
 						}
-						perform Spacecraft::executeDescentBurn :>> executeDescentBurn;
 					}
 				}
 			}
@@ -397,7 +417,9 @@ package Apollo11MissionExecutionPackage {
 						part :>> lm {
 							part :>> lunarModuleDescentStage {
 								attribute engineStatus: String = "Shutdown";
-								attribute propellantRemaining :> ISQ::mass = 349.27 [kg]; // 770 lbm at engine cutoff (674 lbm usable in the tanks, 96 lbm in the manifolds). About 45 s of firing time remained. Source: NASA SP-4029, LM descent stage propellant status (secondary, from the Apollo 11 Mission Report)
+								attribute propellantRemaining :> ISQ::mass = 349.27 [kg] {
+									doc /* 770 lbm at engine cutoff (674 lbm usable in the tanks, 96 lbm in the manifolds). About 45 s of firing time remained. Source: NASA SP-4029, LM descent stage propellant status (secondary, from the Apollo 11 Mission Report). */
+								}
 							}
 						}
 					}
@@ -479,7 +501,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 447721 [s];
 				snapshot missionSystemAtLunarLiftoff :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeAscentBurn :>> executeAscentBurn;
+						part :>> lm {
+							perform LunarModuleSystem::executeAscentBurn :>> executeAscentBurn;
+						}
 					}
 				}
 			}
@@ -488,7 +512,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 451176.0 [s];
 				snapshot missionSystemAtCoellipticSequenceInitiation :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeRendezvousBurns :>> executeRendezvousBurns;
+						part :>> lm {
+							perform LunarModuleSystem::executeRendezvousBurns :>> executeRendezvousBurns;
+						}
 					}
 				}
 			}
@@ -497,7 +523,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 454669.6 [s];
 				snapshot missionSystemAtConstantDifferentialHeight :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeRendezvousBurns :>> executeRendezvousBurns;
+						part :>> lm {
+							perform LunarModuleSystem::executeRendezvousBurns :>> executeRendezvousBurns;
+						}
 					}
 				}
 			}
@@ -506,7 +534,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 457431.8 [s];
 				snapshot missionSystemAtTerminalPhaseInitiation :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeRendezvousBurns :>> executeRendezvousBurns;
+						part :>> lm {
+							perform LunarModuleSystem::executeRendezvousBurns :>> executeRendezvousBurns;
+						}
 					}
 				}
 			}
@@ -526,7 +556,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 468571.2 [s];
 				snapshot missionSystemAtAscentStageJettison :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::discardAscentStage :>> discardAscentStage;
+						part :>> lm {
+							perform LunarModuleSystem::discardAscentStage :>> discardAscentStage;
+						}
 					}
 				}
 			}
@@ -540,7 +572,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 487422.3 [s];
 				snapshot missionSystemAtTEI :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeTransearthBurn :>> executeTransearthBurn;
+						part :>> csm {
+							perform CommandServiceModuleSystem::executeTransearthBurn :>> executeTransearthBurn;
+						}
 					}
 				}
 			}
@@ -564,7 +598,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 541797.4 [s];
 				snapshot missionSystemAtSecondMidCourseCorrection :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::executeCourseCorrectionBurn :>> executeCourseCorrectionBurn;
+						part :>> csm {
+							perform CommandServiceModuleSystem::executeCourseCorrectionBurn :>> executeCourseCorrectionBurn;
+						}
 					}
 				}
 			}
@@ -580,7 +616,9 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 701352.7 [s];
 				snapshot missionSystemAtCMSMSep :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::separateReturnCapsule :>> separateReturnCapsule;
+						part :>> csm {
+							perform CommandServiceModuleSystem::separateReturnCapsule :>> separateReturnCapsule;
+						}
 					}
 				}
 			}
@@ -591,11 +629,15 @@ package Apollo11MissionExecutionPackage {
 					part :>> spacecraft {
 						part :>> csm {
 							part :>> commandModule {
-								attribute heatshieldTemp :> ISQ::thermodynamicTemperature = 3033.15 ['K']; // 5000 degF (2760 degC) entry heating figure of NASA overview material. It is not a measured value (secondary source)
+								attribute heatshieldTemp :> ISQ::thermodynamicTemperature = 3033.15 ['K'] {
+									doc /* 5000 degF (2760 degC) entry heating figure of NASA overview material. It is not a measured value (secondary source). */
+								}
 								attribute gForce :> ISQ::acceleration = 6.5 [gn];
+								part :>> guidanceComputer {
+									perform GuidanceNavigationAndControlSystem::guideAtmosphericEntry :>> guideAtmosphericEntry;
+								}
 							}
 						}
-						perform Spacecraft::guideAtmosphericEntry :>> guideAtmosphericEntry;
 					}
 				}
 			}
@@ -604,8 +646,10 @@ package Apollo11MissionExecutionPackage {
 				attribute :>> missionTime = 703115 [s];
 				snapshot missionSystemAtSplashdown :> apollo11MissionSystem {
 					part :>> spacecraft {
-						perform Spacecraft::deployDecelerators :>> deployDecelerators;
-						perform Spacecraft::performSplashdown :>> performSplashdown;
+						part :>> csm {
+							perform CommandServiceModuleSystem::deployDecelerators :>> deployDecelerators;
+							perform CommandServiceModuleSystem::performSplashdown :>> performSplashdown;
+						}
 					}
 				}
 			}
@@ -619,10 +663,14 @@ package Apollo11MissionExecutionPackage {
 			snapshot atRecovery : MissionEventSnapshot {
 				doc /* State Activation: RecoveryQuarantinePhase begins with crew retrieval. No source gives the exact start. The time keeps the old gap after splashdown. */
 				attribute :>> missionTime = 705720 [s];
-				snapshot groundSystemAtRecovery :> context : Apollo11MissionContext {
-					part :>> recoveryForces {
-						perform GroundSupportSystem::retrieveVehicleAndCrew :>> retrieveVehicleAndCrew;
-						perform GroundSupportSystem::executeQuarantine :>> executeQuarantine;
+				snapshot missionSystemAtRecovery :> apollo11MissionSystem {
+					part :>> groundSegment {
+						part :>> recoveryShip {
+							perform RecoveryOperationsSystem::retrieveVehicleAndCrew :>> retrieveVehicleAndCrew;
+						}
+						part :>> mobileQuarantineFacility {
+							perform QuarantineOperationsSystem::executeQuarantine :>> executeQuarantine;
+						}
 					}
 				}
 			}

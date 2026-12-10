@@ -59,7 +59,7 @@ library package CoSMAPackage {
 	}
 
 	abstract part def Mission {
-		requirement goals[1..*] : Goal;
+		requirement goals[0..*] : Goal;
 		part system : System;
 		part context : Context;
 		exhibit state phases : StateAction;

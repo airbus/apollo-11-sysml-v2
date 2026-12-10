@@ -6,7 +6,8 @@
 //
 
 package FunctionalRequirementsPackage {
-    
+	doc /* The IDs of the functional requirements are not continuous. FLR-R095, R096, R097, R099 and R100 were removed because they repeated R028, R025, R047, R046 and R080. The technical requirements and the specification now point to the earlier requirements. */
+
 	private import SI::*;
 	private import CoSMAQuantitiesAndUnitsPackage::*;
 	private import USCustomaryUnits::*;
@@ -263,7 +264,7 @@ package FunctionalRequirementsPackage {
 	}
 	
 	requirement def <'FLR-R032'> SpacecraftDataTransmissionRequirement {
-		doc /* The system shall transmit voice, telemetry, and video data to the ground network. */
+		doc /* The system shall transmit voice, telemetry, and video data to the ground network. This requirement overlaps with FLR-R031: both cover the transmission of data to the ground, and this requirement adds voice and video. */
 		@Rationale {
 			 text = "Data transmission is required to support ground control functions and meet public engagement objectives.";
 		}
@@ -511,7 +512,7 @@ package FunctionalRequirementsPackage {
 	}
 	
 	requirement def <'FLR-R063'> SurfaceHabitationRequirement {
-		doc /* The system shall provide a habitable environment for the crew to sleep and eat on the lunar surface. */
+		doc /* The system shall provide a habitable environment for the crew to sleep and eat on the lunar surface. This requirement overlaps with FLR-R037: both cover the crew sleep environment, and this requirement adds eating and the lunar surface. */
 		@Rationale {
 			 text = "Crew rest is essential for performance and safety, especially before the critical ascent phase.";
 		}
@@ -591,7 +592,7 @@ package FunctionalRequirementsPackage {
 	}
 	
 	requirement def <'FLR-R073'> AscentStageSeparationRequirement {
-		doc /* The system shall allow the crew to seal the hatches and disengage the docking latches. */
+		doc /* The system shall allow the crew to seal the hatches and disengage the docking latches. This requirement overlaps with FLR-R044: both cover the disengagement of the docking latches, and this requirement adds the sealing of the hatches. */
 		@Rationale {
 			 text = "The ascent stage must be separated from the primary vehicle before the journey back to Earth.";
 		}
@@ -652,6 +653,7 @@ package FunctionalRequirementsPackage {
 			 text = "Without a method to dissipate thermal energy, the vehicle would be destroyed during reentry.";
 		}
 		#refinement dependency 'FLR-R080' to MissionRequirementsPackage::'HLR-R001';
+		#refinement dependency 'FLR-R080' to MissionRequirementsPackage::'HLR-R062';
 	}
 	
 	requirement def <'FLR-R081'> DeceleratorDeploymentRequirement {
@@ -735,74 +737,44 @@ package FunctionalRequirementsPackage {
 	}
 
 	requirement def <'FLR-R091'> TGNCNavigationAccuracy {
-		doc /* The Apollo 11 Mission's navigation system shall determine spacecraft position with an accuracy of +/- 5 kilometers
-			during Trans-Lunar Coast, at least once every 6 hours. */
+		doc /* The system shall determine the position of the spacecraft during the trans-lunar coast and update the position at regular intervals. */
 		@Rationale {
-			text = "Accurate and frequent navigation updates are essential for maintaining the correct trajectory to the Moon, ensuring efficiency and safety during the long Trans-Lunar Coast phase.";
+			text = "Accurate and frequent navigation updates are essential for maintaining the correct trajectory to the Moon, ensuring efficiency and safety during the long Trans-Lunar Coast phase. An earlier version of this requirement gave the example values of +/- 5 kilometers and an update at least once every 6 hours. No mission requirement and no technical requirement has these values, so they stay here as example values. They are not historical Apollo values.";
 		}
 
 		#refinement dependency 'FLR-R091' to MissionRequirementsPackage::'HLR-R011';
 	}	
 
 	requirement def <'FLR-R092'> ManualPilotingLogic {
-		doc /* The Apollo 11 Mission's control system shall enable manual piloting of the lunar lander to allow for
-			horizontal repositioning of +/- 200 meters within the landing ellipse to avoid hazards. */
+		doc /* The system shall enable the crew to pilot the lunar lander manually and to reposition the lander horizontally within the landing area to avoid hazards.
+			This requirement overlaps with FLR-R049 (manual attitude control) and FLR-R050 (horizontal repositioning). */
 		@Rationale {
-			text = "Manual piloting capability is essential for avoiding unexpected surface hazards (e.g., boulders, craters) at the chosen landing site, directly enhancing mission safety and probability of successful landing.";
+			text = "Manual piloting capability is essential for avoiding unexpected surface hazards (e.g., boulders, craters) at the chosen landing site, directly enhancing mission safety and probability of successful landing. An earlier version of this requirement gave the example value of +/- 200 meters for the horizontal repositioning. No mission requirement and no technical requirement has this value, so it stays here as an example value. It is not a historical Apollo value.";
 		}
 
+		#refinement dependency 'FLR-R092' to MissionRequirementsPackage::'HLR-R047';
 		#refinement dependency 'FLR-R092' to CapabilitiesPackage::HumanPerformanceUnderExtremeStress;
 		#refinement dependency 'FLR-R092' to CapabilitiesPackage::AdaptabilityAndProblemSolving;		
 	}
 
 
 	requirement def <'FLR-R093'> SystemInterfaceCompatibility {
-		doc /* All major system interfaces of the Apollo 11 Mission (e.g., spacecraft stacking, docking mechanisms)
-			shall demonstrate 100% compatibility through full-scale integrated fit checks and electrical interface tests
-			prior to final assembly. */
+		doc /* The system shall join the spacecraft parts through mechanical and electrical interfaces that are compatible with each other. */
 		@Rationale {
-			text = "Perfect interface compatibility is critical to prevent physical or electrical malfunctions between joined spacecraft components, ensuring safe and functional assembly and operation.";
+			text = "Perfect interface compatibility is critical to prevent physical or electrical malfunctions between joined spacecraft components, ensuring safe and functional assembly and operation. The compatibility limit and the fit checks and tests are in the mission requirement HLR-R078.";
 		}
 
-		#refinement dependency 'FLR-R093' to CapabilitiesPackage::ComplexLogisticsAndIntegration;
+		#refinement dependency 'FLR-R093' to MissionRequirementsPackage::'HLR-R078';
 	}
 
 	requirement def <'FLR-R094'> TrainingSimulatorHours {
-		doc /* All flight crew members for the Apollo 11 Mission shall complete a minimum of 200 hours
-			of specialized lunar lander simulator training prior to launch. */
+		doc /* The system shall provide a lunar lander simulator for the training of the flight crew before launch. */
 		@Rationale {
-			text = "Extensive simulator training is crucial to ensure astronauts are highly proficient and prepared for complex and critical operations like lunar landing, enhancing safety and success.";
+			text = "Extensive simulator training is crucial to ensure astronauts are highly proficient and prepared for complex and critical operations like lunar landing, enhancing safety and success. The minimum training time is in the mission requirement HLR-R079.";
 		}
 
-		#refinement dependency 'FLR-R094' to CapabilitiesPackage::CrewTrainingAndSimulation;
+		#refinement dependency 'FLR-R094' to MissionRequirementsPackage::'HLR-R079';
 	}			
-
-    requirement def <'FLR-R095'> CourseCorrectionCapability {
-        doc /* The guidance system shall calculate and execute trajectory adjustments 
-               to maintain the designated mission corridor. */
-        @Rationale {
-            text = "The mission needs the ability to correct course deviations; the technical accuracy is delegated to technical requirements.";
-        }
-        #refinement dependency CourseCorrectionCapability to MissionRequirementsPackage::'HLR-R011';
-    }
-
-    requirement def <'FLR-R096'> SpacecraftOrientationControl {
-        doc /* The system shall autonomously maintain the commanded orientation 
-               for thermal regulation and communications. */
-        @Rationale {
-            text = "Logical function of attitude control. Specific stability metrics belong in the technical level.";
-        }
-        #refinement dependency SpacecraftOrientationControl to MissionRequirementsPackage::'HLR-R061';
-    }
-
-    requirement def <'FLR-R097'> DescentDataAcquisition {
-        doc /* The landing system shall acquire real-time altitude and velocity telemetry 
-               during the powered descent phase. */
-        @Rationale {
-            text = "Functional bridge for sensor logic. Specific radar precision metrics are moved to the technical level.";
-        }
-        #refinement dependency DescentDataAcquisition to MissionRequirementsPackage::'HLR-R002';
-    }
 
     requirement def <'FLR-R098'> LaunchVehicleAscentThrust {
         doc /* The launch system shall provide sufficient total impulse to overcome 
@@ -811,24 +783,6 @@ package FunctionalRequirementsPackage {
             text = "Functional logic for ascent. The specific force magnitude value belongs in the technical layer.";
         }
         #refinement dependency LaunchVehicleAscentThrust to MissionRequirementsPackage::'HLR-R003';
-    }
-
-    requirement def <'FLR-R099'> DescentRateModulation {
-        doc /* The lander shall provide the capability to vary engine thrust to control 
-               the rate of descent to the lunar surface. */
-        @Rationale {
-            text = "Functional behavior for landing. Throttling percentages are defined in the technical level.";
-        }
-        #refinement dependency DescentRateModulation to MissionRequirementsPackage::'HLR-R002';
-    }
-
-    requirement def <'FLR-R100'> ThermalProtectionLogic {
-        doc /* The entry vehicle shall dissipate aerodynamic heat to protect 
-               internal volumes during atmospheric return. */
-        @Rationale {
-            text = "Functional logic of the heat shield. Internal temperature rise limits belong at the technical level.";
-        }
-        #refinement dependency ThermalProtectionLogic to MissionRequirementsPackage::'HLR-R062';
     }
 
     requirement def <'FLR-R101'> TouchdownEnergyDissipation {
@@ -963,5 +917,125 @@ package FunctionalRequirementsPackage {
 			text = "Alarms occurred during the powered descent. The crew and flight control had to decide quickly if the landing could continue.";
 		}
 		#refinement dependency 'FLR-R115' to MissionRequirementsPackage::'HLR-R030';
+	}
+
+	requirement def <'FLR-R116'> TranslunarInjectionReadinessRequirement {
+		doc /* The system shall verify that the launch vehicle and the spacecraft are ready for the translunar injection burn before the burn starts. */
+		@Rationale {
+			text = "The burn cannot be undone. The crew and the ground controllers need a go or no-go decision that rests on a check of the vehicle while it coasts in Earth parking orbit.";
+		}
+		#refinement dependency 'FLR-R116' to MissionRequirementsPackage::'HLR-R003';
+	}
+
+	requirement def <'FLR-R117'> NavigationStateUpdateRequirement {
+		doc /* The system shall determine the position and the velocity of the spacecraft from onboard measurements and from ground tracking data. */
+		@Rationale {
+			text = "A course correction needs a known position and velocity. During the transearth coast the crew made corrections with the Manned Space Flight Network for navigation (AS-507 Flight Manual).";
+		}
+		#refinement dependency 'FLR-R117' to MissionRequirementsPackage::'HLR-R011';
+	}
+
+	requirement def <'FLR-R118'> LanderExtractionRequirement {
+		doc /* The system shall remove the landing vehicle from the launch vehicle upper stage after the docking of the two vehicles. */
+		@Rationale {
+			text = "The landing vehicle flies to the Moon inside the upper stage. The spacecraft can fly on only after it has taken the landing vehicle out of the stage.";
+		}
+		#refinement dependency 'FLR-R118' to MissionRequirementsPackage::'HLR-R072';
+	}
+
+	requirement def <'FLR-R119'> UpperStageDisposalRequirement {
+		doc /* The system shall move the spent upper stage onto a path away from the spacecraft after the extraction of the landing vehicle. */
+		@Rationale {
+			text = "A spent stage near the spacecraft is a collision risk. Apollo 8, 10, 11 and 12 sent the stage on a slingshot path past the Moon into solar orbit (Saturn V Step-by-Step).";
+		}
+		#refinement dependency 'FLR-R119' to MissionRequirementsPackage::'HLR-R074';
+	}
+
+	requirement def <'FLR-R120'> DescentOrbitInsertionRequirement {
+		doc /* The system shall lower the orbit of the landing vehicle into the descent orbit before the powered descent starts. */
+		@Rationale {
+			text = "The descent orbit sets the start conditions of the powered descent. On Apollo 10 the lander made this burn with the descent engine (Chariots for Apollo).";
+		}
+		#refinement dependency 'FLR-R120' to MissionRequirementsPackage::'HLR-R061';
+	}
+
+	requirement def <'FLR-R121'> LandingRadarMeasurementRequirement {
+		doc /* The system shall measure the altitude above the lunar surface and the velocity relative to the lunar surface with a landing radar during the powered descent. */
+		@Rationale {
+			text = "The guidance system and the crew need the height above the surface and the velocity relative to it for the landing. The landing radar measures both.";
+		}
+		#refinement dependency 'FLR-R121' to MissionRequirementsPackage::'HLR-R002';
+	}
+
+	requirement def <'FLR-R122'> LandingSiteSelectionRequirement {
+		doc /* The system shall allow the crew to assess the landing site and to choose between automatic and manual control before touchdown. */
+		@Rationale {
+			text = "The crew cannot check the landing site from orbit alone. At the point called low gate the crew makes a visual assessment and selects automatic or manual control (Chariots for Apollo).";
+		}
+		#refinement dependency 'FLR-R122' to MissionRequirementsPackage::'HLR-R047';
+	}
+
+	requirement def <'FLR-R123'> TouchdownEngineShutdownRequirement {
+		doc /* The system shall stop the descent engine when the landing vehicle touches the lunar surface. */
+		@Rationale {
+			text = "The landing is complete only when the engine is off. On Apollo 11 the probes below the footpads touched the surface, the crew called contact light, and the commander cut off the engine (Chariots for Apollo).";
+		}
+		#refinement dependency 'FLR-R123' to MissionRequirementsPackage::'HLR-R002';
+	}
+
+	requirement def <'FLR-R124'> CabinEnvironmentControlRequirement {
+		doc /* The system shall keep the cabin atmosphere fit for the crew by control of the cabin pressure, by oxygen supply and by removal of carbon dioxide. */
+		@Rationale {
+			text = "The crew lives in a sealed cabin for the full flight. Without a controlled atmosphere the crew cannot work or survive.";
+		}
+		#refinement dependency 'FLR-R124' to MissionRequirementsPackage::'HLR-R005';
+	}
+
+	requirement def <'FLR-R125'> ElectricalPowerSupplyRequirement {
+		doc /* The system shall generate electrical power on board and distribute it to all primary bus systems during the whole mission. */
+		@Rationale {
+			text = "All other spacecraft systems need electrical power. Fuel cells supplied the power of the Command and Service Module (Chariots for Apollo).";
+		}
+		#refinement dependency 'FLR-R125' to MissionRequirementsPackage::'HLR-R067';
+	}
+
+	requirement def <'FLR-R126'> ThermalControlRequirement {
+		doc /* The system shall keep the cabin and the onboard equipment inside the temperature range that the crew and the equipment need. */
+		@Rationale {
+			text = "The vehicle is in the heat of the Sun and in the cold of space in turn. The crew and the equipment work only inside a limited temperature range.";
+		}
+		#refinement dependency 'FLR-R126' to MissionRequirementsPackage::'HLR-R005';
+	}
+
+	requirement def <'FLR-R127'> InertialPlatformAlignmentRequirement {
+		doc /* The system shall align the inertial platform to a known reference direction before each maneuver that depends on it. */
+		@Rationale {
+			text = "A burn that uses a misaligned platform points in the wrong direction. Before the liftoff from the Moon the crew aligned the platform with the gravity field of the Moon and with star sightings (Chariots for Apollo).";
+		}
+		#refinement dependency 'FLR-R127' to MissionRequirementsPackage::'HLR-R011';
+	}
+
+	requirement def <'FLR-R128'> SpentStageSeparationRequirement {
+		doc /* The system shall separate each spent stage and its interstage from the launch vehicle after the engine cutoff of the stage. */
+		@Rationale {
+			text = "A spent stage is dead mass. The next stage can fire only after a clean separation. The launch vehicle computer commands the separation events (Saturn V Step-by-Step).";
+		}
+		#refinement dependency 'FLR-R128' to MissionRequirementsPackage::'HLR-R003';
+	}
+
+	requirement def <'FLR-R129'> LunarOrbitCircularizationRequirement {
+		doc /* The system shall change the elliptical lunar orbit into a nearly circular lunar orbit with a second engine burn after the lunar orbit insertion. */
+		@Rationale {
+			text = "The lunar orbit that the first burn gives is elliptical. The later operations in lunar orbit start from a nearly circular orbit. Apollo 11 made this second burn after the first burn (Chariots for Apollo).";
+		}
+		#refinement dependency 'FLR-R129' to MissionRequirementsPackage::'HLR-R061';
+	}
+
+	requirement def <'FLR-R130'> ScientificDataReturnRequirement {
+		doc /* The system shall send the data of the deployed scientific instruments to Earth after the crew leaves the lunar surface. */
+		@Rationale {
+			text = "The value of the instruments comes from the data that they send after the crew has left. The passive seismic experiment package sent its data to the Manned Space Flight Network (Chariots for Apollo). The laser ranging retroreflector is passive and sends no data.";
+		}
+		#refinement dependency 'FLR-R130' to MissionRequirementsPackage::'HLR-R064';
 	}
 }

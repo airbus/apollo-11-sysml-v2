@@ -8,7 +8,5 @@
 library package CoSMAViewsPackage {
 	
 	view RequirementsTableView {
-		//expose Requirements::MissionRequirementsPackage::*;
-		//filter hastype SysML::Systems::RequirementDefinition;
 	}
 }

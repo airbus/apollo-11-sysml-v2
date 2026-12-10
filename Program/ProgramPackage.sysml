@@ -12,11 +12,10 @@ package ProgramPackage {
 	private import AstronautsPackage::*;
 
 	part def ApolloProgram :> Program {
-		doc /* The Apollo program, also known as Project Apollo, was the United States human spaceflight program led by NASA, which landed the first humans on the Moon in 1969. Only Apollo 11 is modeled in detail. The other missions are summaries only. They have a text description and, for some, the crew. They have no goals, system or context. */
+		doc /* The Apollo program, also known as Project Apollo, was the United States human spaceflight program led by NASA, which landed the first humans on the Moon in 1969. Only Apollo 11 is modeled in detail. The other missions are summaries only. They have a text description and, for some, the crew. They have no goals, system or context. Source of the mission summaries: https://en.wikipedia.org/wiki/Apollo_program. */
 		
 		part apollo11 : Apollo11Mission :> missions;
 		
-		//https://en.wikipedia.org/wiki/Apollo_program
 		part 'as-201' : Mission {
 			doc /* First flight of Saturn IB and Block I CSM; suborbital to Atlantic Ocean; qualified heat shield to orbital reentry speed. */
 		} :> missions;

@@ -47,7 +47,8 @@ package CapabilitiesPackage {
 		doc /* Providing sustained environments for humans in the vacuum of space, managing air quality, temperature, humidity, water, and waste for extended durations. */
 		#refinement dependency DeepSpaceHabitationAndLifeSupport to 'SHN-N002';
 		#refinement dependency DeepSpaceHabitationAndLifeSupport to 'SHN-N007';
-		#refinement dependency DeepSpaceHabitationAndLifeSupport to 'SHN-N011';	
+		#refinement dependency DeepSpaceHabitationAndLifeSupport to 'SHN-N011';
+		#refinement dependency DeepSpaceHabitationAndLifeSupport to 'SHN-N016';
 	}
 	
 	part def AutonomousAndAssistedNavigationGuidanceAndControl :> Capability {
@@ -80,6 +81,7 @@ package CapabilitiesPackage {
 	part def RealtimeMissionControl :> Capability {
 		doc /* The ability to monitor thousands of operational parameters, analyze data, and make critical, time-sensitive decisions to guide and support the mission. */
 		#refinement dependency RealtimeMissionControl to 'SHN-N012';
+		#refinement dependency RealtimeMissionControl to 'SHN-N013';
 		#refinement dependency RealtimeMissionControl to 'SHN-N014';
 		#refinement dependency RealtimeMissionControl to 'SHN-N015';	
 	}
@@ -129,7 +131,7 @@ package CapabilitiesPackage {
 
 	part def LunarMobility :> Capability {
 		doc /* The ability for astronauts to move and work efficiently in lunar gravity. */
-		#refinement dependency LunarMobility to 'SHN-N004';
+		#refinement dependency LunarMobility to 'SHN-N005';
 	}
 
 	part def ScientificDataAcquisitionAndSampleReturn :> Capability {

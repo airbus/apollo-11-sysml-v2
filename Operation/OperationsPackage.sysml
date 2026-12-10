@@ -36,7 +36,7 @@ package OperationsPackage {
 		doc /* The critical engine burn of the S-IVB third stage to propel the spacecraft out of Earth orbit and onto a trajectory to the Moon. */
 	}
 	action def PerformTranspositionDockingExtraction :> Operation {
-		doc /* The complex maneuver where the CSM separates, turns around, docks with the LM, and extracts it from the S-IVB stage. */
+		doc /* The complex maneuver where the CSM separates, turns around, docks with the LM, and extracts it from the S-IVB stage. After the extraction, the S-IVB performs an evasive maneuver and a propellant dump. */
 	}
 	action def ConductMidCourseCorrections :> Operation {
 		doc /* Small propulsive burns to refine the spacecraft's trajectory. The operation is part of both coast phases: the trans-lunar coast and the trans-Earth coast.

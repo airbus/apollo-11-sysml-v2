@@ -111,6 +111,17 @@ library package CoSMAQuantitiesAndUnitsPackage {
 	attribute SpecificImpulse: SpecificImpulseValue[1]; 
 	attribute specificImpulse: SpecificImpulseValue[*] nonunique :> scalarQuantities;    
 
-	calc <ln> naturalLogarithm { in x: DataValue[1]; return : DataValue[1]; }
-	calc <exp> exponential { in x: DataValue[1]; return : DataValue[1]; }
+	calc <ln> naturalLogarithm {
+		doc /* The natural logarithm of x for x greater than zero. The standard library has no logarithm. The calculation takes the root of order 1024 of x and uses the series of the inverse hyperbolic tangent: ln(x) = 2048 * (u + u^3/3 + u^5/5 + u^7/7) with u = (z - 1) / (z + 1) and z = x^(1/1024). The relative error is below 1E-12 for x between 0.01 and 1000. */
+		in x: DataValue[1];
+		attribute z: DataValue[1] = x ^ (1.0 / 1024.0);
+		attribute u: DataValue[1] = (z - 1.0) / (z + 1.0);
+		return : DataValue[1] = 2048.0 * (u + u ^ 3 / 3.0 + u ^ 5 / 5.0 + u ^ 7 / 7.0);
+	}
+	calc <exp> exponential {
+		doc /* The exponential function of x. The standard library has no exponential function. The calculation takes the Taylor polynomial of degree 4 of t = x / 1024 and raises it to the power 1024. The relative error is below 1E-12 for the absolute value of x up to 1. */
+		in x: DataValue[1];
+		attribute t: DataValue[1] = x / 1024.0;
+		return : DataValue[1] = (1.0 + t + t ^ 2 / 2.0 + t ^ 3 / 6.0 + t ^ 4 / 24.0) ^ 1024;
+	}
 }

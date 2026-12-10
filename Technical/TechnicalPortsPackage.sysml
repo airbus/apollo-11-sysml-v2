@@ -8,6 +8,7 @@
 package TechnicalPortsPackage {
 	
 	private import SI::*;
+	private import CoSMAQuantitiesAndUnitsPackage::*;
 
 	item def StructuralLoad { doc /* Represents the transfer of physical forces (compression, tension, torsion). */ }
 	item def CommandSignal { doc /* Represents a discrete command or electrical signal. */ }
@@ -83,12 +84,26 @@ package TechnicalPortsPackage {
 		doc /* Defines the contract for a connection between a controller (IU) and a controlled component (S-IVB). */
 		end controller : ControlPort;
 		end controlled : ~ControlPort;
+
+		attribute telemetryLatency :> ISQ::duration {
+			doc /* The delay of a telemetry message from the controlled part to the controller. Requirement CLR-R039 limits it. */
+		}
+		flow of CommandSignal from controller.guidanceCmds to controlled.guidanceCmds;
+		flow of CommandSignal from controller.thrustCmds to controlled.thrustCmds;
+		flow of TelemetryData from controlled.telemetry to controller.telemetry;
+		flow of ElectricalPower from controller.power to controlled.power;
 	}
 	
 	interface def CSMInterface {
 		doc /* Defines the contract for the umbilical connection between the Command and Service Modules. */
 		end supplier : UmbilicalPort;
 		end consumer : ~UmbilicalPort;
+
+		attribute voltageDrop :> ratio {
+			doc /* The voltage drop of the power flow from the supplier to the consumer, as a fraction of the supply voltage. Requirement CLR-R040 limits it. */
+		}
+		flow of ElectricalPower from supplier.power to consumer.power;
+		flow of LifeSupportFlows from supplier.lifeSupport to consumer.lifeSupport;
 	}
 	
 	interface def DockingInterface {

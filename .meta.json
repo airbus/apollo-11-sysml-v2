@@ -1,6 +1,5 @@
 {
   "index": {
-    "Apollo11Model": "Apollo11Model.sysml",
     "AnalysisPackage": "Analysis/AnalysisPackage.sysml",
     "CalculationsPackage": "Analysis/CalculationsPackage.sysml",
     "CoSMAPackage": "CoSMA/CoSMAPackage.sysml",
@@ -27,15 +26,12 @@
     "SystemSpecificationPackage": "Technical/SystemSpecificationPackage.sysml",
     "TechnicalComponentsPackage": "Technical/TechnicalComponentsPackage.sysml",
     "TechnicalIndividualsPackage": "Technical/TechnicalIndividualsPackage.sysml",
-    "TechnicalPortsPackage": "Technical/TechnicalPortsPackage.sysml"
+    "TechnicalPortsPackage": "Technical/TechnicalPortsPackage.sysml",
+    "TechnicalBehaviorPackage": "Technical/TechnicalBehaviorPackage.sysml"
   },
   "created": "2026-02-19T11:38:35.778910900Z",
   "metamodel": "https://www.omg.org/spec/SysML/20250201",
   "checksum": {
-    "Apollo11Model.sysml": {
-      "value": "",
-      "algorithm": "NONE"
-    },
     "Analysis/AnalysisPackage.sysml": {
       "value": "",
       "algorithm": "NONE"
@@ -141,6 +137,10 @@
       "algorithm": "NONE"
     },
     "Technical/TechnicalPortsPackage.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "Technical/TechnicalBehaviorPackage.sysml": {
       "value": "",
       "algorithm": "NONE"
     }

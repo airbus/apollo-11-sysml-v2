@@ -23,6 +23,8 @@ package SystemPackage {
 
 		part spaceSuits[2] : ExtravehicularMobilityUnit :> constituentSystems;
 
+		part groundSegment : GroundSegment :> constituentSystems;
+
 		interface lvToPayload : LVPayloadInterface connect
 			launchVehicle.instrumentUnit.payloadInterfacePort to spacecraft.spacecraftLMAdapter.launchVehicleInterfacePort;
 	}

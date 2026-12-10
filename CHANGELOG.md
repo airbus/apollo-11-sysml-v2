@@ -12,8 +12,16 @@ All notable changes to this project are in this file. The newest version is firs
 - New CoSMA units and quantities: gravitational parameter, ratio rate (`'%/h'`), `'kB/d'`, `'kg/d'`, and the function `exp`.
 - Source comments next to values that come from NASA SP-4029, the Apollo 11 Mission Report and other documents. Values without a source are marked as postulated placeholders.
 
+- `TechnicalBehaviorPackage`: state machines from launch to the extraction of the docked spacecraft from the S-IVB, with the TLI burn, the transposition and the docking.
+- Interface flows and the attributes `telemetryLatency` and `voltageDrop` on `GuidanceInterface` and `CSMInterface`. CLR-R039 and CLR-R040 have a constraint. The Apollo 11 individuals have call sign, launch date and pad.
+- Technical parts for engine and stage data, spacecraft sub-parts, avionics, the ground segment, EMU and surface equipment, and stage batteries.
+- New operations (Earth orbit checkout, LOI circularization, descent orbit insertion), 15 functions, the requirements FLR-R116 to R130 and HLR-R070 to R079, and 15 timeline events.
+- Analyses for power and energy per phase, reliability per phase, communications availability and landing accuracy. A mass check against the Apollo 10 weight table.
+- Four technical requirements have constraints, and R055 is bound to the S-IC thrust.
+
 ### Changed
 
+- The logical component `Spacecraft` is split into four: Command and Service Module, Lunar Module, guidance and control, and environment and power. `Mission.goals` is optional (0..\*).
 - The delta-v budget analysis has one calculation per burn with the real mass above the burning stage. It adds the first S-IVB burn and gives LOI and TEI separate margins.
 - The ascent requirement is the orbital velocity minus the Earth rotation gain plus the ascent losses (9221 m/s). The S-IC uses the mean of its sea-level and vacuum specific impulse. The ascent margin is about -9 m/s and the constraint of the analysis is false.
 - The S-IVB masses come from NASA SP-4029 (dry 12,024 kg, propellant 107,095 kg).
@@ -24,7 +32,10 @@ All notable changes to this project are in this file. The newest version is firs
 - R060, R064, R068, R069 and R088 use quantities that fit their meaning (temperature difference, rates, speed).
 - Heat shield temperature 3033.15 K (was 2760 K). Propellant left at landing 349.27 kg (was 45 kg). Cabin state at hatch closure and two space suits at the start of the EVA.
 - Crew data in the execution snapshots is in sibling snapshots. This removes 10 lint warnings.
-- Renamed: `PressureSuiteAssembly` to `PressureGarmentAssembly`, `requiredCapabilites` to `requiredCapabilities`, `ProvideIndividualLifesupport` to `ProvideIndividualLifeSupport`, `atCSLMDocking` to `atCSMLMDocking`.
+- Ground facilities are technical parts. Each one specializes one of five logical components, which replace the single `GroundSupportSystem` allocation.
+- Five duplicate functional requirements (FLR-R095, R096, R097, R099, R100) are removed. Their links point to the earlier requirements.
+- 23 technical requirements are linked in the specification, and about 30 `satisfy` links point to sub-parts.
+- Renamed: `PlanetaryProtection` (capability) to `PlanetaryProtectionPractice`, `SLALMDeployment` to `SLAPanelJettisonLMRelease`, `PressureSuiteAssembly` to `PressureGarmentAssembly`, `requiredCapabilites` to `requiredCapabilities`, `ProvideIndividualLifesupport` to `ProvideIndividualLifeSupport`, `atCSLMDocking` to `atCSMLMDocking`.
 
 ### Fixed
 
@@ -36,10 +47,10 @@ All notable changes to this project are in this file. The newest version is firs
 
 ### Known issues
 
-- The model has 10 functional requirements without a `satisfy` link and 9 technical requirements without a satisfier.
-- 11 mission requirements have no functional requirement.
+- The model has 6 functional requirements without a `satisfy` link.
+- 16 mission requirements have no functional requirement.
+- Most `actual...` attributes of the technical requirements are not bound, and the toolkit does not evaluate constraints.
 - The delta-v for the landing and the approach speed at the Moon are postulated.
-- `docs/` and `diagrams/` are not yet regenerated. They use old names.
 
 ## [1.0.0] - 2026-12-09
 

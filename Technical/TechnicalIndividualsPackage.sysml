@@ -6,10 +6,10 @@
 //
 
 package TechnicalIndividualsPackage {
+	doc /* Source of the Saturn V individuals: https://en.wikipedia.org/wiki/Saturn_V. Source of the Command and Service Module individuals: https://en.wikipedia.org/wiki/Apollo_command_and_service_module. Source of the Lunar Module individuals: https://en.wikipedia.org/wiki/Apollo_Lunar_Module. */
 
 	private import TechnicalComponentsPackage::*;
 
-	// https://en.wikipedia.org/wiki/Saturn_V
 	individual part def 'SA-500F' :> SaturnV {
 		doc /* Facilities integration. Used to check precise fits and test facilities operation on Pad 39A before a flight model was ready. First stage scrapped, second stage converted to S-II-F/D, third stage on display at Kennedy Space Center. */
 	}	
@@ -52,6 +52,13 @@ package TechnicalIndividualsPackage {
 		individual part :>> stage2 : 'S-II-6';
 		individual part :>> stage3 : 'S-IVB-506';
 		individual part :>> instrumentUnit : 'IU-506';
+		attribute flightDesignation : ScalarValues::String = "Apollo 11 (AS-506)";
+		attribute launchDate : ScalarValues::String = "1969-07-16" {
+			doc /* Source: Saturn V Step-by-Step lines 339-341 (July 16, 9:32 am EDT). */
+		}
+		attribute launchPad : ScalarValues::String = "Launch Complex 39A" {
+			doc /* Source: Saturn V Step-by-Step line 851. */
+		}
 	}
 	individual part def 'SA-507' :> SaturnV {
 		doc /* Apollo 12. Vehicle was struck twice by lightning shortly after liftoff, but did not suffer serious damage. Made second crewed lunar landing, near Surveyor 3 at Ocean of Storms*/
@@ -81,7 +88,6 @@ package TechnicalIndividualsPackage {
 		doc /* Unused. Originally designated for Apollo 20, never used. Later it was proposed to launch the backup Skylab station into orbit sometime between January 1975 and April 1976. That way, it could expand the Apollo-Soyuz mission by 56-90 days. The first stage was on display at Michoud Assembly Facility, until June 2016 then was moved to the INFINITY Science Center in Mississippi. The second stage (S-II-15) is on display at Johnson Space Center. The third stage was converted to a backup Skylab orbital workshop and is on display at the National Air and Space Museum. */
 	}
 
-	// https://en.wikipedia.org/wiki/Apollo_command_and_service_module
 	individual part def 'CSM-098' :> ApolloCommandServiceModule {
 		doc /* 2TV-1 Used in thermal vacuum tests. CSM on display at Academy of Science Museum, Moscow, Russia as part of the Apollo Soyuz Test Project display. */
 	}
@@ -110,6 +116,8 @@ package TechnicalIndividualsPackage {
 		doc /* Charlie Brown	Apollo 10. Command module on display at Science Museum, London */
 	}	
 	individual part def 'CSM-107' :> ApolloCommandServiceModule {
+		attribute callSign : ScalarValues::String = "Columbia";
+		attribute flightDesignation : ScalarValues::String = "Apollo 11";
 		doc /* Columbia	Apollo 11. Command module on display at National Air and Space Museum, Washington, D.C.	*/
 	}	
 	individual part def 'CSM-108' :> ApolloCommandServiceModule {
@@ -152,7 +160,6 @@ package TechnicalIndividualsPackage {
 		doc /* Skylab Rescue and ASTP backup.	On display at the Kennedy Space Center*/
 	}		
 
-	// https://en.wikipedia.org/wiki/Apollo_Lunar_Module
 	individual part def 'LTA-1' :> ApolloLunarModule {
 		doc /* Not flown	Cradle of Aviation Museum (Long Island, New York) */
 	}			
@@ -196,6 +203,8 @@ package TechnicalIndividualsPackage {
 		doc /* Snoopy, Apollo 10. Descent stage may have hit the Moon, ascent stage in heliocentric orbit. Snoopy is the only flown LM ascent stage known to have survived intact (possibly asteroid 2018 AV2). */
 	}		
 	individual part def 'LM-5' :> ApolloLunarModule {
+		attribute callSign : ScalarValues::String = "Eagle";
+		attribute flightDesignation : ScalarValues::String = "Apollo 11";
 		doc /* Eagle, Apollo 11. Descent stage on lunar surface in Sea of Tranquility, ascent stage left in lunar orbit (could be still orbiting the moon) */
 	}	
 	individual part def 'LM-6' :> ApolloLunarModule {

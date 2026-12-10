@@ -61,7 +61,6 @@ package MissionPackage {
 
 		exhibit state apollo11Phases {
 
-			// Declare the states used in this specific state machine
 			state initial : Initial;
 			state preparation : PrepareForMissionPhase;
 			state launch : LaunchPhase;
@@ -283,10 +282,6 @@ package MissionPackage {
 		connection : CapabilityToGoalDerivation {
 			end :>> capability ::> humanPerformanceUnderExtremeStress;
 			end :>> goals ::> goToMoon;
-		} :> capabilityToGoals;
-		connection : CapabilityToGoalDerivation {
-			end :>> capability ::> humanPerformanceUnderExtremeStress;
-			end :>> goals ::> pictures;
 		} :> capabilityToGoals;
 		connection : CapabilityToGoalDerivation {
 			end :>> capability ::> complexSoftwareDevelopment;

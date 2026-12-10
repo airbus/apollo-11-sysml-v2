@@ -53,10 +53,11 @@ package StakeholderNeedsPackage {
 	}
 
 	requirement def <'SHN-N007'> CrewSurvival :> StakeholderNeed {
-		doc /* The mission systems and procedures shall ensure the crew can survive all mission phases. */
+		doc /* The mission systems and procedures shall ensure the crew can survive all mission phases. N007 is the crew view of the same concern. Both needs keep their own refining capabilities. */
 		@Rationale {
 			text = "The most fundamental need of any human participant in a high-risk endeavor is to survive the experience.";
 		}
+		#refinement dependency 'SHN-N007' to 'SHN-N002';
 	}
 
 	requirement def <'SHN-N008'> ProceduralSuccess :> StakeholderNeed {
@@ -137,10 +138,11 @@ package StakeholderNeedsPackage {
 	}
 
 	requirement def <'SHN-N019'> NationalPrestige :> StakeholderNeed {
-		doc /* The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. */
+		doc /* The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. N019 is the government view of the same concern. Both needs keep their own refining capabilities. */
 		@Rationale {
 			text = "The mission was a central element of the Cold War Space Race, and achieving the landing was a primary geopolitical objective.";
 		}
+		#refinement dependency 'SHN-N019' to 'SHN-N004';
 	}
 
 	requirement def <'SHN-N020'> PublicConfidence :> StakeholderNeed {
