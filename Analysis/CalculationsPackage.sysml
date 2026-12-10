@@ -111,17 +111,17 @@ package CalculationsPackage {
 	}
 	
 	calc def calculateLaunchStageDeltaV {
-		doc /* Calculates the delta-v of one burn of a launch stage (like S-IC, S-II or S-IVB). The stage carries an upper stack. The stage has the given propellant at ignition and burns the given propellant mass. The specific impulse is the vacuum value of the first engine. The model has no sea-level specific impulse, so the value for the S-IC is too high. */
+		doc /* Calculates the delta-v of one burn of a launch stage (like S-IC, S-II or S-IVB). The stage carries an upper stack. The stage has the given propellant at ignition and burns the given propellant mass. The caller gives the effective specific impulse for the burn (the vacuum value for a burn in space, a mean value for a burn from the atmosphere into space). */
 		in stage: RocketStage;
 		in payloadStack: HardwareComponent[*];
 		in propellantAtIgnition :> ISQ::mass;
 		in propellantBurned :> ISQ::mass;
-		
+		in isp :> specificImpulse;
+
 		payloadMass = sumGrossMass(payloadStack);
 		initialMass = stage.dryMass + propellantAtIgnition + payloadMass;
 		finalMass = initialMass - propellantBurned;
-		isp = stage.engines.specificImpulseVacuum#(1);
-		
+
 		return deltaV :> ISQ::speed = calculateDeltaV(isp, initialMass, finalMass);
 	}
 

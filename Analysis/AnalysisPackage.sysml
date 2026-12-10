@@ -109,8 +109,9 @@ package AnalysisPackage {
 		doc /* Performs a delta-v budget analysis for the Apollo 11 mission. It checks that the propulsive capability of the hardware can meet the demand of each burn. Each burn has its own calculation with the real mass at that burn.
 			Assumptions:
 			The stage masses include the propellant. A burn uses all propellant that the calculation names.
-			The model has only a vacuum specific impulse for each engine. The calculations use it for the complete burn. For the S-IC, which burns in the atmosphere, this value is too high.
-			The calculations do not include gravity loss, drag loss or steering loss. The ascent requirement of 9400 m/s includes them. The ascent capability is thus too high.
+			The S-II and S-IVB burns use the vacuum specific impulse for the complete burn. The S-IC burns from sea level into near vacuum. Its calculation uses the mean of the sea-level and the vacuum specific impulse of the F-1. This mean is an assumption. The real mean value depends on the trajectory.
+			The calculations do not include gravity loss, drag loss or steering loss. The ascent requirement adds them to the orbital velocity: required = orbital velocity - Earth rotation gain + ascent losses. The three losses come from a generic Saturn V reference orbit (176 km, 28.5 degrees). The sources do not give a back-pressure loss. The mean specific impulse of the S-IC takes it into account.
+			For a check: the flown velocity gain of the first three burns is 7382.6 m/s (inertial velocity 7791.2 m/s at S-IVB cutoff minus 408.6 m/s at liftoff, NASA SP-4029). The ideal capability with vacuum specific impulse is 9457 m/s. The implied total loss is thus 2074 m/s. The generic losses (1817 m/s) plus the back-pressure estimate of the S-IC (about 244 m/s) give 2061 m/s, 0.6 percent less.
 			The launch escape system is on the stack during the S-IC burn. It is not on the stack for the S-II burn. In the real flight the crew jettisons it about 35 s after S-II ignition.
 			The instrument unit stays on the S-IVB for both S-IVB burns.
 			The S-IVB first burn (orbit insertion) uses 57,252 lb of LOX and 11,900 lb of fuel. Source: Saturn V Step-by-Step, S-IVB cutoff at +11m 39.6s. The TLI burn uses the remaining S-IVB propellant.
@@ -148,10 +149,15 @@ package AnalysisPackage {
 		attribute sivbTliPropellant :> ISQ::mass = sivb.propellantMass - sivbFirstBurnPropellant;
 		
 		// Calculate delta-v capability for each burn
-		dv_stage1 = calculateLaunchStageDeltaV(sic, fullStack, sic.propellantMass, sic.propellantMass);
-		dv_stage2 = calculateLaunchStageDeltaV(sii, secondStageStack, sii.propellantMass, sii.propellantMass);
-		dvStage3Ascent = calculateLaunchStageDeltaV(sivb, tliStack, sivb.propellantMass, sivbFirstBurnPropellant);
-		dv_stage3_tli = calculateLaunchStageDeltaV(sivb, tliStack, sivbTliPropellant, sivbTliPropellant);
+		// Effective specific impulse of each launch burn
+		attribute sicIsp :> specificImpulse = (sic.engine1.specificImpulseSeaLevel + sic.engine1.specificImpulseVacuum) / 2;
+		attribute siiIsp :> specificImpulse = sii.engines.specificImpulseVacuum#(1);
+		attribute sivbIsp :> specificImpulse = sivb.engines.specificImpulseVacuum#(1);
+
+		dv_stage1 = calculateLaunchStageDeltaV(sic, fullStack, sic.propellantMass, sic.propellantMass, sicIsp);
+		dv_stage2 = calculateLaunchStageDeltaV(sii, secondStageStack, sii.propellantMass, sii.propellantMass, siiIsp);
+		dvStage3Ascent = calculateLaunchStageDeltaV(sivb, tliStack, sivb.propellantMass, sivbFirstBurnPropellant, sivbIsp);
+		dv_stage3_tli = calculateLaunchStageDeltaV(sivb, tliStack, sivbTliPropellant, sivbTliPropellant, sivbIsp);
 		
 		dvLoi = calculateSpacecraftBurnDeltaV(sm, loiStack);
 		dvTei = calculateSpacecraftBurnDeltaV(sm, teiStack);
@@ -160,11 +166,17 @@ package AnalysisPackage {
 		
 		// Required delta-v for phases
 		dv_required_tli = calculateTliDeltaV(3.986E14 ['m³⋅s⁻²'], 6563 ['km'], 384400 ['km']);
-		dv_required_loi = calculateLoiDeltaV(1000 ['m⋅s⁻¹'], 4.9E12 ['m³⋅s⁻²'], 1839 ['km']); // The approach speed of 1000 m/s is a postulated placeholder, no source
-		dv_required_leo = 9400 ['m⋅s⁻¹'];
+		dv_required_loi = calculateLoiDeltaV(1000 ['m⋅s⁻¹'], 4.9E12 ['m³⋅s⁻²'], 1839 ['km']); // The approach speed of 1000 m/s is a postulated placeholder. The result of 883 m/s agrees with the flown 886 m/s (2906 ft/s, best estimate trajectory, The Apollo 11 Adventure, NARA; secondary) within 0.3 percent
+		// Velocity to reach orbit: orbital velocity - Earth rotation gain + ascent losses
+		attribute orbitalVelocity :> ISQ::speed = 7793.1 ['m⋅s⁻¹']; // Space-fixed speed at orbit insertion, NASA SP-4029 (25,567.9 ft/s)
+		attribute earthRotationGain :> ISQ::speed = 388.8 ['m⋅s⁻¹']; // 408.6 m/s liftoff speed times sin(72.058 degrees flight azimuth), derived from NASA SP-4029
+		attribute gravityLoss :> ISQ::speed = 1534 ['m⋅s⁻¹']; // Generic Saturn V, Humble, Henry and Larson (1995), Table 2.10 (secondary source, taken from the research report, not checked)
+		attribute dragLoss :> ISQ::speed = 40 ['m⋅s⁻¹']; // Same source
+		attribute steeringLoss :> ISQ::speed = 243 ['m⋅s⁻¹']; // Same source
+		dv_required_leo = orbitalVelocity - earthRotationGain + gravityLoss + dragLoss + steeringLoss;
 		dv_required_landing = 2100 ['m⋅s⁻¹']; // Postulated placeholder, no source
 		dv_required_ascent = 1850 ['m⋅s⁻¹']; // Requirement CLR-R115
-		dv_required_tei = 1000 ['m⋅s⁻¹']; // Postulated placeholder, no source
+		dv_required_tei = 1000 ['m⋅s⁻¹']; // Flown value 999.7 m/s (3280 ft/s, best estimate trajectory, The Apollo 11 Adventure, NARA; secondary). The flight plan had 1003.6 m/s
 
 		// S-IC, S-II and the first S-IVB burn together provide the velocity to orbit.
 		ascentCapability = dv_stage1 + dv_stage2 + dvStage3Ascent;

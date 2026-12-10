@@ -311,7 +311,7 @@ package Apollo11MissionExecutionPackage {
 						part :>> lm {
 							part :>> lunarModuleDescentStage {
 								attribute engineStatus: String = "Shutdown";
-								attribute propellantRemaining :> ISQ::mass = 45 [kg];
+								attribute propellantRemaining :> ISQ::mass = 349.27 [kg]; // 770 lbm at engine cutoff (674 lbm usable in the tanks, 96 lbm in the manifolds). About 45 s of firing time remained. Source: NASA SP-4029, LM descent stage propellant status (secondary, from the Apollo 11 Mission Report)
 							}
 						}
 					}
@@ -442,7 +442,7 @@ package Apollo11MissionExecutionPackage {
 					part :>> spacecraft {
 						part :>> csm {
 							part :>> commandModule {
-								attribute heatshieldTemp :> ISQ::thermodynamicTemperature = 2760 ['K'];
+								attribute heatshieldTemp :> ISQ::thermodynamicTemperature = 3033.15 ['K']; // 5000 degF (2760 degC) entry heating figure of NASA overview material. It is not a measured value (secondary source)
 								attribute gForce :> ISQ::acceleration = 6.5 [gn];
 							}
 						}

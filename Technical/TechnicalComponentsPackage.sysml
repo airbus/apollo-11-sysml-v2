@@ -187,6 +187,7 @@ package TechnicalComponentsPackage {
 		attribute thrustSeaLevel :> ISQ::force = 6770 ['kN'];
 		attribute :>> thrustVacuum = 7770 ['kN'];
 		attribute :>> specificImpulseVacuum = 304 ['s'];
+		attribute specificImpulseSeaLevel :> CoSMAQuantitiesAndUnitsPackage::specificImpulse = 265.4 ['s']; // Source: NASA NTRS 20140011656, p. 8 (uprated F-1), taken from the research report. Not yet checked against the document.
 	}
 
 	part def 'J-2' :> RocketEngine {
@@ -197,8 +198,9 @@ package TechnicalComponentsPackage {
 
 	part def 'S-IVB' :> RocketStage {
 		doc /* The third stage of the Saturn V, responsible for the final push into Earth orbit and the critical Translunar Injection burn. */
-		attribute :>> propellantMass = 109500 [kg];
-		attribute :>> dryMass = 13500 [kg];
+		// Source: NASA SP-4029, ground ignition weights of SA-506 (secondary, from MPR-SAT-FE-69-9). The dry mass is the stage structure (24,852 lbm) plus pressurants and APS fluids (1,656 lbm). It excludes the interstage and the instrument unit. The propellant mass is the loaded LOX and LH2 (236,105 lbm) and includes residuals.
+		attribute :>> propellantMass = 107095 [kg];
+		attribute :>> dryMass = 12024 [kg];
 		
 		port lowerStagePort : ~StagingPort;
 		port controlPort : ~ControlPort;        
