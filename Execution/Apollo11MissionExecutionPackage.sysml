@@ -126,8 +126,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the burn to leave Earth orbit. */
 			assert constraint { isDuring(apollo11Phases.tli) }
 			snapshot atTLI {
-				doc /* State Activation: TransLunarInjectionPhase begins with the S-IVB burn. */
-				attribute missionTime :> ISQ::time = 10036 [s]; 
+				doc /* State Activation: TransLunarInjectionPhase begins with the S-IVB burn. Source: Saturn V Step-by-Step, S-IVB second ignition. */
+				attribute missionTime :> ISQ::time = 9856.2 [s]; 
 				snapshot missionSystemAtTLI :> apollo11MissionSystem {
 					part :>> launchVehicle {
 						part :>> stage3 {
@@ -139,8 +139,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atTLIComplete {
-				doc /* The TLI burn is complete, placing the vehicle on a translunar trajectory. */
-				attribute missionTime :> ISQ::time = 10384 [s];
+				doc /* The TLI burn is complete, placing the vehicle on a translunar trajectory. Source: Saturn V Step-by-Step, S-IVB second cutoff command. */
+				attribute missionTime :> ISQ::time = 10203.1 [s];
 				snapshot missionSystemAtTLIEnd :> apollo11MissionSystem {
 					attribute status: String = "Translunar trajectory established";
 					attribute velocity :> ISQ::speed = 10840 ['m⋅s⁻¹'];
@@ -152,8 +152,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the CSM/LM docking and extraction maneuver. */
 			assert constraint { isDuring(apollo11Phases.tli) }
 			snapshot atCSMSeparation {
-				doc /* Separation Event: The CSM separates from the S-IVB/SLA. */
-				attribute missionTime :> ISQ::time = 11400 [s];
+				doc /* Separation Event: The CSM separates from the S-IVB/SLA. Source: Chariots for Apollo, event table. */
+				attribute missionTime :> ISQ::time = 11824.6 [s];
 				snapshot missionSystemAtCSMSep :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> csm {
@@ -168,8 +168,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atCSLMDocking {
-				doc /* The CSM has turned around and is docking with the LM. */
-				attribute missionTime :> ISQ::time = 12000 [s];
+				doc /* The CSM has turned around and is docking with the LM. Source: Chariots for Apollo, event table (first docking). */
+				attribute missionTime :> ISQ::time = 12243.1 [s];
 				snapshot missionSystemAtDocking :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> csm {
@@ -186,8 +186,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atExtractionComplete {
-				doc /* The docked CSM and LM have been extracted from the S-IVB stage. */
-				attribute missionTime :> ISQ::time = 14400 [s];
+				doc /* The docked CSM and LM have been extracted from the S-IVB stage. Source: Chariots for Apollo, event table (spacecraft ejection). */
+				attribute missionTime :> ISQ::time = 15419.1 [s];
 				snapshot missionSystemAtExtraction :> apollo11MissionSystem {
 					part :>> spacecraft {
 						attribute status: String = "Docked stack extracted";
@@ -200,8 +200,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice represents the coast to the Moon. */
 			assert constraint { isDuring(apollo11Phases.tlc) }
 			snapshot atTLCStart {
-				doc /* State Activation: TransLunarCoastPhase begins. */
-				attribute missionTime :> ISQ::time = 14401 [s];
+				doc /* State Activation: TransLunarCoastPhase begins. The time is 1 s after the extraction snapshot. */
+				attribute missionTime :> ISQ::time = 15420.1 [s];
 				snapshot missionSystemAtTLC :> apollo11MissionSystem {
 					part :>> spacecraft {
 						attribute status: String = "Passive thermal control (barbecue roll) initiated";
@@ -218,8 +218,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the maneuver to enter lunar orbit. */
 			assert constraint { isDuring(apollo11Phases.loi) }
 			snapshot atLOI {
-				doc /* State Activation: LunarOrbitInsertionPhase begins with the LOI burn. */
-				attribute missionTime :> ISQ::time = 273110 [s]; 
+				doc /* State Activation: LunarOrbitInsertionPhase begins with the LOI burn. Source: Saturn V Step-by-Step, lunar orbit insertion. */
+				attribute missionTime :> ISQ::time = 272990.4 [s]; 
 				snapshot missionSystemAtLOI :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> csm {
@@ -234,8 +234,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atLOIComplete {
-				doc /* The LOI burn is complete and the spacecraft is in a stable orbit. */
-				attribute missionTime :> ISQ::time = 273470 [s];
+				doc /* The LOI burn is complete and the spacecraft is in a stable orbit. The time is the LOI start plus the 360 s burn length. */
+				attribute missionTime :> ISQ::time = 273350.4 [s];
 				snapshot missionSystemAtLOIEnd :> apollo11MissionSystem {
 					attribute status: String = "In stable elliptical lunar orbit";
 					attribute orbitalParameters: String = "113km x 314km";
@@ -247,8 +247,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers checking out and undocking the LM. */
 			assert constraint { isDuring(apollo11Phases.lunarOpsDescentPrep) }
 			snapshot atDescentPrep {
-				doc /* State Activation: LunarOrbitOperationsDescentPreparationPhase begins. */
-				attribute missionTime :> ISQ::time = 352800 [s];
+				doc /* State Activation: LunarOrbitOperationsDescentPreparationPhase begins. No source event exists. The time is 300 s before the undocking snapshot. */
+				attribute missionTime :> ISQ::time = 360420 [s];
 				snapshot missionSystemAtDescentPrep :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> lm {
@@ -262,8 +262,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atLMUndocking {
-				doc /* Separation Event: The LM undocks from the CSM. */
-				attribute missionTime :> ISQ::time = 353100 [s]; 
+				doc /* Separation Event: The LM undocks from the CSM. Source: Chariots for Apollo, event table. */
+				attribute missionTime :> ISQ::time = 360720 [s]; 
 				snapshot missionSystemAtUndocking :> apollo11MissionSystem {
 					part :>> spacecraft {
 						perform Spacecraft::separateLanderFromOrbiter :>> separateLanderFromOrbiter;
@@ -276,8 +276,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the powered descent to the lunar surface. */
 			assert constraint { isDuring(apollo11Phases.poweredDescent) }
 			snapshot atPDI {
-				doc /* State Activation: PoweredDescentPhase begins with Powered Descent Initiation. */
-				attribute missionTime :> ISQ::time = 360205 [s];
+				doc /* State Activation: PoweredDescentPhase begins with Powered Descent Initiation. Source: Chariots for Apollo, event table. */
+				attribute missionTime :> ISQ::time = 369185.2 [s];
 				snapshot missionSystemAtPDI :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> lm {
@@ -291,8 +291,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atLanding {
-				doc /* The Lunar Module 'Eagle' touches down in the Sea of Tranquility. */
-				attribute missionTime :> ISQ::time = 360940 [s]; 
+				doc /* The Lunar Module 'Eagle' touches down in the Sea of Tranquility. Source: Chariots for Apollo, event table (lunar landing). */
+				attribute missionTime :> ISQ::time = 369939.9 [s]; 
 				snapshot missionSystemAtLanding :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> lm {
@@ -316,8 +316,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the activities on the lunar surface. */
 			assert constraint { isDuring(apollo11Phases.lunarSurfaceOps) }
 			snapshot atEVAStart {
-				doc /* State Activation: LunarSurfaceOperationsPhase begins with the first EVA. */
-				attribute missionTime :> ISQ::time = 384300 [s]; 
+				doc /* State Activation: LunarSurfaceOperationsPhase begins with the first EVA. Source: Chariots for Apollo, event table (egress). */
+				attribute missionTime :> ISQ::time = 392853 [s]; 
 				snapshot missionSystemAtEVAStart :> apollo11MissionSystem {
 					part :>> spaceSuits[0] {
 						attribute oxygenRemaining :> ISQ::duration = 6.5 ['h'];
@@ -337,8 +337,8 @@ package Apollo11MissionExecutionPackage {
 			attribute :>> instrumentsDeployed = true;
 			
 			snapshot atEVAEnd {
-				doc /* The EVA is complete and the crew are back inside the LM. */
-				attribute missionTime :> ISQ::time = 393300 [s];
+				doc /* The EVA is complete and the crew are back inside the LM. Source: Chariots for Apollo, event table (ingress). */
+				attribute missionTime :> ISQ::time = 401953 [s];
 				snapshot missionSystemAtEVAEnd :> apollo11MissionSystem {
 					part :>> spaceSuits[2];
 					part :>> spacecraft {
@@ -367,8 +367,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atLunarDocking {
-				doc /* The LM Ascent Stage has completed rendezvous and docks with the CSM. */
-				attribute missionTime :> ISQ::time = 460200 [s];
+				doc /* The LM Ascent Stage has completed rendezvous and docks with the CSM. Source: Chariots for Apollo, event table (docking). */
+				attribute missionTime :> ISQ::time = 460980 [s];
 				snapshot missionSystemAtDocking :> apollo11MissionSystem {
 					attribute status: String = "Docked in lunar orbit, preparing for crew transfer";
 					part :>> crew {
@@ -383,8 +383,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the burn to leave lunar orbit. */
 			assert constraint { isDuring(apollo11Phases.tei) }
 			snapshot atTEI {
-				doc /* State Activation: TransEarthInjectionPhase begins with the TEI burn. */
-				attribute missionTime :> ISQ::time = 478500 [s]; 
+				doc /* State Activation: TransEarthInjectionPhase begins with the TEI burn. Source: Chariots for Apollo, event table. */
+				attribute missionTime :> ISQ::time = 487422.3 [s]; 
 				snapshot missionSystemAtTEI :> apollo11MissionSystem {
 					part :>> spacecraft {
 						perform Spacecraft::executeTransearthBurn :>> executeTransearthBurn;
@@ -397,8 +397,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice represents the coast back to Earth. */
 			assert constraint { isDuring(apollo11Phases.tec) }
 			snapshot atTECStart {
-				doc /* State Activation: TransEarthCoastPhase begins. */
-				attribute missionTime :> ISQ::time = 478651 [s];
+				doc /* State Activation: TransEarthCoastPhase begins. The time is the TEI start plus the 151 s burn length. */
+				attribute missionTime :> ISQ::time = 487573.3 [s];
 				snapshot missionSystemAtTEC :> apollo11MissionSystem {
 					part :>> spacecraft {
 						attribute status: String = "Passive thermal control (barbecue roll) initiated";
@@ -411,8 +411,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the atmospheric entry and splashdown. */
 			assert constraint { isDuring(apollo11Phases.reentryLanding) }
 			snapshot atCMSMSeparation {
-				doc /* Separation Event: The Command Module separates from the Service Module. */
-				attribute missionTime :> ISQ::time = 688200 [s];
+				doc /* Separation Event: The Command Module separates from the Service Module. Source: Chariots for Apollo, event table. */
+				attribute missionTime :> ISQ::time = 701352.7 [s];
 				snapshot missionSystemAtCMSMSep :> apollo11MissionSystem {
 					part :>> spacecraft {
 						perform Spacecraft::separateReturnCapsule :>> separateReturnCapsule;
@@ -420,8 +420,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atReentry {
-				doc /* State Activation: ReentryLandingPhase begins as the CM hits the atmosphere. */
-				attribute missionTime :> ISQ::time = 689100 [s]; 
+				doc /* State Activation: ReentryLandingPhase begins as the CM hits the atmosphere. Source: Chariots for Apollo, event table (entry interface). */
+				attribute missionTime :> ISQ::time = 702185.7 [s]; 
 				snapshot missionSystemAtReentry :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> csm {
@@ -435,8 +435,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atSplashdown {
-				doc /* The Command Module 'Columbia' splashes down in the Pacific Ocean. */
-				attribute missionTime :> ISQ::time = 690395 [s]; 
+				doc /* The Command Module 'Columbia' splashes down in the Pacific Ocean. Source: Chariots for Apollo, event table (landing) and appendix. */
+				attribute missionTime :> ISQ::time = 703115 [s]; 
 				snapshot missionSystemAtSplashdown :> apollo11MissionSystem {
 					part :>> spacecraft {
 						perform Spacecraft::deployDecelerators :>> deployDecelerators;
@@ -450,8 +450,8 @@ package Apollo11MissionExecutionPackage {
 			doc /* This timeslice covers the recovery of the crew. */
 			assert constraint { isDuring(apollo11Phases.recoveryQuarantine) }
 			snapshot atRecovery {
-				doc /* State Activation: RecoveryQuarantinePhase begins with crew retrieval. */
-				attribute missionTime :> ISQ::time = 693000 [s]; 
+				doc /* State Activation: RecoveryQuarantinePhase begins with crew retrieval. No source gives the exact start. The time keeps the old gap after splashdown. */
+				attribute missionTime :> ISQ::time = 705720 [s]; 
 				snapshot groundSystemAtRecovery :> context : Apollo11MissionContext {
 					part :>> recoveryForces {
 						perform GroundSupportSystem::retrieveVehicleAndCrew :>> retrieveVehicleAndCrew;
@@ -460,8 +460,8 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atRecoveryComplete {
-				doc /* The Command Module is hoisted aboard the recovery ship. */
-				attribute missionTime :> ISQ::time = 694800 [s];
+				doc /* The Command Module is hoisted aboard the recovery ship. Source: Chariots for Apollo, appendix (spacecraft aboard ship 03:50 p.m. EDT; splashdown 12:50 p.m. EDT). */
+				attribute missionTime :> ISQ::time = 713915 [s];
 				snapshot missionSystemAtRecEnd :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> csm {
