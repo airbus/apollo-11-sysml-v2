@@ -44,6 +44,7 @@ package TechnicalComponentsPackage {
 	part def SaturnVInstrumentUnit :> HardwareComponent, PowerConsumer {
 		doc /* The 'brain' of the Saturn V, providing guidance and control during ascent. */
 		attribute dryMass :> ISQ::mass = 1950 [kg];
+		attribute :>> mass = dryMass;
 		attribute :>> failureRate = 5E-6 [1/h];
 		attribute :>> powerLoad = 450 [W];
 		
@@ -86,10 +87,12 @@ package TechnicalComponentsPackage {
 	}
 
 	part def ApolloCommandServiceModule :> HardwareComponent, PowerConsumer, PowerProvider {
-		doc /* The combined Command and Service Module (CSM), which functions as the primary spacecraft for lunar transit and Earth return. */
+		doc /* The combined Command and Service Module (CSM), which functions as the primary spacecraft for lunar transit and Earth return. The failure rate is the sum of the failure rates of the two modules (series model). */
 		part commandModule : ApolloCommandModule;
 		part serviceModule : ApolloServiceModule;
 		
+		attribute :>> mass = commandModule.mass + serviceModule.mass;
+		attribute :>> failureRate = commandModule.failureRate + serviceModule.failureRate;
 		attribute :>> powerGenerated = serviceModule.powerGenerated;
 		attribute :>> powerLoad = commandModule.powerLoad + serviceModule.powerLoad;
 		
@@ -97,11 +100,13 @@ package TechnicalComponentsPackage {
 	}
 
 	part def ApolloLunarModule :> HardwareComponent, PowerConsumer, PowerProvider {
-		doc /* The two-stage vehicle that performed the lunar landing and ascent. */
+		doc /* The two-stage vehicle that performed the lunar landing and ascent. The failure rate is the sum of the two stage failure rates (series model). */
 		
 		part lunarModuleDescentStage : LunarModuleDescentStage;
 		part lunarModuleAscentStage : LunarModuleAscentStage;
 		
+		attribute :>> mass = lunarModuleDescentStage.mass + lunarModuleAscentStage.mass;
+		attribute :>> failureRate = lunarModuleDescentStage.failureRate + lunarModuleAscentStage.failureRate;
 		attribute :>> powerGenerated = lunarModuleDescentStage.powerGenerated + lunarModuleAscentStage.powerGenerated;
 		attribute :>> powerLoad = lunarModuleDescentStage.powerLoad + lunarModuleAscentStage.powerLoad;
 		
@@ -150,6 +155,8 @@ package TechnicalComponentsPackage {
 		part lunarModule : ApolloLunarModule;
 		part spacecraftLMAdapter : ApolloSpacecraftLMAdapter;
 
+		attribute :>> mass = launchEscapeSystem.mass + commandServiceModule.mass + lunarModule.mass + spacecraftLMAdapter.mass;
+
 		interface cmLMDocking : DockingInterface connect commandServiceModule.commandModule.dockingPort to  lunarModule.lunarModuleAscentStage.dockingPort;
 		
 		interface : StagingInterface connect spacecraftLMAdapter.csmInterfacePort to commandServiceModule.serviceModule.launchVehicleInterfacePort;
@@ -167,6 +174,8 @@ package TechnicalComponentsPackage {
 		part stage3 : 'S-IVB';
 		part instrumentUnit : SaturnVInstrumentUnit;
 		part :>> stages[3] = (stage1, stage2, stage3);
+
+		attribute :>> mass = stage1.mass + stage2.mass + stage3.mass + instrumentUnit.mass;
 
 		interface stage1ToStage2 : StagingInterface connect stage1.upperStagePort to stage2.lowerStagePort;
 		interface stage2ToStage3 : StagingInterface connect stage2.upperStagePort to  stage3.lowerStagePort;
@@ -215,7 +224,7 @@ package TechnicalComponentsPackage {
 	}
 
 	part def 'S-IC' :> RocketStage {
-		doc /* The first stage of the Saturn V, providing the initial ~7.7 million pounds of thrust for liftoff. */
+		doc /* The first stage of the Saturn V, providing about 7.6 million pounds of thrust for liftoff. */
 		attribute :>> propellantMass = 2077000 [kg];
 		attribute :>> dryMass = 137000 [kg];
 	   
@@ -235,13 +244,13 @@ package TechnicalComponentsPackage {
 		attribute nominalOperatingPressure :> ISQ::pressure = 25.5 ['kPa'];
 		attribute lifeSupportDuration :> ISQ::time = 7 ['h'];
 		
-		part psa: PressureSuiteAssembly;
+		part psa: PressureGarmentAssembly;
 		part plss: PortableLifeSupportSystem;
 		
 		interface suitToPLSSUmbilical : EVAInterface connect plss.umbilicalPort to psa.umbilicalPort;
 	}
 
-	part def PressureSuiteAssembly :> HardwareComponent {
+	part def PressureGarmentAssembly :> HardwareComponent {
 		doc /* The main suit portion, providing pressure and mobility. */
 		port umbilicalPort : ~EVAUmbilicalPort;
 	}

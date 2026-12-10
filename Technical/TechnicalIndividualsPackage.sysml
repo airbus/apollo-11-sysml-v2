@@ -9,7 +9,7 @@ package TechnicalIndividualsPackage {
 
 	private import TechnicalComponentsPackage::*;
 
-	// https:>//en.wikipedia.org/wiki/Saturn_V
+	// https://en.wikipedia.org/wiki/Saturn_V
 	individual part def 'SA-500F' :> SaturnV {
 		doc /* Facilities integration. Used to check precise fits and test facilities operation on Pad 39A before a flight model was ready. First stage scrapped, second stage converted to S-II-F/D, third stage on display at Kennedy Space Center. */
 	}	
@@ -65,9 +65,9 @@ package TechnicalIndividualsPackage {
 		doc /* Unused. Originally designated for Apollo 20, never used. Later it was proposed to launch the backup Skylab station into orbit sometime between January 1975 and April 1976. That way, it could expand the Apollo-Soyuz mission by 56-90 days. The first stage was on display at Michoud Assembly Facility, until June 2016 then was moved to the INFINITY Science Center in Mississippi. The second stage (S-II-15) is on display at Johnson Space Center. The third stage was converted to a backup Skylab orbital workshop and is on display at the National Air and Space Museum. */
 	}
 
-	// https:>//en.wikipedia.org/wiki/Apollo_command_and_service_module
+	// https://en.wikipedia.org/wiki/Apollo_command_and_service_module
 	individual part def 'CSM-098' :> ApolloCommandServiceModule {
-		doc /* 2TV-1 Used in thermal vacuum tests. CSM on display at Academy of Science Museum, Moscow, Russia as individual part def of the Apollo Soyuz Test Project display. */
+		doc /* 2TV-1 Used in thermal vacuum tests. CSM on display at Academy of Science Museum, Moscow, Russia as part of the Apollo Soyuz Test Project display. */
 	}
 	individual part def 'CM-099' :> ApolloCommandServiceModule {
 		doc /* 2S-1 Skylab flight crew interface training; impact tests. Scrapped */
@@ -88,7 +88,7 @@ package TechnicalIndividualsPackage {
 		doc /* Gumdrop	Apollo 9. Command module on display at San Diego Air and Space Museum */
 	}	
 	individual part def 'CSM-105' :> ApolloCommandServiceModule {
-		doc /* acoustic tests	On display at National Air and Space Museum, Washington, D.C. as individual part def of the Apollo Soyuz Test Project display. */
+		doc /* acoustic tests	On display at National Air and Space Museum, Washington, D.C. as part of the Apollo Soyuz Test Project display. */
 	}		
 	individual part def 'CSM-106' :> ApolloCommandServiceModule {
 		doc /* Charlie Brown	Apollo 10. Command module on display at Science Museum, London */
@@ -118,10 +118,10 @@ package TechnicalIndividualsPackage {
 		doc /* America	Apollo 17. Command module on display at Space Center Houston, Houston, Texas */
 	}
 	individual part def 'CSM-115' :> ApolloCommandServiceModule {
-		doc /* Apollo 19. Never fully completed - service module does not have its SPS nozzle installed. On display as individual part def of the Saturn V display at Johnson Space Center, Houston, Texas */
+		doc /* Apollo 19. Never fully completed - service module does not have its SPS nozzle installed. On display as part of the Saturn V display at Johnson Space Center, Houston, Texas */
 	}	
 	individual part def 'CSM-115a' :> ApolloCommandServiceModule {
-		doc /* Apollo 20. Never fully completed - internal structures not installed, used for spare individual part defs. Remaining items sent to Japan for exhibition in 1978 and never returned, possibly scrapped. */
+		doc /* Apollo 20. Never fully completed - internal structures not installed, used for spare parts. Remaining items sent to Japan for exhibition in 1978 and never returned, possibly scrapped. */
 	}
 	individual part def 'CSM-116' :> ApolloCommandServiceModule {
 		doc /* Skylab 2. Command module on display at National Museum of Naval Aviation, Naval Air Station Pensacola, Pensacola, Florida */
@@ -136,7 +136,7 @@ package TechnicalIndividualsPackage {
 		doc /* Skylab Rescue and ASTP backup.	On display at the Kennedy Space Center*/
 	}		
 
-	// https:>//en.wikipedia.org/wiki/Apollo_Lunar_Module
+	// https://en.wikipedia.org/wiki/Apollo_Lunar_Module
 	individual part def 'LTA-1' :> ApolloLunarModule {
 		doc /* Not flown	Cradle of Aviation Museum (Long Island, New York) */
 	}			
@@ -204,7 +204,7 @@ package TechnicalIndividualsPackage {
 		doc /* Challenger, Apollo 17. Descent stage on lunar surface at Taurus-Littrow, ascent stage deliberately crashed into Moon	*/
 	}	
 	individual part def 'LM-13' :> ApolloLunarModule {
-		doc /* Not flown, intended as Apollo 19. individual part defially completed by Grumman, restored and on display at Cradle of Aviation Museum (Long Island, New York). Also used during 1998 miniseries From the Earth to the Moon. */        
+		doc /* Not flown, intended as Apollo 19. Partially completed by Grumman, restored and on display at Cradle of Aviation Museum (Long Island, New York). Also used during 1998 miniseries From the Earth to the Moon. */        
 	}		
 	individual part def 'LM-14' :> ApolloLunarModule {
 		doc /* Not flown, intended as Apollo 20.Incomplete, most likely scrapped */

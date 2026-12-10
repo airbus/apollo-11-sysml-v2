@@ -347,7 +347,7 @@ package TechnicalRequirementsPackage {
 	}
 
 	requirement def <'CLR-R022'> PSAPressureContainment {
-		doc /* The PressureSuiteAssembly shall maintain a positive internal pressure environment for the astronaut. */
+		doc /* The PressureGarmentAssembly shall maintain a positive internal pressure environment for the astronaut. */
 		@Rationale {
 			text = "Maintaining pressure is the most fundamental requirement for keeping an astronaut alive in the vacuum of space.";
 		}
@@ -355,7 +355,7 @@ package TechnicalRequirementsPackage {
 	}
 	
 	requirement def <'CLR-R023'> PSAMobility {
-		doc /* The PressureSuiteAssembly shall allow sufficient mobility for the crew to perform required EVA tasks. */
+		doc /* The PressureGarmentAssembly shall allow sufficient mobility for the crew to perform required EVA tasks. */
 		@Rationale {
 			text = "The suit must not be so rigid that it prevents the crew from walking, bending, and using tools effectively.";
 		}
@@ -363,7 +363,7 @@ package TechnicalRequirementsPackage {
 	}
 
 	requirement def <'CLR-R034'> PSAHelmetVisibility {
-		doc /* The PressureSuiteAssembly shall provide a helmet with a wide, unobstructed field of view and protective visors. */
+		doc /* The PressureGarmentAssembly shall provide a helmet with a wide, unobstructed field of view and protective visors. */
 		@Rationale {
 			text = "Clear and wide visibility is essential for navigation, task performance, and hazard identification on the lunar surface.";
 		}
