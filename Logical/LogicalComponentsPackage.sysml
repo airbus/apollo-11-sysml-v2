@@ -22,7 +22,7 @@ package LogicalComponentsPackage {
 	}
 
 	part def Spacecraft :> LogicalComponent {
-		/* This system comprises the vehicles that travel to, operate at, and return from the Moon. It handles all functions related to in-space travel, life support, landing, and returning through Earth's atmosphere. */
+		doc /* This system comprises the vehicles that travel to, operate at, and return from the Moon. It handles all functions related to in-space travel, landing, and returning through Earth's atmosphere. */
 		perform action provideAttitudeControlThrust : ProvideAttitudeControlThrust;
 		perform action mechanicallyLatchModules : MechanicallyLatchModules;
 		perform action calculateCourseCorrection : CalculateCourseCorrection;
@@ -64,7 +64,7 @@ package LogicalComponentsPackage {
 
 	part def EVASystem :> LogicalComponent {
 		doc /* This system consists of the personal equipment required for an astronaut to live and work in the vacuum of space on the lunar surface. */
-		perform action provideIndividualLifesupport: ProvideIndividualLifesupport;
+		perform action provideIndividualLifeSupport: ProvideIndividualLifeSupport;
 	}
 
 	part def Crew :> LogicalComponent {

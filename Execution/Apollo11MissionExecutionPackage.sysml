@@ -58,14 +58,14 @@ package Apollo11MissionExecutionPackage {
 				}
 			}
 			snapshot atIngressComplete {
-				doc /* Crew is secured and the Command Module hatch is sealed. */
-				attribute missionTime :> ISQ::time = -3600 ['s'];
+				doc /* Crew is secured and the Command Module hatch is sealed. The time is approximate. Source: Saturn V Step-by-Step, countdown table. */
+				attribute missionTime :> ISQ::time = -7200 ['s'];
 				snapshot missionSystemAtIngressComplete :> apollo11MissionSystem {
 					part :>> spacecraft {
 						part :>> csm {
 							part :>> commandModule {
-								attribute cabinPressure :> ISQ::pressure = 34 ['kPa'];
-								attribute oxygenLevel :> ratio = 100['%'];
+								attribute cabinPressure :> ISQ::pressure = 101 ['kPa'];
+								attribute oxygenLevel :> ratio = 60['%'];
 							}
 						}
 					}
@@ -88,9 +88,9 @@ package Apollo11MissionExecutionPackage {
 						perform LaunchSystem::provideStage1Thrust :>> provideStage1Thrust;
 						perform LaunchSystem::guideAscentTrajectory :>> guideAscentTrajectory;
 					}
-					part :>> crew {
-						perform Crew::observeAscentDataFromCockpit :>> observeAscentDataFromCockpit;
-					}
+				}
+				snapshot crewAtT0 :> crew {
+					perform Crew::observeAscentDataFromCockpit :>> observeAscentDataFromCockpit;
 				}
 				snapshot groundSystemAtT0 :> context : Apollo11MissionContext {
 					part :>> launchControlCenter {
@@ -106,6 +106,19 @@ package Apollo11MissionExecutionPackage {
 					attribute altitude :> ISQ::length = 67 ['km'];
 					part :>> launchVehicle {
 						perform LaunchSystem::provideStage2Thrust :>> provideStage2Thrust;
+					}
+				}
+			}
+			snapshot atCabinPressureRelief {
+				doc /* The cabin pressure relief valve closes at about 5 psi. The time is approximate. Source: Saturn V Step-by-Step, ascent events. */
+				attribute missionTime :> ISQ::time = 300 [s];
+				snapshot missionSystemAtCabinPressureRelief :> apollo11MissionSystem {
+					part :>> spacecraft {
+						part :>> csm {
+							part :>> commandModule {
+								attribute cabinPressure :> ISQ::pressure = 34 ['kPa'];
+							}
+						}
 					}
 				}
 			}
@@ -162,12 +175,12 @@ package Apollo11MissionExecutionPackage {
 						}
 						perform Spacecraft::provideAttitudeControlThrust :>> provideAttitudeControlThrust;
 					}
-					part :>> crew {
-						perform Crew::executeTranspositionManeuver :>> executeTranspositionManeuver;
-					}
+				}
+				snapshot crewAtCSMSep :> crew {
+					perform Crew::executeTranspositionManeuver :>> executeTranspositionManeuver;
 				}
 			}
-			snapshot atCSLMDocking {
+			snapshot atCSMLMDocking {
 				doc /* The CSM has turned around and is docking with the LM. Source: Chariots for Apollo, event table (first docking). */
 				attribute missionTime :> ISQ::time = 12243.1 [s];
 				snapshot missionSystemAtDocking :> apollo11MissionSystem {
@@ -180,9 +193,9 @@ package Apollo11MissionExecutionPackage {
 						attribute status: String = "Soft docked";
 						perform Spacecraft::mechanicallyLatchModules :>> mechanicallyLatchModules;
 					}
-					part :>> crew {
-						perform Crew::connectSpacecraft :>> connectSpacecraft;
-					}
+				}
+				snapshot crewAtDocking :> crew {
+					perform Crew::connectSpacecraft :>> connectSpacecraft;
 				}
 			}
 			snapshot atExtractionComplete {
@@ -207,9 +220,9 @@ package Apollo11MissionExecutionPackage {
 						attribute status: String = "Passive thermal control (barbecue roll) initiated";
 						perform Spacecraft::provideAttitudeControlThrust :>> provideAttitudeControlThrust;
 					}
-					part :>> crew {
-						perform Crew::monitorOnboardSystems :>> monitorOnboardSystems;
-					}
+				}
+				snapshot crewAtTLC :> crew {
+					perform Crew::monitorOnboardSystems :>> monitorOnboardSystems;
 				}
 			}
 		}
@@ -255,10 +268,10 @@ package Apollo11MissionExecutionPackage {
 							attribute powerStatus: String = "Activated on internal batteries";
 						}
 					}
-					part :>> crew {
-						perform Crew::performOrbitalSystemCheckouts :>> performOrbitalSystemCheckouts;
-						perform Crew::prepareLanderForSeparation :>> prepareLanderForSeparation;
-					}
+				}
+				snapshot crewAtDescentPrep :> crew {
+					perform Crew::performOrbitalSystemCheckouts :>> performOrbitalSystemCheckouts;
+					perform Crew::prepareLanderForSeparation :>> prepareLanderForSeparation;
 				}
 			}
 			snapshot atLMUndocking {
@@ -302,10 +315,10 @@ package Apollo11MissionExecutionPackage {
 							}
 						}
 					}
-					part :>> crew {
-						perform Crew::manuallyPilotLander :>> manuallyPilotLander;
-						perform Crew::performPostLandingCheck :>> performPostLandingCheck;
-					}
+				}
+				snapshot crewAtLanding :> crew {
+					perform Crew::manuallyPilotLander :>> manuallyPilotLander;
+					perform Crew::performPostLandingCheck :>> performPostLandingCheck;
 				}
 			}
 			
@@ -319,18 +332,21 @@ package Apollo11MissionExecutionPackage {
 				doc /* State Activation: LunarSurfaceOperationsPhase begins with the first EVA. Source: Chariots for Apollo, event table (egress). */
 				attribute missionTime :> ISQ::time = 392853 [s]; 
 				snapshot missionSystemAtEVAStart :> apollo11MissionSystem {
-					part :>> spaceSuits[0] {
+					part :>> spaceSuits[2] {
 						attribute oxygenRemaining :> ISQ::duration = 6.5 ['h'];
 						attribute status: String = "Nominal";
-						perform EVASystem::provideIndividualLifesupport :>> provideIndividualLifesupport;
+						perform EVASystem::provideIndividualLifeSupport :>> provideIndividualLifeSupport;
 					}
-					part :>> crew {
-						part :>> commander {
-							perform Crew::conductSurfaceExploration :>> conductSurfaceExploration;
-							perform Crew::gatherLunarSamples :>> gatherLunarSamples;
-							perform Crew::deploySurfaceExperiments :>> deploySurfaceExperiments;
-						}
-					}
+				}
+				snapshot commanderAtEVAStart :> commander {
+					perform Crew::conductSurfaceExploration :>> conductSurfaceExploration;
+					perform Crew::gatherLunarSamples :>> gatherLunarSamples;
+					perform Crew::deploySurfaceExperiments :>> deploySurfaceExperiments;
+				}
+				snapshot lunarModulePilotAtEVAStart :> lunarModulePilot {
+					perform Crew::conductSurfaceExploration :>> conductSurfaceExploration;
+					perform Crew::gatherLunarSamples :>> gatherLunarSamples;
+					perform Crew::deploySurfaceExperiments :>> deploySurfaceExperiments;
 				}
 			}
 			
@@ -347,9 +363,9 @@ package Apollo11MissionExecutionPackage {
 							attribute cabinPressure :> ISQ::pressure = 34 ['kPa'];
 						}
 					}
-					part :>> crew {
-						perform Crew::completeExtravehicularActivity :>> completeExtravehicularActivity;
-					}
+				}
+				snapshot crewAtEVAEnd :> crew {
+					perform Crew::completeExtravehicularActivity :>> completeExtravehicularActivity;
 				}
 			}
 		}
@@ -371,10 +387,10 @@ package Apollo11MissionExecutionPackage {
 				attribute missionTime :> ISQ::time = 460980 [s];
 				snapshot missionSystemAtDocking :> apollo11MissionSystem {
 					attribute status: String = "Docked in lunar orbit, preparing for crew transfer";
-					part :>> crew {
-						perform Crew::connectSpacecraft :>> connectSpacecraft;
-						perform Crew::transferCrewAndMaterials :>> transferCrewAndMaterials;
-					}
+				}
+				snapshot crewAtDocking :> crew {
+					perform Crew::connectSpacecraft :>> connectSpacecraft;
+					perform Crew::transferCrewAndMaterials :>> transferCrewAndMaterials;
 				}
 			}
 		}

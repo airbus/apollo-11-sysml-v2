@@ -10,7 +10,6 @@ package AnalysisPackage {
 	private import MissionPackage::*;
 	private import CoSMAPackage::*;
 	private import CoSMAQuantitiesAndUnitsPackage::*;
-	private import CoSMAPackage::*;
 	private import CalculationsPackage::*;
 	private import ISQ::*;
 	private import SI::*;

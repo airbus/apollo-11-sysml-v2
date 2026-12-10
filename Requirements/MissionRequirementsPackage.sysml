@@ -86,8 +86,9 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R004'> CommunicationUptimeRequirement {
 		doc /* The Apollo 11 Mission's communication system shall maintain continuous voice and telemetry contact with ground control
-			for >= 95% of the mission duration, with no single blackout exceeding 10 minutes during lunar farside passes,
-			throughout the 8-day mission. */
+			for >= 95% of the mission duration, throughout the 8-day mission. Planned loss of signal while the spacecraft is behind the Moon
+			is not a blackout and does not count against this requirement. Outside these planned periods,
+			no single blackout shall exceed 10 minutes. */
 		@Rationale {
 			text = "Reliable communication is vital for real-time mission control, astronaut safety, and public engagement, addressing concerns of Mission Control, NASA, and the public.";
 		}
@@ -95,7 +96,7 @@ package MissionRequirementsPackage {
 		attribute actualCommunicationUptimePercentage: RatioValue; // Represents a percentage (0-100)
 		attribute minCommunicationUptimePercentage: RatioValue = 95['%'];
 
-		attribute maxSingleBlackoutDuration :> ISQ::time;
+		attribute maxSingleBlackoutDuration :> ISQ::time; // Excludes planned loss of signal behind the Moon
 		attribute allowedSingleBlackoutDuration :> ISQ::time = 10 [min];
 
 		require constraint {
@@ -138,7 +139,8 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R007'> ScientificInstrumentDeploymentRequirement {
 		doc /* The Apollo 11 Mission shall deploy a visual transmission system and at least two scientific experiment packages
-			on the lunar surface, and these packages shall transmit data to Earth for a minimum of 1 month post-landing. */
+			on the lunar surface. The seismic experiment package shall transmit data to Earth for a minimum of 1 month post-landing.
+			The laser ranging retroreflector is a passive package and transmits no data. */
 		@Rationale {
 			text = "This requirement is essential for achieving the 'deploy' goal, providing long-term scientific data from the lunar surface and enabling public engagement through visual broadcasts.";
 		}
@@ -149,7 +151,7 @@ package MissionRequirementsPackage {
 		attribute actualDeployedSciencePackages: Integer;
 		attribute minRequiredSciencePackages: Integer = 2;
 
-		attribute actualDataTransmissionDuration :> ISQ::time;
+		attribute actualDataTransmissionDuration :> ISQ::time; // Of the seismic experiment package
 		attribute minDataTransmissionDuration :> ISQ::time = 30 [d];
 
 		require constraint {
@@ -564,14 +566,19 @@ package MissionRequirementsPackage {
 
 	requirement def <'HLR-R059'> LunarElementEnvironmentalResistance {
 		doc /* All external mission elements left on the lunar surface by the Apollo 11 Mission shall be designed to withstand lunar thermal cycles
-			(approx. +/- 150°C) and lunar dust exposure for a minimum of 3 months while maintaining structural integrity. */
+			(surface temperature from -173 °C to +127 °C, as in LunarEnvironment) and lunar dust exposure for a minimum of 3 months
+			while maintaining structural integrity. */
 		@Rationale {
 			text = "Ensuring the long-term survival of deployed lunar elements in the harsh lunar environment is crucial for extended scientific data collection and mission legacy.";
 		}
 
 		attribute structuralIntegrityMaintained: Boolean;
-		attribute minResistanceDuration :> ISQ::time;
-		require constraint { structuralIntegrityMaintained } // Assuming tested duration meets minResistanceDuration
+		attribute actualResistanceDuration :> ISQ::time;
+		attribute minResistanceDuration :> ISQ::time = 90 [d]; // 3 months
+		require constraint {
+			structuralIntegrityMaintained and
+			(actualResistanceDuration >= minResistanceDuration)
+		}
 		#refinement dependency 'HLR-R059' to CapabilitiesPackage::ScientificDataAcquisitionAndSampleReturn;
 		#refinement dependency 'HLR-R059' to MissionPackage::Apollo11Mission::deploy;
 	}

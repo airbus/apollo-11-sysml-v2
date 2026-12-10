@@ -231,7 +231,7 @@ package FunctionSpecificationPackage {
 		satisfy 'flr-R099' by performLunarMission.lunarOps.land.burn;
 		satisfy 'flr-R100' by performLunarMission.returnJourney.land.guide;
 		satisfy 'flr-R103' by performLunarMission.outbound.coast.comms;
-		satisfy 'flr-R104' by performLunarMission.lunarOps.explore.provideIndividualLifesupport;
+		satisfy 'flr-R104' by performLunarMission.lunarOps.explore.provideIndividualLifeSupport;
 		satisfy 'flr-R107' by performLunarMission.lunarOps.explore.deploy;
 		satisfy 'flr-R110' by performLunarMission.outbound.loi.burn;
 		satisfy 'flr-R112' by performLunarMission.outbound.coast.monitorGround;		

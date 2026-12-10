@@ -53,10 +53,26 @@ library package CoSMAQuantitiesAndUnitsPackage {
 	attribute <kN> kilonewton : ForceUnit { :>> unitConversion: ConversionByPrefix { :>> prefix = kilo; :>> referenceUnit = N; } }
 	attribute <kPa> kilopascal : PressureUnit { :>> unitConversion: ConversionByPrefix { :>> prefix = kilo; :>> referenceUnit = Pa; } }
 	attribute <MN> meganewton : ForceUnit { :>> unitConversion: ConversionByPrefix { :>> prefix = mega; :>> referenceUnit = N; } }
-	attribute <gn> standardgravity : AccelerationUnit {:>> unitConversion: ConversionByConvention { :>> referenceUnit = 'm⋅s⁻²'; :>> conversionFactor = 9.80665; :>> isExact = false; }}
+	attribute <gn> standardgravity : AccelerationUnit {:>> unitConversion: ConversionByConvention { :>> referenceUnit = 'm⋅s⁻²'; :>> conversionFactor = 9.80665; :>> isExact = true; }}
 	attribute <fps> framespersecond : FrequencyUnit;
 	attribute <kB> kilobyte : StorageCapacityUnit { :>> unitConversion: ConversionByPrefix { :>> prefix = kilo; :>> referenceUnit = B; } }
 	attribute <yr> year : TimeUnit {:>> unitConversion: ConversionByConvention { :>> referenceUnit = 's'; :>> conversionFactor = 31536000; :>> isExact = false; }}
+	attribute <'kB/d'> 'kilobyte per day' : TransferRateUnit = kB/d;
+	attribute <'kg/d'> 'kilogram per day' : MassFlowRateUnit = kg/d;
+
+	attribute def RatioRateUnit :> DerivedUnit {
+		private attribute durationPF: QuantityPowerFactor[1] { :>> quantity = isq.T; :>> exponent = -1; }
+		attribute :>> quantityDimension { :>> quantityPowerFactors = durationPF; }
+	}
+
+	attribute def RatioRateValue :> ScalarQuantityValue {
+		doc /* Quantity of dimension time to the power minus 1 that represents the change of a ratio per unit of time */
+		attribute :>> num: Real;
+		attribute :>> mRef: RatioRateUnit[1];
+	}
+
+	attribute ratioRate: RatioRateValue[*] nonunique :> scalarQuantities;
+	attribute <'%/h'> 'per cent per hour' : RatioRateUnit = '%'/h;
 
 	attribute def CurrencyUnit :> SimpleUnit {
 		private attribute currencyPF: QuantityPowerFactor[1] { :>> quantity = Currency; :>> exponent = 1; }

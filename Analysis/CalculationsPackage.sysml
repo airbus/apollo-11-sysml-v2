@@ -15,7 +15,6 @@ package CalculationsPackage {
 	private import TechnicalComponentsPackage::*;
 	private import NumericalFunctions::*;
 	private import ControlFunctions::*;
-	private import NumericalFunctions::*;
 	private import Parts::*;	
 	
 	calc def rollupPowerGeneration  {

@@ -33,8 +33,9 @@ package MissionPackage {
 		individual part commandModulePilot : 'Michael Collins' :> crew;
 		individual part lunarModulePilot : 'Buzz Aldrin' :> crew;   
 		
-		attribute :>> plannedDuration = 195.3 [h];
+		attribute :>> plannedDuration = 195.3 [h] {
 			doc /* Known mission duration: 8 days, 3 hours, 18 minutes. */
+		}
 
 		comment cost /* All costs are estimations and more a best guess */        
 		attribute :>> researchAndDevelopmentCost = 5E9 ['$'];

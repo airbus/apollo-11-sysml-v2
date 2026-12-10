@@ -600,8 +600,8 @@ package TechnicalRequirementsPackage {
 			text = "The heat shield is critical for crew survival during re-entry by protecting against extreme temperatures, directly addressing human safety.";
 		}
 
-		attribute actualInternalTemperatureRise :> ISQ::thermodynamicTemperature;
-		attribute maxInternalTemperatureRise :> ISQ::thermodynamicTemperature = 5 ['°C'];
+		attribute actualInternalTemperatureRise :> ISQ::temperatureDifference;
+		attribute maxInternalTemperatureRise :> ISQ::temperatureDifference = 5 ['°C'];
 
 		attribute heatShieldAblationAsDesigned: Boolean;
 
@@ -674,8 +674,8 @@ package TechnicalRequirementsPackage {
 			text = "Adequate potable water is a fundamental requirement for sustaining crew health and life throughout the mission.";
 		}
 
-		attribute actualWaterProvidedPerCrewPerDay :> ISQ::mass;
-		attribute minWaterRequiredPerCrewPerDay :> ISQ::mass = 2 [kg];
+		attribute actualWaterProvidedPerCrewPerDay :> ISQ::massFlowRate;
+		attribute minWaterRequiredPerCrewPerDay :> ISQ::massFlowRate = 2 ['kg/d'];
 
 		require constraint { actualWaterProvidedPerCrewPerDay >= minWaterRequiredPerCrewPerDay }
 	}
@@ -745,8 +745,8 @@ package TechnicalRequirementsPackage {
 		attribute actualEMUInternalPressure :> ISQ::pressure;
 		attribute nominalEMUInternalPressure :> ISQ::pressure = 25.5 ['kPa'];
 
-		attribute actualPressureLossRate: RatioValue;
-		attribute maxPressureLossRate: RatioValue = 5['%'];
+		attribute actualPressureLossRate: RatioRateValue;
+		attribute maxPressureLossRate: RatioRateValue = 5['%/h'];
 
 		require constraint {
 			(actualPressureLossRate <= maxPressureLossRate)
@@ -764,8 +764,8 @@ package TechnicalRequirementsPackage {
 		attribute actualOperationalDuration :> ISQ::time;
 		attribute minOperationalDuration :> ISQ::time = 30['d'];
 
-		attribute actualDailyDataTransmission :> ISQ::storageCapacity;
-		attribute minDailyDataTransmission :> ISQ::storageCapacity = 100 ['kB'];
+		attribute actualDailyDataTransmission :> ISQ::transferRate;
+		attribute minDailyDataTransmission :> ISQ::transferRate = 100 ['kB/d'];
 
 		require constraint {
 			(actualOperationalDuration >= minOperationalDuration) and
@@ -967,10 +967,15 @@ package TechnicalRequirementsPackage {
 	}
 
 	requirement def <'CLR-R088'> CutoffDeltaVError {
-		doc /* Residual thrust from the S-IVB engine post-cutoff shall not exceed 0.05 m/s. */
+		doc /* The residual velocity change of the S-IVB stage after engine cutoff shall not exceed 0.05 m/s. */
 		@Rationale {
 			text = "Precise termination of thrust is necessary to achieve stable Earth orbit insertion.";
 		}
+
+		attribute actualCutoffDeltaV :> ISQ::speed;
+		attribute maxCutoffDeltaV :> ISQ::speed = 0.05 [m/s];
+
+		require constraint { actualCutoffDeltaV <= maxCutoffDeltaV }
 		#refinement dependency 'CLR-R088' to FunctionalRequirementsPackage::'FLR-R012';
 	}
 

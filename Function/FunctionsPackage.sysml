@@ -22,7 +22,7 @@ package FunctionsPackage {
 
 	// ===================================================================
 	//  Level 4: Leaf-Level Function Definitions
-	//  NOTE: These functions refine the abstract Operations from the MissionPhasesPackage.
+	//  NOTE: These functions refine the abstract Operations from the OperationsPackage.
 	// ===================================================================
 	
 	action def PerformPropellantLoading :> Function {
@@ -47,7 +47,7 @@ package FunctionsPackage {
 	action def ProvideStage1Thrust :> Function {
 		in launchReadyStatus: VehicleStatus;
 		out stage1BurnoutStatus: VehicleStatus;
-		doc /* Provides primary thrust from liftoff through the first two and a half minutes of flight. */
+		doc /* Provides primary thrust from liftoff through the first two minutes and 42 seconds of flight. */
 		#refinement dependency ProvideStage1Thrust to OperationsPackage::ExecuteLaunchSequence;
 	}
 	action def ProvideStage2Thrust :> Function {
@@ -66,7 +66,7 @@ package FunctionsPackage {
 		in ascentStatus: VehicleStatus;
 		out guidedStatus: VehicleStatus;
 		doc /* Autonomously executes the pre-programmed flight plan, controlling engine gimbaling and staging events. */
-		#refinement dependency GuideAscentTrajectory to OperationsPackage::MonitorAscentTrajectory;
+		#refinement dependency GuideAscentTrajectory to OperationsPackage::ExecuteLaunchSequence;
 	}
 	action def ObserveAscentDataFromCockpit :> Function {
 		in ascentStatus: VehicleStatus;
@@ -208,9 +208,9 @@ package FunctionsPackage {
 		doc /* Prepares the cabin and suits for surface exploration. */
 		#refinement dependency PrepareForExtravehicularActivity to OperationsPackage::PrepareForEVA;
 	}
-	action def ProvideIndividualLifesupport :> Function {
-		doc /* Provide life support for crew member on the lunar surface outside the lander. */
-		#refinement dependency ProvideIndividualLifesupport to OperationsPackage::PerformLunarEVA;
+	action def ProvideIndividualLifeSupport :> Function {
+		doc /* Provides life support for a crew member on the lunar surface outside the lander. */
+		#refinement dependency ProvideIndividualLifeSupport to OperationsPackage::PerformLunarEVA;
 	}
 	
 	action def ConductSurfaceExploration :> Function {
@@ -375,7 +375,7 @@ package FunctionsPackage {
 	}
 
 	action def ExecuteOutboundJourney :> Function {
-		in launchReadySystem: VehicleStatus;
+		in assembledSystem: VehicleStatus;
 		in crew: CrewStatus;
 		out vehicleInLunarOrbit: VehicleStatus;
 		out crewInLunarOrbit: CrewStatus;
@@ -560,7 +560,7 @@ package FunctionsPackage {
 		doc /* Conducts all planned extravehicular activities on the Moon. Corresponds to the LunarSurfaceOperationsPhase. */
 		action postLand: PerformPostLandingCheck;
 		action prepEva: PrepareForExtravehicularActivity;
-		action provideIndividualLifesupport: ProvideIndividualLifesupport;
+		action provideIndividualLifeSupport : ProvideIndividualLifeSupport;
 		action eva: ConductSurfaceExploration;
 		action collect: GatherLunarSamples;
 		action deploy: DeploySurfaceExperiments;
