@@ -33,12 +33,20 @@ class DependencyAnalyzer:
         "NumericalFunctions", "ScalarFunctions", "CollectionFunctions", "ControlFunctions",
         "Metaobjects", "States", "Parts", "OccurrenceFunctions",
         "ISQ", "SI", "USCustomaryUnits", "MeasurementReferences", "Quantities",
-        "ScalarValues", "Time", "ModelingMetadata", "ShapeItems"
+        "ScalarValues", "Time", "ModelingMetadata", "ShapeItems", "Views"
     ]
     
-    def __init__(self, start_file: str = "Apollo11Model.sysml", repo_path: str = "."):
+    EXCLUDED_DIRS = {"output", "node_modules"}
+    
+    def __init__(self, start_file: str = None, repo_path: str = "."):
+        """Create an analyzer.
+        
+        start_file: optional root file, relative to repo_path. When it is None,
+        the analyzer finds the root files itself: the files that no other file imports.
+        """
         self.start_file = start_file
         self.repo_path = repo_path
+        self.root_names = set()
         self.output = []
         self.mermaid_edges = []
         self.node_depths = {}
@@ -61,10 +69,32 @@ class DependencyAnalyzer:
     def find_package_file(self, package_name: str) -> str:
         """Find the file path for a given package name."""
         for file_name in [f"{package_name}.sysml", f"{package_name.replace('Package', '')}.sysml"]:
-            for root, _, files in os.walk(self.repo_path):
+            for root, _, files in self._walk():
                 if file_name in files:
                     return os.path.join(root, file_name)
         return None
+    
+    def _walk(self):
+        """Walk the repository, skip hidden folders and build output."""
+        for root, dirs, files in os.walk(self.repo_path):
+            dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in self.EXCLUDED_DIRS)
+            yield root, dirs, sorted(files)
+    
+    def find_root_files(self) -> List[str]:
+        """Find the root files: the .sysml files that no other .sysml file imports.
+        
+        A file that only belongs to an import cycle has no importer outside the cycle.
+        Such files are not roots here. analyze() adds them afterwards, so no file is lost.
+        """
+        all_files = [os.path.join(root, f) for root, _, files in self._walk()
+                     for f in files if f.endswith('.sysml')]
+        imported = set()
+        for file_path in all_files:
+            for import_name in self.get_imports(file_path):
+                package_file = self.find_package_file(import_name)
+                if package_file and os.path.abspath(package_file) != os.path.abspath(file_path):
+                    imported.add(os.path.abspath(package_file))
+        return [f for f in all_files if os.path.abspath(f) not in imported]
     
     def _clean_name(self, file_name: str) -> str:
         """Remove .sysml extension from file name."""
@@ -126,14 +156,13 @@ class DependencyAnalyzer:
             self.import_chain.pop()
     
     def count_package_references(self) -> Dict[str, int]:
-        """Count how many times each package is referenced, excluding root file."""
+        """Count how many times each package is referenced, excluding the root files."""
         counts = {}
-        start_name = self._clean_name(self.start_file)
         
         for line in self.output:
             package = re.sub(r'\s+:[a-z_]+:', '', line.strip('- ')).strip()
-            # Skip if empty, is the root file, or is the cleaned root file name
-            if package and package != self.start_file and self._clean_name(package) != start_name:
+            # Skip if empty or if it is a root file (a root file has no reference)
+            if package and self._clean_name(package) not in self.root_names:
                 counts[package] = counts.get(package, 0) + 1
         
         return counts
@@ -226,13 +255,33 @@ class DependencyAnalyzer:
     
     def analyze(self) -> None:
         """Run the complete dependency analysis."""
-        start_path = os.path.join(self.repo_path, self.start_file)
-        if not os.path.isfile(start_path):
-            print(f"Error: {self.start_file} not found in {self.repo_path}", file=sys.stderr)
-            sys.exit(1)
+        if self.start_file:
+            start_path = os.path.join(self.repo_path, self.start_file)
+            if not os.path.isfile(start_path):
+                print(f"Error: {self.start_file} not found in {self.repo_path}", file=sys.stderr)
+                sys.exit(1)
+            roots = [start_path]
+            title = self.start_file
+        else:
+            roots = self.find_root_files()
+            title = "the Apollo 11 model"
+            if not roots:
+                print(f"Error: no .sysml file found in {self.repo_path}", file=sys.stderr)
+                sys.exit(1)
         
-        print(f"# Dependency Tree for {self.start_file}\n")
-        self.build_dependency_tree(start_path)
+        print(f"# Dependency Tree for {title}\n")
+        for root_file in roots:
+            self.root_names.add(self._clean_name(os.path.basename(root_file)))
+            self.build_dependency_tree(root_file)
+        
+        if not self.start_file:
+            # Files that only belong to an import cycle have no root. Add them as roots.
+            for root, _, files in self._walk():
+                for f in files:
+                    file_path = os.path.join(root, f)
+                    if f.endswith('.sysml') and file_path not in self.visited:
+                        self.root_names.add(self._clean_name(f))
+                        self.build_dependency_tree(file_path)
         print()
         
         core_pkgs, util_pkgs = self.categorize_packages()
@@ -262,7 +311,7 @@ class DependencyAnalyzer:
         
         # Replace placeholders
         content = template
-        content = content.replace("{{START_FILE}}", self.start_file)
+        content = content.replace("{{START_FILE}}", title)
         content = content.replace("{{PROJECT_NAME}}", self.PROJECT_NAME)
         content = content.replace("{{FOUNDATION_NAME}}", self.FOUNDATION_NAME)
         content = content.replace("{{UTILITIES_LEGEND}}", utilities_legend)
@@ -290,10 +339,10 @@ def main():
     parser = argparse.ArgumentParser(
         description="Analyzes SysML V2 dependencies for the Apollo 11 model.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Examples:\n  python analyze_dependencies.py\n  python analyze_dependencies.py --start-file Apollo11Model.sysml --repo-path ."
+        epilog="Examples:\n  python analyze_dependencies.py\n  python analyze_dependencies.py --start-file Technical/SystemPackage.sysml --repo-path ."
     )
     
-    parser.add_argument('--start-file', default='Apollo11Model.sysml', help='Root SysML file to analyze (default: Apollo11Model.sysml)')
+    parser.add_argument('--start-file', default=None, help='Root SysML file to analyze, relative to the repository path (default: none, the script finds the root files itself)')
     parser.add_argument('--repo-path', default='.', help='Repository path containing SysML files (default: current directory)')
     
     args = parser.parse_args()
