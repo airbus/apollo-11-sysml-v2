@@ -151,8 +151,8 @@ package FunctionSpecificationPackage {
 		satisfy 'flr-R022' by performLunarMission.outbound.tli.executeTransposition;
 		satisfy 'flr-R023' by performLunarMission.outbound.tli.reconfigure;
 		satisfy 'flr-R024' by performLunarMission.outbound.loi.burn;
+		satisfy 'flr-R024' by performLunarMission.returnJourney.tei.burn;
 		satisfy 'flr-R025' by performLunarMission.outbound.tli.provideAttitudeControlAndThrust;
-		satisfy 'flr-R026' by performLunarMission.outbound.coast.trackAndRelay;
 		satisfy 'flr-R027' by performLunarMission.outbound.coast.calculate;
 		satisfy 'flr-R028' by performLunarMission.outbound.coast.calculate;
 		satisfy 'flr-R029' by performLunarMission.outbound.coast.correct;
@@ -219,25 +219,18 @@ package FunctionSpecificationPackage {
 		satisfy 'flr-R090' by performLunarMission.returnJourney.recover.secure;
 		satisfy 'flr-R091' by performLunarMission.outbound.coast.trackAndRelay;
 		satisfy 'flr-R092' by performLunarMission.lunarOps.land.pilot;
-		satisfy 'flr-R093' by performLunarMission.outbound.prep.load;
-		satisfy 'flr-R094' by performLunarMission.outbound.prep.board;
 		satisfy 'flr-R095' by performLunarMission.outbound.coast.correct;
 		satisfy 'flr-R096' by performLunarMission.outbound.tli.provideAttitudeControlAndThrust;
 		satisfy 'flr-R097' by performLunarMission.lunarOps.land.monitor;
 		satisfy 'flr-R098' by performLunarMission.outbound.launch.provideThrust1;
+		satisfy 'flr-R098' by performLunarMission.outbound.launch.provideThrust2;
+		satisfy 'flr-R098' by performLunarMission.outbound.launch.provideThrust3;
 		satisfy 'flr-R099' by performLunarMission.lunarOps.land.burn;
 		satisfy 'flr-R100' by performLunarMission.returnJourney.land.guide;
-		satisfy 'flr-R101' by performLunarMission.lunarOps.land.burn;
-		satisfy 'flr-R102' by performLunarMission.outbound.coast.monitorOnboard;
 		satisfy 'flr-R103' by performLunarMission.outbound.coast.comms;
-		satisfy 'flr-R104' by performLunarMission.lunarOps.explore.eva;
-		satisfy 'flr-R105' by performLunarMission.outbound.launch.guide;
-		satisfy 'flr-R106' by performLunarMission.outbound.coast.monitorOnboard;
+		satisfy 'flr-R104' by performLunarMission.lunarOps.explore.provideIndividualLifesupport;
 		satisfy 'flr-R107' by performLunarMission.lunarOps.explore.deploy;
-		satisfy 'flr-R108' by performLunarMission.outbound.coast.monitorOnboard;
-		satisfy 'flr-R109' by performLunarMission.lunarOps.explore.eva;
 		satisfy 'flr-R110' by performLunarMission.outbound.loi.burn;
-		satisfy 'flr-R111' by performLunarMission.outbound.coast.rest;
-		satisfy 'flr-R112' by performLunarMission.returnJourney.recover.retrieve;		
+		satisfy 'flr-R112' by performLunarMission.outbound.coast.monitorGround;		
 	}
 }

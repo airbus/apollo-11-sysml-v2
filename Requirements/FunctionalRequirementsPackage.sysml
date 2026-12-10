@@ -67,7 +67,7 @@ package FunctionalRequirementsPackage {
 		@Rationale {
 			 text = "Reliable and timely initiation of ascent thrust is critical for leaving the launch pad and beginning the flight profile as planned.";
 		}
-		#refinement dependency 'FLR-R007' to MissionRequirementsPackage::'HLR-R062';
+		#refinement dependency 'FLR-R007' to MissionRequirementsPackage::'HLR-R003';
 	}
 
 	requirement def <'FLR-R008'> Stage1ThrustMagnitudeRequirement {
@@ -75,7 +75,7 @@ package FunctionalRequirementsPackage {
 		@Rationale {
 			 text = "A thrust-to-weight ratio greater than one is the fundamental condition required to overcome gravity and lift the vehicle off the launch pad.";
 		}
-		#refinement dependency 'FLR-R008' to MissionRequirementsPackage::'HLR-R062';
+		#refinement dependency 'FLR-R008' to MissionRequirementsPackage::'HLR-R003';
 	}
 
 	requirement def <'FLR-R009'> Stage2ThrustInitiationRequirement {
@@ -83,7 +83,7 @@ package FunctionalRequirementsPackage {
 		@Rationale {
 			 text = "Continuous acceleration is required to achieve the velocity needed to reach the upper atmosphere.";
 		}
-		#refinement dependency 'FLR-R009' to MissionRequirementsPackage::'HLR-R062';
+		#refinement dependency 'FLR-R009' to MissionRequirementsPackage::'HLR-R003';
 	}
 
 	requirement def <'FLR-R010'> Stage2PropulsionRequirement {
@@ -91,7 +91,7 @@ package FunctionalRequirementsPackage {
 		@Rationale {
 			 text = "The second stage is optimized to provide efficient thrust in near-vacuum conditions.";
 		}
-		#refinement dependency 'FLR-R010' to MissionRequirementsPackage::'HLR-R062';
+		#refinement dependency 'FLR-R010' to MissionRequirementsPackage::'HLR-R003';
 	}
 
 	requirement def <'FLR-R011'> OrbitInsertionThrustInitiationRequirement {
@@ -355,7 +355,7 @@ package FunctionalRequirementsPackage {
 		@Rationale {
 			 text = "The lander must be switched from a stowed, dormant state to a fully operational one.";
 		}
-		#refinement dependency 'FLR-R043' to MissionRequirementsPackage::'HLR-R049';
+		#refinement dependency 'FLR-R043' to MissionRequirementsPackage::'HLR-R002';
 	}
 
 	requirement def <'FLR-R044'> ModuleDisengagementRequirement {
@@ -667,7 +667,7 @@ package FunctionalRequirementsPackage {
 		@Rationale {
 			 text = "The final velocity must be low enough to ensure the integrity of the vehicle and the safety of the crew upon impact.";
 		}
-		#refinement dependency FinalVelocityRequirement to MissionRequirementsPackage::'HLR-R002';
+		#refinement dependency FinalVelocityRequirement to MissionRequirementsPackage::'HLR-R001';
 	}
 	
 	requirement def <'FLR-R083'> WaterLandingRequirement {
@@ -741,7 +741,7 @@ package FunctionalRequirementsPackage {
 			text = "Accurate and frequent navigation updates are essential for maintaining the correct trajectory to the Moon, ensuring efficiency and safety during the long Trans-Lunar Coast phase.";
 		}
 
-		#refinement dependency 'HLR-R011' to CapabilitiesPackage::AutonomousAndAssistedNavigationGuidanceAndControl;
+		#refinement dependency 'FLR-R091' to MissionRequirementsPackage::'HLR-R011';
 	}	
 
 	requirement def <'FLR-R092'> ManualPilotingLogic {
@@ -810,7 +810,7 @@ package FunctionalRequirementsPackage {
         @Rationale {
             text = "Functional logic for ascent. The specific force magnitude value belongs in the technical layer.";
         }
-        #refinement dependency LaunchVehicleAscentThrust to MissionRequirementsPackage::'HLR-R062';
+        #refinement dependency LaunchVehicleAscentThrust to MissionRequirementsPackage::'HLR-R003';
     }
 
     requirement def <'FLR-R099'> DescentRateModulation {
@@ -855,7 +855,7 @@ package FunctionalRequirementsPackage {
         @Rationale {
             text = "Functional description of data link quality. Integrity metrics belong in technical specifications.";
         }
-        #refinement dependency TelemetryStreamIntegrity to MissionRequirementsPackage::'HLR-R063';
+        #refinement dependency TelemetryStreamIntegrity to MissionRequirementsPackage::'HLR-R004';
     }
 
     requirement def <'FLR-R104'> EMUPressureMaintenance {
@@ -864,7 +864,7 @@ package FunctionalRequirementsPackage {
         @Rationale {
             text = "Functional requirement for suit logic. The specific pressure setpoint belongs in the technical level.";
         }
-        #refinement dependency EMUPressureMaintenance to MissionRequirementsPackage::'HLR-R064';
+        #refinement dependency EMUPressureMaintenance to MissionRequirementsPackage::'HLR-R033';
     }
 
     requirement def <'FLR-R105'> SoftwareMissionProficiency {

@@ -33,7 +33,8 @@ package FunctionsPackage {
 	}
 	
 	action def PerformCrewIngress :> Function {
-		out isCrewAboard: Boolean;
+		in crew: CrewStatus;
+		out boardedCrew: CrewStatus;
 		doc /* Transfers the flight crew into the vehicle and secures them for launch. */
 		#refinement dependency PerformCrewIngress to OperationsPackage::TransferCrewToVehicle;
 	}
@@ -323,6 +324,7 @@ package FunctionsPackage {
 	}
 	action def ExecuteQuarantine :> Function {
 		in crew: CrewStatus;
+		out securedCrew: CrewStatus;
 		doc /* Implements biological isolation protocols for the crew. */
 		#refinement dependency ExecuteQuarantine to OperationsPackage::InitiateQuarantineProcedures;
 	}
@@ -358,6 +360,7 @@ package FunctionsPackage {
 		in launchReadySystem: VehicleStatus;
 		in crew: CrewStatus;
 		out vehicleInLunarOrbit: VehicleStatus;
+		out crewInLunarOrbit: CrewStatus;
 		doc /* To execute all operations required to travel from a pre-launch state on Earth to achieving a stable orbit around the Moon. */
 		action prep: PrepareForLaunch;
 		action launch: LaunchToOrbit;
@@ -374,7 +377,9 @@ package FunctionsPackage {
 
 	action def ConductLunarOperations :> Function {
 		in vehicleInLunarOrbit: VehicleStatus;
+		in crew: CrewStatus;
 		out returnReadyVehicle: VehicleStatus;
+		out returnReadyCrew: CrewStatus;
 		out samples: LunarSamples;
 		out science: ScientificData;
 		doc /* To perform all operations in the lunar environment, including landing, exploration, and returning to the main vehicle in lunar orbit. */
@@ -392,6 +397,7 @@ package FunctionsPackage {
 
 	action def ExecuteReturnJourney :> Function {
 		in returnReadyVehicle: VehicleStatus;
+		in crew: CrewStatus;
 		in samples: LunarSamples;
 		out recoveredCrew: CrewStatus;
 		out recoveredSamples: LunarSamples;
@@ -462,7 +468,9 @@ package FunctionsPackage {
 	
 	action def TraverseToMoon :> Function {
 		in vehicleOnTranslunarTrajectory: VehicleStatus;
+		in crew: CrewStatus;
 		out vehicleInLunarSphere: VehicleStatus;
+		out crewInLunarSphere: CrewStatus;
 		doc /* Navigates the vehicle across cislunar space. Corresponds to the TransLunarCoastPhase. */
 		action calculate: CalculateCourseCorrection;
 		action correct: ExecuteCourseCorrectionBurn;
@@ -597,7 +605,9 @@ package FunctionsPackage {
 
 	action def ReenterAndLand :> Function {
 		in reentryReadyVehicle: VehicleStatus;
+		in crew: CrewStatus;
 		out landedVehicle: VehicleStatus;
+		out landedCrew: CrewStatus;
 		doc /* Manages atmospheric entry and executes a safe landing. Corresponds to the ReentryLandingPhase. */
 		action separate: SeparateReturnCapsule;
 		action guide: GuideAtmosphericEntry;
