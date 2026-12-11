@@ -48,6 +48,7 @@ package AstronautsPackage {
 	individual part def 'James Lovell' :> Astronaut {
 		doc /* James "Jim" Lovell is one of only three men to have flown to the Moon twice. He flew on Apollo 8, the first mission to orbit the Moon, and was the Commander of the ill-fated Apollo 13 mission, which he and his crew safely returned to Earth after a major in-flight emergency. */
 		attribute dateOfBirth: Iso8601DateTime = new Iso8601DateTime("1928-03-25");
+		attribute dateOfDeath: Iso8601DateTime = new Iso8601DateTime("2025-08-07");
 	}
 	individual part def 'William Anders' :> Astronaut {
 		doc /* William "Bill" Anders was the Lunar Module Pilot on Apollo 8. He is famous for taking the iconic "Earthrise" photograph, showing the Earth rising above the lunar horizon. */
