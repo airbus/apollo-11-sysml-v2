@@ -25,6 +25,7 @@ All notable changes to this project are in this file. The newest version is firs
 ### Changed
 
 - Removed unused private imports (#14).
+- GitHub Action: updated the sysml-toolkit from v0.10.2 to v0.13.1 (#17).
 - README: the citation now shows the published article (Systems Engineering, volume 29, issue 6, pages 1171-1189, DOI 10.1002/sys.70074).
 - `CITATION.cff`: updated to the published article, with the correct repository URL.
 - README: corrected the SysML v2 terminology and typos so that it matches the model (#18, #20, #21).
