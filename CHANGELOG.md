@@ -2,16 +2,19 @@
 
 All notable changes to this project are in this file. The newest version is first.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-11
 
 ### Added
 
+- `analysis def MissionReliabilityAnalysis`. `Apollo11LifecycleReliabilityAnalysis` now specializes it, in the same way as `Apollo11MissionCostAnalysis` specializes `MissionCostAnalysis` (#19).
+- GitHub Action that validates the model with the sysml-toolkit (#13, #16).
+- Package license metadata (`MPL-2.0`) and the license text in `LICENSES/`.
+- Usages of the OMG standard libraries that the model imports: Systems, Quantities and Units, Metadata, and Geometry (SysML), and Semantic, Data Type, and Function (KerML). The URLs pin the `20250201` release.
 - Abort, launch escape jettison and program alarm response: 3 operations, 3 functions and the functional requirements FLR-R113 to FLR-R115.
 - Mission reliability check: the Lunar Module duty time comes from the timeline, and the analysis compares the result with the reliability requirement.
 - `specificImpulseSeaLevel` for the F-1 engine.
 - New CoSMA units and quantities: gravitational parameter, ratio rate (`'%/h'`), `'kB/d'`, `'kg/d'`, and the function `exp`.
-- Source comments next to values that come from NASA SP-4029, the Apollo 11 Mission Report and other documents. Values without a source are marked as postulated placeholders.
-
+- Source notes (as `doc` comments) next to values that come from NASA SP-4029, the Apollo 11 Mission Report and other documents. Values without a source are marked as postulated placeholders.
 - `TechnicalBehaviorPackage`: state machines from launch to the extraction of the docked spacecraft from the S-IVB, with the TLI burn, the transposition and the docking.
 - Interface flows and the attributes `telemetryLatency` and `voltageDrop` on `GuidanceInterface` and `CSMInterface`. CLR-R039 and CLR-R040 have a constraint. The Apollo 11 individuals have call sign, launch date and pad.
 - Technical parts for engine and stage data, spacecraft sub-parts, avionics, the ground segment, EMU and surface equipment, and stage batteries.
@@ -21,6 +24,10 @@ All notable changes to this project are in this file. The newest version is firs
 
 ### Changed
 
+- Removed unused private imports (#14).
+- README: the citation now shows the published article (Systems Engineering, volume 29, issue 6, pages 1171-1189, DOI 10.1002/sys.70074).
+- `CITATION.cff`: updated to the published article, with the correct repository URL.
+- README: corrected the SysML v2 terminology and typos so that it matches the model (#18, #20, #21).
 - The logical component `Spacecraft` is split into four: Command and Service Module, Lunar Module, guidance and control, and environment and power. `Mission.goals` is optional (0..\*).
 - The delta-v budget analysis has one calculation per burn with the real mass above the burning stage. It adds the first S-IVB burn and gives LOI and TEI separate margins.
 - The ascent requirement is the orbital velocity minus the Earth rotation gain plus the ascent losses (9221 m/s). The S-IC uses the mean of its sea-level and vacuum specific impulse. The ascent margin is about -9 m/s and the constraint of the analysis is false.
@@ -36,37 +43,7 @@ All notable changes to this project are in this file. The newest version is firs
 - Five duplicate functional requirements (FLR-R095, R096, R097, R099, R100) are removed. Their links point to the earlier requirements.
 - 23 technical requirements are linked in the specification, and about 30 `satisfy` links point to sub-parts.
 - Renamed: `PlanetaryProtection` (capability) to `PlanetaryProtectionPractice`, `SLALMDeployment` to `SLAPanelJettisonLMRelease`, `PressureSuiteAssembly` to `PressureGarmentAssembly`, `requiredCapabilites` to `requiredCapabilities`, `ProvideIndividualLifesupport` to `ProvideIndividualLifeSupport`, `atCSLMDocking` to `atCSMLMDocking`.
-
-### Fixed
-
-- `ln` had two inputs, `mu` had the type force, and the Euler number was not the number e. `lm` was not declared and resolved to the SI unit lumen.
-- About 35 false `satisfy` links in the specifications were re-pointed, widened or removed. Duplicate links were removed.
-- The `CrewStatus` flow in the function layer.
-- Wrong refinement links of 9 functional requirements, and `GuideAscentTrajectory` now refines `ExecuteLaunchSequence`.
-- Text damage, typos and wrong unit exactness for standard gravity.
-
-### Known issues
-
-- The model has 6 functional requirements without a `satisfy` link.
-- 16 mission requirements have no functional requirement.
-- Most `actual...` attributes of the technical requirements are not bound, and the toolkit does not evaluate constraints.
-- The delta-v for the landing and the approach speed at the Moon are postulated.
-
-## [1.0.0] - 2026-12-09
-
-### Added
-
-- `analysis def MissionReliabilityAnalysis`. `Apollo11LifecycleReliabilityAnalysis` now specializes it, in the same way as `Apollo11MissionCostAnalysis` specializes `MissionCostAnalysis` (#19).
-- GitHub Action that validates the model with the sysml-toolkit (#13, #16).
-- Package license metadata (`MPL-2.0`) and the license text in `LICENSES/`.
-- Usages of the OMG standard libraries that the model imports: Systems, Quantities and Units, Metadata, and Geometry (SysML), and Semantic, Data Type, and Function (KerML). The URLs pin the `20250201` release.
-
-### Changed
-
-- Removed unused private imports (#14).
-- README: the citation now shows the published article (Systems Engineering, volume 29, issue 6, pages 1171-1189, DOI 10.1002/sys.70074).
-- `CITATION.cff`: updated to the published article, with the correct repository URL.
-- README: corrected the SysML v2 terminology and typos so that it matches the model (#18, #20, #21).
+- The root file `Apollo11Model.sysml` is removed. Every file is a top-level package, and the tools read all files as one model.
 
 ### Fixed
 
@@ -74,6 +51,12 @@ All notable changes to this project are in this file. The newest version is firs
 - `PropelledSpacecraft::specificImpulse` no longer subsets itself (#8).
 - Shadowing of `performCrewIngress` by `launchControlCenter` in `Apollo11MissionExecutionPackage` (#9).
 - Wrong subsetting in an occurrence (#10).
+- `ln` had two inputs, `mu` had the type force, and the Euler number was not the number e. `lm` was not declared and resolved to the SI unit lumen.
+- About 35 false `satisfy` links in the specifications were re-pointed, widened or removed. Duplicate links were removed.
+- The `CrewStatus` flow in the function layer.
+- Wrong refinement links of 9 functional requirements, and `GuideAscentTrajectory` now refines `ExecuteLaunchSequence`.
+- Text damage, typos and wrong unit exactness for standard gravity.
+- Dates of death of the Apollo astronauts: James Lovell is added, and the dates of Wally Schirra (2007-05-02) and Ronald Evans (1990-04-06) follow the NASA biographies.
 
 ## [0.0.1] - 2026-02-19
 
