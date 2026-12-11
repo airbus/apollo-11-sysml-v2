@@ -28,7 +28,7 @@ package AstronautsPackage {
 	individual part def 'Wally Schirra' :> Astronaut {
 		doc /* Walter "Wally" Schirra was the only astronaut to fly in all three of America's first human spaceflight programs: Mercury, Gemini, and Apollo. He commanded Apollo 7, the first crewed flight of the Apollo program. */
 		attribute dateOfBirth: Iso8601DateTime = new Iso8601DateTime("1923-03-12");
-		attribute dateOfDeath: Iso8601DateTime = new Iso8601DateTime("2007-05-03");
+		attribute dateOfDeath: Iso8601DateTime = new Iso8601DateTime("2007-05-02");
 	}
 	individual part def 'Walt Cunningham' :> Astronaut {
 		doc /* Walter Cunningham was a physicist and the Lunar Module Pilot on Apollo 7. This mission was a critical 11-day Earth-orbital test of the Apollo Command/Service Module, proving its space-worthiness. */
@@ -158,7 +158,7 @@ package AstronautsPackage {
 	individual part def 'Ronald Evans' :> Astronaut {
 		doc /* Ronald Evans was the Command Module Pilot for Apollo 17. During the return flight from the Moon, he performed an EVA to retrieve film cassettes from the Service Module, which was the last deep-space EVA of the Apollo program. */
 		attribute dateOfBirth: Iso8601DateTime = new Iso8601DateTime("1933-11-10");
-		attribute dateOfDeath: Iso8601DateTime = new Iso8601DateTime("1990-04-07");
+		attribute dateOfDeath: Iso8601DateTime = new Iso8601DateTime("1990-04-06");
 	}
 	individual part def 'Harrison Schmitt' :> Astronaut {
 		doc /* Harrison "Jack" Schmitt was the Lunar Module Pilot for Apollo 17. As a professional geologist, he was the only scientist to walk on the Moon and the twelfth person to do so. */
