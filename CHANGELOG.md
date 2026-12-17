@@ -2,7 +2,7 @@
 
 All notable changes to this project are in this file. The newest version is first.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-17
 
 ### Added
 

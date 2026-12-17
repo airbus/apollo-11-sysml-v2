@@ -8,8 +8,8 @@ authors:
   given-names: "Gerrit"
   orcid: "https://orcid.org/0000-0002-4617-5469"
 title: "Apollo 11 SysML v2 Model"
-version: 1.0.0
-date-released: 2026-12-09
+version: 1.1.0
+date-released: 2026-12-17
 license: MPL-2.0
 repository-code: "https://github.com/airbus/apollo-11-sysml-v2"
 url: "https://github.com/airbus/apollo-11-sysml-v2"
