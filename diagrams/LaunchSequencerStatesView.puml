@@ -8,7 +8,7 @@ skinparam rectangle {
  backgroundColor<<block>> LightGreen
 }
 
-rec def "LaunchSequencerStates" as E1  <<(T,blue) state  def>> {
+rec usage "launchSequencer" as E1  << exhibit state>> {
 rec usage "IgnitionSequence" as E3  <<(T,blue) state>> {
 desc "IgnitionSequence" as E3  : **entry** sendIgnite
 }

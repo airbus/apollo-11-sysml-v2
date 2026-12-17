@@ -794,8 +794,8 @@ package TechnicalRequirementsPackage {
 			text = "Extremely high reliability for critical systems is foundational to ensuring mission success and astronaut safety, given the inherent risks and remote operating environment.";
 		}
 
-		attribute actualSystemReliability: Real;
-		attribute minRequiredReliability: Real = 0.999;
+		attribute actualSystemReliability: RatioValue;
+		attribute minRequiredReliability: RatioValue = 99.9 ['%'];
 
 		require constraint { actualSystemReliability >= minRequiredReliability }
 	}
@@ -1222,5 +1222,31 @@ package TechnicalRequirementsPackage {
 			text = "Precise angle manages heating and prevents atmospheric skipping.";
 		}
 		#refinement dependency 'CLR-R117' to FunctionalRequirementsPackage::'FLR-R079';
-	}	
+	}
+
+	requirement def <'CLR-R118'> FlightSoftwareMemoryFit {
+		doc /* The flight software of each Apollo 11 guidance computer shall fit in the fixed memory of that computer. */
+		@Rationale {
+			text = "The computer has a fixed number of words of fixed memory. A program that is larger than this memory cannot run on the computer.";
+		}
+		#refinement dependency 'CLR-R118' to FunctionalRequirementsPackage::'FLR-R105';
+		subject computer : TechnicalComponentsPackage::ApolloGuidanceComputer;
+		require constraint { computer.flightSoftware.fixedMemoryWordsUsed <= computer.fixedMemoryWords }
+	}
+
+	requirement def <'CLR-R119'> ExecutiveOverloadAlarm {
+		doc /* When the executive of the flight software has no free job area (alarms 1201 and 1202), the flight software shall raise a program alarm and shall continue the jobs of high priority. */
+		@Rationale {
+			text = "The alarms 1201 and 1202 occurred during the powered descent. The crew and flight control had to know the cause. The guidance had to continue the important jobs, so that the landing could continue.";
+		}
+		#refinement dependency 'CLR-R119' to FunctionalRequirementsPackage::'FLR-R115';
+	}
+
+	requirement def <'CLR-R120'> RestartProtection {
+		doc /* After a restart, the flight software shall resume the interrupted programs from their last restart point. */
+		@Rationale {
+			text = "A restart must not lose the work of the guidance programs. The programs resume from a restart point and not from the start.";
+		}
+		#refinement dependency 'CLR-R120' to FunctionalRequirementsPackage::'FLR-R115';
+	}
 }

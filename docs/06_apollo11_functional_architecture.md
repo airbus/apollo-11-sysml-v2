@@ -3,14 +3,14 @@
 
 ## 1. Introduction
 
-This document defines the functional decomposition of the Apollo 11 mission and the allocation of functions to logical components. Functions form the bridge between the mission's operational requirements and the logical system architecture.
+This document defines the functional decomposition of the Apollo 11 mission and the allocation of functions to logical components. Functions link the operational requirements of the mission to the logical system architecture.
 
 *Note: This document is automatically generated from the SysML v2 Apollo 11 model baseline.*
 
 
 ## 2. Mission Function Tree
 
-The mission function tree decomposes the top-level mission action `PerformLunarMission` into the full hierarchy of system functions.
+The mission function tree decomposes the top-level mission action `PerformLunarMission` into the hierarchy of system functions.
 
 
 ### <a id="func_PerformPropellantLoading"></a>PerformPropellantLoading

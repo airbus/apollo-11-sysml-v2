@@ -32,7 +32,7 @@ package Apollo11MissionExecutionPackage {
 		attribute instrumentsDeployed : ScalarValues::Boolean;
 	}
 
-	individual part apollo11MissionIndividual : Apollo11MissionIndividual {
+	individual part apollo11MissionIndividual[1] : Apollo11MissionIndividual {
 		doc /* A timeline representing the key events of the actual Apollo 11 mission from July 16, 1969, to July 24, 1969. */
 
 		timeslice crewIngress {

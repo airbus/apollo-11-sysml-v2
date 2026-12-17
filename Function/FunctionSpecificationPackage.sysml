@@ -235,6 +235,7 @@ package FunctionSpecificationPackage {
 		satisfy 'flr-R091' by performLunarMission.outbound.coast.trackAndRelay;
 		satisfy 'flr-R092' by performLunarMission.lunarOps.land.pilot;
 		satisfy 'flr-R101' by performLunarMission.lunarOps.land.touchDown;
+		satisfy 'flr-R105' by performLunarMission.lunarOps.land.pilot;
 		satisfy 'flr-R098' by performLunarMission.outbound.launch.provideThrust1;
 		satisfy 'flr-R098' by performLunarMission.outbound.launch.provideThrust2;
 		satisfy 'flr-R098' by performLunarMission.outbound.launch.provideThrust3;

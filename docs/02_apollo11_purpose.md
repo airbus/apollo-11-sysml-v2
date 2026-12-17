@@ -3,14 +3,14 @@
 
 ## 1. Introduction
 
-This document defines the overarching purpose of the Apollo 11 mission, the stakeholders it served, their fundamental needs, the mission goals, and the system capabilities derived to satisfy those needs.
+This document states the purpose of the Apollo 11 mission. It lists the stakeholders, their needs, the mission goals and the system capabilities that satisfy the needs.
 
 *Note: This document is automatically generated from the SysML v2 Apollo 11 model baseline.*
 
 
 ## 2. Mission Goals
 
-The Apollo 11 mission was defined by the following formal goals:
+The Apollo 11 mission had these formal goals:
 
 * <a id="goToMoon"></a>**goToMoon:** Perform a crewed lunar landing and return to Earth.
 * <a id="flag"></a>**flag:** Put a USA flag on the moon.
@@ -21,7 +21,7 @@ The Apollo 11 mission was defined by the following formal goals:
 
 ## 3. Stakeholder Profiles
 
-The following stakeholders had a direct or indirect interest in the Apollo 11 mission. Concerns are captured directly from the model.
+These stakeholders had a direct or indirect interest in the Apollo 11 mission. The concerns come from the model.
 
 
 #### <a id="NASA"></a>NASA
@@ -37,12 +37,12 @@ The following stakeholders had a direct or indirect interest in the Apollo 11 mi
 
 **Stakeholder Needs:**
 
-* **[SHN-N001](#MissionSuccess)** — The mission shall succeed in all its technical and operational objectives.
-* **[SHN-N002](#AstronautSafety)** — The mission shall ensure the safety and survival of the astronauts throughout all phases.
-* **[SHN-N003](#ProgrammaticFunding)** — The mission's execution and public profile shall be managed to maintain continued public and political support and funding.
-* **[SHN-N004](#InternationalPrestige)** — The mission shall demonstrate technological superiority and achieve its primary objectives before any competing nation.
-* **[SHN-N005](#ScientificReturn)** — The mission shall yield significant scientific data, primarily through the return of lunar samples.
-* **[SHN-N006](#PlanetaryProtection)** — The mission shall prevent the contamination of Earth's biosphere by potential extraterrestrial life forms.
+* **[SHN-N001](#MissionSuccess)**: The mission shall succeed in all its technical and operational objectives.
+* **[SHN-N002](#AstronautSafety)**: The mission shall ensure the safety and survival of the astronauts throughout all phases.
+* **[SHN-N003](#ProgrammaticFunding)**: The mission's execution and public profile shall be managed to maintain continued public and political support and funding.
+* **[SHN-N004](#InternationalPrestige)**: The mission shall demonstrate technological superiority and achieve its primary objectives before any competing nation.
+* **[SHN-N005](#ScientificReturn)**: The mission shall yield significant scientific data, primarily through the return of lunar samples.
+* **[SHN-N006](#PlanetaryProtection)**: The mission shall prevent the contamination of Earth's biosphere by potential extraterrestrial life forms.
 
 
 #### <a id="Apollo11Crew"></a>Apollo11Crew
@@ -59,11 +59,11 @@ This stakeholder stands for the three crew members. They are the individuals com
 
 **Stakeholder Needs:**
 
-* **[SHN-N007](#CrewSurvival)** — The mission systems and procedures shall ensure the crew can survive all mission phases. N007 is the crew view of the same concern. Both needs keep their own refining capabilities.
-* **[SHN-N008](#ProceduralSuccess)** — The mission shall provide the tools, training, and systems necessary for the successful execution of all assigned procedures.
-* **[SHN-N009](#PerformanceUnderPressure)** — The mission environment and crew selection shall enable the management of extreme stress and pressure to ensure peak performance.
-* **[SHN-N010](#TrainingFidelity)** — The mission training program shall adequately prepare the crew for all nominal and contingency scenarios.
-* **[SHN-N011](#EnvironmentalHazardProtection)** — The mission systems shall protect the crew from the known and unknown hazards of the lunar environment.
+* **[SHN-N007](#CrewSurvival)**: The mission systems and procedures shall ensure the crew can survive all mission phases. N007 is the crew view of the same concern. Both needs keep their own refining capabilities.
+* **[SHN-N008](#ProceduralSuccess)**: The mission shall provide the tools, training, and systems necessary for the successful execution of all assigned procedures.
+* **[SHN-N009](#PerformanceUnderPressure)**: The mission environment and crew selection shall enable the management of extreme stress and pressure to ensure peak performance.
+* **[SHN-N010](#TrainingFidelity)**: The mission training program shall adequately prepare the crew for all nominal and contingency scenarios.
+* **[SHN-N011](#EnvironmentalHazardProtection)**: The mission systems shall protect the crew from the known and unknown hazards of the lunar environment.
 
 
 #### <a id="MissionControlTeam"></a>MissionControlTeam
@@ -77,10 +77,10 @@ This stakeholder stands for the three crew members. They are the individuals com
 
 **Stakeholder Needs:**
 
-* **[SHN-N012](#RealtimeProblemSolving)** — The mission systems shall provide the necessary data and communication links to enable real-time problem solving from the ground.
-* **[SHN-N013](#DataAccuracy)** — The mission shall provide accurate and reliable telemetry to support critical ground-based decision making.
-* **[SHN-N014](#ContinuousSupport)** — The mission shall enable continuous communication to provide uninterrupted support to the flight crew.
-* **[SHN-N015](#OperationalCoordination)** — The mission shall be executed with a high degree of coordination between all flight and ground control teams.
+* **[SHN-N012](#RealtimeProblemSolving)**: The mission systems shall provide the necessary data and communication links to enable real-time problem solving from the ground.
+* **[SHN-N013](#DataAccuracy)**: The mission shall provide accurate and reliable telemetry to support critical ground-based decision making.
+* **[SHN-N014](#ContinuousSupport)**: The mission shall enable continuous communication to provide uninterrupted support to the flight crew.
+* **[SHN-N015](#OperationalCoordination)**: The mission shall be executed with a high degree of coordination between all flight and ground control teams.
 
 
 #### <a id="Grumman"></a>Grumman
@@ -93,9 +93,9 @@ This stakeholder stands for the three crew members. They are the individuals com
 
 **Stakeholder Needs:**
 
-* **[SHN-N016](#LunarModulePerformance)** — The Lunar Module vehicle shall perform all its functions successfully, including landing, life support, and ascent.
-* **[SHN-N017](#ProgrammaticAdherence)** — The development and delivery of the Lunar Module shall adhere to the programmatic schedule and budget.
-* **[SHN-N018](#ReputationalSuccess)** — The success of the Lunar Module shall enhance the company's reputation as a leading aerospace contractor.
+* **[SHN-N016](#LunarModulePerformance)**: The Lunar Module vehicle shall perform all its functions successfully, including landing, life support, and ascent.
+* **[SHN-N017](#ProgrammaticAdherence)**: The development and delivery of the Lunar Module shall adhere to the programmatic schedule and budget.
+* **[SHN-N018](#ReputationalSuccess)**: The success of the Lunar Module shall enhance the company's reputation as a leading aerospace contractor.
 
 
 #### <a id="USGovernment"></a>USGovernment
@@ -109,10 +109,10 @@ This stakeholder stands for the three crew members. They are the individuals com
 
 **Stakeholder Needs:**
 
-* **[SHN-N019](#NationalPrestige)** — The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. N019 is the government view of the same concern. Both needs keep their own refining capabilities.
-* **[SHN-N020](#PublicConfidence)** — The mission shall be conducted successfully and safely to bolster public confidence and morale.
-* **[SHN-N021](#InvestmentJustification)** — The mission shall produce sufficient scientific and symbolic returns to justify the significant national financial investment.
-* **[SHN-N022](#NationalSecurityDemonstration)** — The mission shall demonstrate advanced technological capabilities relevant to national security.
+* **[SHN-N019](#NationalPrestige)**: The mission shall achieve its goal of a crewed lunar landing to demonstrate national technological supremacy. N019 is the government view of the same concern. Both needs keep their own refining capabilities.
+* **[SHN-N020](#PublicConfidence)**: The mission shall be conducted successfully and safely to bolster public confidence and morale.
+* **[SHN-N021](#InvestmentJustification)**: The mission shall produce sufficient scientific and symbolic returns to justify the significant national financial investment.
+* **[SHN-N022](#NationalSecurityDemonstration)**: The mission shall demonstrate advanced technological capabilities relevant to national security.
 
 
 #### <a id="SovietUnion"></a>SovietUnion
@@ -185,7 +185,7 @@ This stakeholder stands for the three crew members. They are the individuals com
 
 ## 4. Stakeholder Needs
 
-The following stakeholder needs were formally captured to drive the mission's capability and requirement derivation. Each need is owned by the stakeholder whose interest it represents.
+The model records these stakeholder needs. They drive the derivation of the capabilities and requirements of the mission. Each need belongs to the stakeholder whose interest it represents.
 
 | ID | Name | Description | Rationale |
 |----|------|-------------|-----------|
@@ -215,7 +215,7 @@ The following stakeholder needs were formally captured to drive the mission's ca
 
 ## 5. System Capabilities
 
-The following system capabilities were defined to address the stakeholder needs. Each capability is derived from one or more stakeholder needs and contributes to achieving the mission goals.
+These system capabilities address the stakeholder needs. Each capability derives from one or more stakeholder needs and helps to reach the mission goals.
 
 | Name | Description | Derived from Stakeholder Needs |
 |------|-------------|-------------------------------|

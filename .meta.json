@@ -27,7 +27,12 @@
     "TechnicalComponentsPackage": "Technical/TechnicalComponentsPackage.sysml",
     "TechnicalIndividualsPackage": "Technical/TechnicalIndividualsPackage.sysml",
     "TechnicalPortsPackage": "Technical/TechnicalPortsPackage.sysml",
-    "TechnicalBehaviorPackage": "Technical/TechnicalBehaviorPackage.sysml"
+    "TechnicalBehaviorPackage": "Technical/TechnicalBehaviorPackage.sysml",
+    "TechnicalSoftwarePackage": "Technical/TechnicalSoftwarePackage.sysml",
+    "SoftwareBehaviorPackage": "Technical/SoftwareBehaviorPackage.sysml",
+    "MissionVerificationPackage": "Purpose/MissionVerificationPackage.sysml",
+    "FunctionVerificationPackage": "Function/FunctionVerificationPackage.sysml",
+    "SystemVerificationPackage": "Technical/SystemVerificationPackage.sysml"
   },
   "created": "2026-02-19T11:38:35.778910900Z",
   "metamodel": "https://www.omg.org/spec/SysML/20250201",
@@ -141,6 +146,26 @@
       "algorithm": "NONE"
     },
     "Technical/TechnicalBehaviorPackage.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "Technical/TechnicalSoftwarePackage.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "Technical/SoftwareBehaviorPackage.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "Purpose/MissionVerificationPackage.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "Function/FunctionVerificationPackage.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "Technical/SystemVerificationPackage.sysml": {
       "value": "",
       "algorithm": "NONE"
     }

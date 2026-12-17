@@ -3,19 +3,19 @@
 
 ## 1. Introduction
 
-This document defines the mission context (external entities the Apollo 11 mission interacted with), the chronological mission phases, and the mission operations executed within each phase.
+This document defines the mission context (the external entities that interacted with the Apollo 11 mission), the mission phases in time order and the mission operations of each phase.
 
 *Note: This document is automatically generated from the SysML v2 Apollo 11 model baseline.*
 
 
 ## 2. Mission Definition
 
-Apollo 11 was the fifth human spaceflight of NASA's Apollo program and the first crewed lunar landing mission. It launched on 16 July 1969 and achieved lunar landing at Tranquility Base on 20 July 1969. Neil Armstrong and Buzz Aldrin spent approximately 21 hours on the lunar surface, collecting 21.5 kg of samples and deploying the Early Apollo Scientific Experiments Package. The Command Module splashed down on 24 July 1969, completing an 8-day mission.
+Apollo 11 was the fifth human spaceflight of NASA's Apollo program and the first crewed lunar landing mission. It launched on 16 July 1969 and landed at Tranquility Base on 20 July 1969. Neil Armstrong and Buzz Aldrin spent approximately 21 hours on the lunar surface. They collected 21.5 kg of samples and deployed the Early Apollo Scientific Experiments Package. The Command Module splashed down on 24 July 1969 and completed an 8-day mission.
 
 
-## 3. Mission Context — External Entities
+## 3. Mission Context: External Entities
 
-The Apollo 11 mission operated within the following external context:
+The Apollo 11 mission had this external context:
 
 * <a id="EarthEnvironment"></a>**EarthEnvironment:** The starting and ending physical environment for the mission.
 * <a id="CislunarSpaceEnvironment"></a>**CislunarSpaceEnvironment:** The physical environment between Earth and the Moon.
@@ -44,12 +44,12 @@ The Apollo 11 mission operated within the following external context:
 
 ## 4. Mission Crew
 
-The Apollo 11 crew comprised Neil Armstrong (Commander), Michael Collins (Command Module Pilot), and Buzz Aldrin (Lunar Module Pilot). Full crew biographies are documented in [01_apollo11_program.md](./01_apollo11_program.md).
+The Apollo 11 crew was Neil Armstrong (Commander), Michael Collins (Command Module Pilot) and Buzz Aldrin (Lunar Module Pilot). The full crew biographies are in [01_apollo11_program.md](./01_apollo11_program.md).
 
 
 ## 5. Mission Phases
 
-The Apollo 11 mission was structured as a sequential state machine of 13 phases:
+The model describes the Apollo 11 mission as a sequential state machine of 13 phases:
 
 ![Apollo 11 Mission State Machine](../diagrams/Apollo11MissionPhasesView.svg)
 
@@ -72,7 +72,7 @@ The Apollo 11 mission was structured as a sequential state machine of 13 phases:
 
 ## 6. Mission Operations
 
-The following operations define the mission activities executed during the phases above. Each operation is allocated to a system function and contributes to satisfying one or more mission requirements.
+These operations define the mission activities of the phases above. The model allocates each operation to a system function. Each operation helps to satisfy one or more mission requirements.
 
 | Operation | Description | Implemented by Functions |
 |-----------|-------------|--------------------------|

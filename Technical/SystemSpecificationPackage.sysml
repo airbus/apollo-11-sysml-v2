@@ -119,6 +119,9 @@ package SystemSpecificationPackage {
 		requirement 'clr-R115' : LmAscentDeltaVMinimum;
 		requirement 'clr-R116' : RendezvousOrbitTarget;
 		requirement 'clr-R117' : ReentryFlightPathAngle;			
+		requirement 'clr-R118' : FlightSoftwareMemoryFit;
+		requirement 'clr-R119' : ExecutiveOverloadAlarm;
+		requirement 'clr-R120' : RestartProtection;
 		requirement 'clr-R055' : SICThrustMagnitude;
 		requirement 'clr-R059' : PrimaryStructureLoadLimit;
 		requirement 'clr-R061' : PyrotechnicInitiationReliability;
@@ -195,7 +198,9 @@ package SystemSpecificationPackage {
 		satisfy 'clr-R091' by apollo11MissionSystem.launchVehicle.stage3.auxiliaryPropulsionModule2;
 		
 		satisfy 'clr-R052' by apollo11MissionSystem.spacecraft.csm.commandModule;
-		satisfy 'clr-R071' by apollo11MissionSystem.launchVehicle.instrumentUnit;
+		satisfy 'clr-R071' by apollo11MissionSystem.spacecraft.lm.guidanceComputer.flightSoftware;
+		satisfy 'clr-R071' by apollo11MissionSystem.spacecraft.csm.commandModule.guidanceComputer.flightSoftware;
+		satisfy 'clr-R071' by apollo11MissionSystem.launchVehicle.instrumentUnit.lvdc.flightProgram;
 		satisfy 'clr-R082' by apollo11MissionSystem.launchVehicle.instrumentUnit;
 		satisfy 'clr-R085' by apollo11MissionSystem.launchVehicle.instrumentUnit;
 		satisfy 'clr-R090' by apollo11MissionSystem.launchVehicle.instrumentUnit;
@@ -236,6 +241,11 @@ package SystemSpecificationPackage {
 		satisfy 'clr-R109' by apollo11MissionSystem.spacecraft.lm.lunarModuleAscentStage;
 		satisfy 'clr-R115' by apollo11MissionSystem.spacecraft.lm.lunarModuleAscentStage;
 		satisfy 'clr-R116' by apollo11MissionSystem.spacecraft.lm.lunarModuleAscentStage.rendezvousRadar;
+		satisfy 'clr-R118' by apollo11MissionSystem.spacecraft.lm.guidanceComputer;
+		satisfy 'clr-R118' by apollo11MissionSystem.spacecraft.csm.commandModule.guidanceComputer;
+		satisfy 'clr-R119' by apollo11MissionSystem.spacecraft.lm.guidanceComputer.flightSoftware.executive;
+		satisfy 'clr-R119' by apollo11MissionSystem.spacecraft.lm.guidanceComputer.flightSoftware.alarmHandler;
+		satisfy 'clr-R120' by apollo11MissionSystem.spacecraft.lm.guidanceComputer.flightSoftware.restartControl;
 
 		satisfy 'clr-R068' by apollo11MissionSystem.spaceSuits.psa;
 		satisfy 'clr-R113' by apollo11MissionSystem.spaceSuits.plss;

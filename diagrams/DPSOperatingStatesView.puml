@@ -8,7 +8,7 @@ skinparam rectangle {
  backgroundColor<<block>> LightGreen
 }
 
-rec def "DPSOperatingStates" as E1  <<(T,blue) state  def>> {
+rec usage "descentEngine" as E1  << exhibit state>> {
 rec usage "Off" as E3  <<(T,blue) state>> {
 }
 

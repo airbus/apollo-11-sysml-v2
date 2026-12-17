@@ -40,7 +40,6 @@ package AnalysisPackage {
 		in initialLaunchMass :> ISQ::mass;
 		in propellantMassPerStage :> ISQ::mass[*];
 		in jettisonedComponentMass :> ISQ::mass[*];
-		out massAfterBurn :> ISQ::mass = calculateMassBudgetStep(initialLaunchMass, NumericalFunctions::sum(propellantMassPerStage), NumericalFunctions::sum(jettisonedComponentMass));
 
 		in referenceMassAtFirstStageIgnition :> ISQ::mass;
 		in referenceMassAtFirstStageCutoff :> ISQ::mass;
@@ -50,6 +49,7 @@ package AnalysisPackage {
 		in modelMassAtSecondStageIgnition :> ISQ::mass;
 		in massTolerance : RatioValue = 5 ['%'];
 
+		out massAfterBurn :> ISQ::mass = calculateMassBudgetStep(initialLaunchMass, NumericalFunctions::sum(propellantMassPerStage), NumericalFunctions::sum(jettisonedComponentMass));
 		out deviationAtFirstStageIgnition : RatioValue = CalculateRelativeDeviation(modelMassAtFirstStageIgnition, referenceMassAtFirstStageIgnition);
 		out deviationAtFirstStageCutoff : RatioValue = CalculateRelativeDeviation(modelMassAtFirstStageCutoff, referenceMassAtFirstStageCutoff);
 		out deviationAtSecondStageIgnition : RatioValue = CalculateRelativeDeviation(modelMassAtSecondStageIgnition, referenceMassAtSecondStageIgnition);
@@ -230,7 +230,7 @@ package AnalysisPackage {
 		loiStack = (cm, lm);
 		teiStack = (cm);
 		lmDescentStack = (lmas);
-		noPayload = ();
+		noPayload : HardwareComponent[0..*] = ();
 		
 		attribute sivbFirstBurnPropellant :> ISQ::mass = (57252 + 11900) * 0.45359237 ['kg'];
 		attribute sivbTliPropellant :> ISQ::mass = sivb.propellantMass - sivbFirstBurnPropellant;

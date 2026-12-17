@@ -2,6 +2,23 @@
 
 All notable changes to this project are in this file. The newest version is first.
 
+## [Unreleased]
+
+### Added
+
+- Verification cases: one for each of the 298 requirement usages (mission, functional and technical). 28 cases have expected values and a verdict. The four verification definitions are in `CoSMAPackage`.
+- Flight software on the technical layer: `Luminary099` and `Comanche055` run on the guidance computers. The LVDC has a flight program, and its documentation marks all of it as assumptions. State machines for the lunar descent programs and the program alarms 1201 and 1202.
+- Ports and interfaces for the guidance computers (DSKY and inertial measurement unit) and for the LVDC stage control.
+- Requirements CLR-R118 to CLR-R120 for the flight software, with verification cases.
+- Views for the new software packages. New generated document `docs/12_apollo11_verification.md`. README sections on the software, the verification cases and the generated documents.
+
+### Changed
+
+- The state machines of `TechnicalBehaviorPackage` are inline `exhibit state` usages.
+- Typing and unit fixes: `RatioValue` for the reliability attributes, a reference unit for the `'%'` unit, and dates with a time part in `AstronautsPackage`.
+- The minimum thrust of the descent engine is 4.39 kN (10 percent of the maximum thrust), as CLR-R057 asks.
+- `apollo11MissionIndividual` has the multiplicity `[1]`.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

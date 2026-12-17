@@ -13,6 +13,7 @@ library package CoSMAPackage {
 	private import SI::*;
 	private import MeasurementReferences::*;
 	private import CoSMAQuantitiesAndUnitsPackage::*;
+	private import VerificationCases::*;
 	
     part def MassedComponent {
         part subcomponents : MassedComponent [*] default null;
@@ -81,6 +82,30 @@ library package CoSMAPackage {
 	requirement def Goal;
 
 	item def Concern;
+
+	abstract verification def CoSMAVerification :> VerificationCase {
+		doc /* Base definition of the verification cases of the model. A case verifies requirements with one method of the standard library (VerificationMethodKind). A case that has expected values gives them as attributes and returns a verdict with PassIf. A case without a body is a placeholder: it names the requirement and the method only. */
+	}
+
+	verification def InspectionVerification :> CoSMAVerification {
+		doc /* The requirement is verified by inspection: a visual check of the design, the drawings or the documents. No operation of the hardware is made. */
+		metadata VerificationMethod { kind = VerificationMethodKind::inspect; }
+	}
+
+	verification def AnalysisVerification :> CoSMAVerification {
+		doc /* The requirement is verified by analysis: a calculation, a model run or a comparison with similar hardware. No hardware test is made. */
+		metadata VerificationMethod { kind = VerificationMethodKind::analyze; }
+	}
+
+	verification def DemonstrationVerification :> CoSMAVerification {
+		doc /* The requirement is verified by demonstration: the item is operated, and the result is observed without a measurement. */
+		metadata VerificationMethod { kind = VerificationMethodKind::demo; }
+	}
+
+	verification def TestVerification :> CoSMAVerification {
+		doc /* The requirement is verified by test: a measurement of the hardware or the software under controlled conditions. */
+		metadata VerificationMethod { kind = VerificationMethodKind::test; }
+	}
 
 	enum def StakeholderInfluenceKind {
 		enum direct;

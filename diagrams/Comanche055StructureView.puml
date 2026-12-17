@@ -1,0 +1,99 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec def "Comanche055" as E1  <<(T,blue) part  def>> {
+comp usage "programName  " as E3  <<(T,blue) attribute>> {
+##//values//##
+}
+comp usage "revision  " as E4  <<(T,blue) attribute>> {
+##//doc//##
+Source: the README of the Apollo 11 source code repository and the notation on the hardcopy in the file headers ("Assemble revision 055 of AGC program Comanche by NASA 2021113<U+002D>051").
+--
+##//values//##
+}
+comp usage "assemblyDate  " as E5  <<(T,blue) attribute>> {
+##//doc//##
+Source: the README of the Apollo 11 source code repository and the notation on the hardcopy in the file headers (10:28 APR. 1, 1969). The date is the date of the assembly of the program, not the date of the flight.
+--
+##//values//##
+}
+comp usage "sourceFileCount  " as E6  <<(T,blue) attribute>> {
+##//doc//##
+Source: the directory Comanche055 of the Apollo 11 source code repository. It has 85 files with the extension .agc, MAIN.agc included.
+--
+##//values//##
+}
+comp usage "sourceLineCount  " as E7  <<(T,blue) attribute>> {
+##//doc//##
+Source: the 85 files of the directory Comanche055 of the Apollo 11 source code repository. The count is the number of lines of these files, with comment lines and blank lines.
+--
+##//values//##
+}
+comp usage "fixedMemoryWordsUsed  " as E8  <<(T,blue) attribute>> {
+##//doc//##
+Source: the octal listing Comanche055<U+002F>Comanche055.binsource of the Virtual AGC project. The count is the number of words with an octal value (five octal digits) in the 36 banks of the listing. The listing has 36864 words (36 banks of 1024 words). It marks 266 words with @ (unused words). The count does not include these 266 words: 36598 + 266 <U+003D> 36864.
+--
+##//values//##
+}
+rec usage "executive: AGCExecutive" as E9 {
+comp usage "sourceLineCount  " as E10  <<(T,blue) attribute>> {
+##//doc//##
+Source: Comanche055<U+002F>EXECUTIVE.agc, counted with comment lines and blank lines.
+--
+##//values//##
+}
+}
+rec usage "waitlist: AGCWaitlist" as E11 {
+comp usage "sourceLineCount  " as E12  <<(T,blue) attribute>> {
+##//doc//##
+Source: Comanche055<U+002F>WAITLIST.agc, counted with comment lines and blank lines.
+--
+##//values//##
+}
+}
+rec usage "interpreter: AGCInterpreter" as E13 {
+comp usage "sourceLineCount  " as E14  <<(T,blue) attribute>> {
+##//doc//##
+Source: Comanche055<U+002F>INTERPRETER.agc, counted with comment lines and blank lines.
+--
+##//values//##
+}
+}
+rec usage "restartControl: AGCRestartControl" as E15 {
+comp usage "sourceLineCount  " as E16  <<(T,blue) attribute>> {
+##//doc//##
+Source: Comanche055<U+002F>FRESH<U+005F>START<U+005F>AND<U+005F>RESTART.agc, counted with comment lines and blank lines.
+--
+##//values//##
+}
+}
+rec usage "alarmHandler: AGCAlarmHandler" as E17 {
+comp usage "sourceLineCount  " as E18  <<(T,blue) attribute>> {
+##//doc//##
+Source: Comanche055<U+002F>ALARM<U+005F>AND<U+005F>ABORT.agc, counted with comment lines and blank lines.
+--
+##//values//##
+}
+}
+rec usage "displayInterface: AGCDisplayInterface" as E19 {
+comp usage "sourceLineCount  " as E20  <<(T,blue) attribute>> {
+##//doc//##
+Source: Comanche055<U+002F>PINBALL<U+005F>GAME<U+005F>BUTTONS<U+005F>AND<U+005F>LIGHTS.agc, counted with comment lines and blank lines.
+--
+##//values//##
+}
+}
+}
+note as E2
+The flight software of the Command Module: Colossus 2A, also named Comanche 055. It runs on the AGC of the Command Module (the CMC).
+Source: the README of the Apollo 11 source code repository and the file headers of the directory Comanche055 ("Part of the source code for Colossus 2A, AKA Comanche 055").
+end note 
+E2 .. E1 
+@enduml

@@ -13,6 +13,7 @@ package TechnicalComponentsPackage {
 	private import SI::*;
 	private import LogicalComponentsPackage::*;
 	private import TechnicalPortsPackage::*;
+	private import TechnicalSoftwarePackage::*;
 
 	abstract part def PropelledSpacecraft :> FuelledComponent {
 		attribute maxThrust :> ISQ::force;
@@ -116,7 +117,7 @@ package TechnicalComponentsPackage {
 		port payloadInterfacePort : PayloadInterfacePort;
 
 		part lvdc : LVDC {
-			doc /* Source: SBS lines 164-166. */
+			doc /* Source: SBS lines 164-166. The computer runs the flight program (the part flightProgram of LVDC). */
 		}
 		part unifiedSBand : UnifiedSBandSystem {
 			doc /* Source: A10 lines 1546-1547 and A12 lines 12484-12491. */
@@ -124,6 +125,16 @@ package TechnicalComponentsPackage {
 		part emergencyDetectionSystem : EmergencyDetectionSystem;
 		part batteries : StageBattery[3] {
 			doc /* Three batteries of about 165 lb each, 28 V, 350 Ah. Source: A10 lines 3866-3876. SBS (about line 1069) gives four batteries for the unit. The weight is inside the dry mass. */
+		}
+
+		binding lvdcToStage1Control bind lvdc.stage1ControlPort = stage1ControlPort {
+			doc /* The path from the computer to the S-IC: the computer, then the port of the unit, then the stage. The interface iuToStage1 of the launch vehicle connects the port of the unit to the stage. Source: SBS lines 164-166. */
+		}
+		binding lvdcToStage2Control bind lvdc.stage2ControlPort = stage2ControlPort {
+			doc /* The path from the computer to the S-II. See lvdcToStage1Control. */
+		}
+		binding lvdcToStage3Control bind lvdc.stage3ControlPort = stage3ControlPort {
+			doc /* The path from the computer to the S-IVB. See lvdcToStage1Control. */
 		}
 	}
 
@@ -212,10 +223,21 @@ package TechnicalComponentsPackage {
 		}
 		part dockingProbe : DockingProbe;
 		part guidanceComputer : ApolloGuidanceComputer {
-			doc /* The Command Module Computer (CMC). Source: SBS lines 4075-4087 and 4218-4222. */
+			doc /* The Command Module Computer (CMC). It runs Comanche 055 (Colossus 2A). Source: SBS lines 4075-4087 and 4218-4222. */
+			part :>> flightSoftware : Comanche055;
 		}
 		part dsky : DSKY[2] {
 			doc /* One on the main control panel and one in the lower equipment bay. Source: SBS lines 4260-4263. */
+		}
+		part imu : InertialMeasurementUnit {
+			doc /* The inertial measurement unit of the Command Module. Source: SBS lines 4371-4397. */
+		}
+
+		interface cmcToDsky : DSKYInterface connect guidanceComputer.dskyPort to dsky.computerPort {
+			doc /* The connection of the Command Module Computer to the two DSKY units. Source: SBS lines 4099-4100 and 4260-4263. */
+		}
+		interface cmcToImu : IMUInterface connect guidanceComputer.imuPort to imu.computerPort {
+			doc /* The connection of the Command Module Computer to the inertial measurement unit. Source: SBS lines 4371-4397. */
 		}
 		part sextant : OpticalSextant {
 			doc /* Source: SBS lines 3048-3050. */
@@ -291,10 +313,21 @@ package TechnicalComponentsPackage {
 		part lunarModuleDescentStage : LunarModuleDescentStage;
 		part lunarModuleAscentStage : LunarModuleAscentStage;
 		part guidanceComputer : ApolloGuidanceComputer {
-			doc /* The LM Guidance Computer (LGC). Source: SBS lines 4075-4087 and 4538-4541. The source does not name the stage that carries it. */
+			doc /* The LM Guidance Computer (LGC). It runs Luminary 099 (Luminary 1A). Source: SBS lines 4075-4087 and 4538-4541. The source does not name the stage that carries it. */
+			part :>> flightSoftware : Luminary099;
 		}
 		part dsky : DSKY {
 			doc /* One unit in the Lunar Module. Source: SBS lines 4263-4264. */
+		}
+		part imu : InertialMeasurementUnit {
+			doc /* The inertial measurement unit of the Lunar Module. It is identical to the unit of the Command Module. Source: SBS lines 4371-4397. */
+		}
+
+		interface lgcToDsky : DSKYInterface connect guidanceComputer.dskyPort to dsky.computerPort {
+			doc /* The connection of the LM Guidance Computer to the DSKY. Source: SBS lines 4099-4100 and 4263-4264. */
+		}
+		interface lgcToImu : IMUInterface connect guidanceComputer.imuPort to imu.computerPort {
+			doc /* The connection of the LM Guidance Computer to the inertial measurement unit. Source: SBS lines 4371-4397. */
 		}
 
 		attribute :>> mass = lunarModuleDescentStage.mass + lunarModuleAscentStage.mass;
@@ -322,8 +355,8 @@ package TechnicalComponentsPackage {
 			attribute :>> thrustVacuum = 43.9 ['kN'] {
 				doc /* Maximum thrust. Source: CH lines 7828-7829 (43 900 newtons, 9870 pounds). */
 			}
-			attribute thrustMinimum :> ISQ::force = 4.7 ['kN'] {
-				doc /* Minimum thrust for delicate maneuvers. Source: CH lines 7829-7830 (4700 newtons, 1050 pounds). */
+			attribute thrustMinimum :> ISQ::force = 4.39 ['kN'] {
+				doc /* Minimum thrust for delicate maneuvers. The value is 10 percent of the maximum thrust, as requirement CLR-R057 asks. The source (CH lines 7829-7830) gives 4700 newtons (1050 pounds), which is 10.7 percent. The model value is rounded down to the limit of the requirement. */
 			}
 		}
 		part landingGear : LandingGearAssembly[4] {
@@ -695,10 +728,16 @@ package TechnicalComponentsPackage {
 	}
 
 
-	part def ApolloGuidanceComputer :> SoftwareComponent, GuidanceNavigationAndControlSystem {
-		doc /* The Apollo Guidance Computer (AGC). Every lunar landing mission had two: one in the Command Module (the CMC) and one in the Lunar Module (the LGC). The two computers used essentially the same hardware and different software. Source: SBS lines 4075-4087 and 4218-4222. The model sets no mass value. The source gives about 70 pounds, and this mass is inside the module mass. */
+	part def ApolloGuidanceComputer :> HardwareComponent, GuidanceNavigationAndControlSystem {
+		doc /* The Apollo Guidance Computer (AGC). Every lunar landing mission had two: one in the Command Module (the CMC) and one in the Lunar Module (the LGC). The two computers used essentially the same hardware and different software. Source: SBS lines 4075-4087 and 4218-4222. The model sets no mass value. The source gives about 70 pounds, and this mass is part of the module mass. The computer is the hardware. The flight software runs on it (the part flightSoftware). */
 		attribute wordLength : ScalarValues::Integer = 15 {
 			doc /* Bits per word. Source: SBS line 4096. */
+		}
+		port dskyPort : DSKYPort {
+			doc /* The connection to the display and keyboard unit (DSKY). Source: SBS lines 4099-4100. */
+		}
+		port imuPort : IMUPort {
+			doc /* The connection to the inertial measurement unit (IMU). Source: SBS lines 4371-4397. */
 		}
 		attribute erasableMemoryWords : ScalarValues::Integer = 2048 {
 			doc /* The source gives 2K words (SBS line 4095). The value uses K = 1024. */
@@ -706,10 +745,25 @@ package TechnicalComponentsPackage {
 		attribute fixedMemoryWords : ScalarValues::Integer = 36864 {
 			doc /* The source gives 36K words (SBS line 4095). The value uses K = 1024. */
 		}
+		part flightSoftware : AGCFlightSoftware[1] {
+			doc /* The flight software that runs on this computer. The usage of the computer in the Command Module redefines it as Comanche 055. The usage in the Lunar Module redefines it as Luminary 099. */
+		}
 	}
 
 	part def DSKY :> HardwareComponent {
 		doc /* The display and keyboard unit that gives the crew an interface to the guidance computer. The Command Module has two units: one on the main control panel and one in the lower equipment bay, next to the sextant. The Lunar Module has one unit. Source: SBS lines 4260-4264. */
+
+		port computerPort : ~DSKYPort {
+			doc /* The connection to the guidance computer. */
+		}
+	}
+
+	part def InertialMeasurementUnit :> HardwareComponent {
+		doc /* The inertial measurement unit (IMU) is a stable platform with gyroscopes and accelerometers. It finds changes of the attitude and of the motion of the vehicle and sends them to the guidance computer. The Command Module and the Lunar Module each have an identical unit. The instrument unit of the Saturn V has a similar unit, which the model does not include. Source: SBS lines 4371-4397. */
+
+		port computerPort : ~IMUPort {
+			doc /* The connection to the guidance computer. */
+		}
 	}
 
 	part def OpticalSextant :> HardwareComponent {
@@ -737,7 +791,20 @@ package TechnicalComponentsPackage {
 	}
 
 	part def LVDC :> HardwareComponent {
-		doc /* The Launch Vehicle Digital Computer, in the instrument unit. It controls the Saturn V during the whole flight, from just before liftoff. The model does not describe the flight program. Source: SBS lines 164-166 and A10 lines 1224-1230. */
+		doc /* The Launch Vehicle Digital Computer, in the instrument unit. It controls the Saturn V during the whole flight, from just before liftoff. The computer is the hardware. The flight program runs on it (the part flightProgram). Source: SBS lines 164-166 and A10 lines 1224-1230. */
+
+		port stage1ControlPort : ControlPort {
+			doc /* The control port for the S-IC. The computer controls the stages through the ports of the instrument unit. The part lvdc of SaturnVInstrumentUnit binds this port to the port stage1ControlPort of the unit. Source: SBS lines 164-166 (the LVDC controls the Saturn V throughout its flight). */
+		}
+		port stage2ControlPort : ControlPort {
+			doc /* The control port for the S-II. See stage1ControlPort. */
+		}
+		port stage3ControlPort : ControlPort {
+			doc /* The control port for the S-IVB. See stage1ControlPort. */
+		}
+		part flightProgram : LVDCFlightProgram[1] {
+			doc /* Assumption: only documents describe the flight program of the LVDC, because its source code is lost. See LVDCFlightProgram in TechnicalSoftwarePackage. */
+		}
 	}
 
 

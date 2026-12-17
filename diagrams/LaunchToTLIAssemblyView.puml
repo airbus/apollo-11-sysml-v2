@@ -12,10 +12,10 @@ skinparam rectangle {
 
 rec def "LaunchToTLIAssembly" as E1  <<(T,blue) part  def>> {
 rec usage "instrumentUnit: InstrumentUnitBehavior" as E3 {
-portout "^towerJettisonPort: ControlPort  " as E5  <<(T,blue) port>> 
-portout "^stage2ControlPort: ControlPort  " as E6  <<(T,blue) port>> 
-portout "^stage1ControlPort: ControlPort  " as E7  <<(T,blue) port>> 
-portout "^stage3ControlPort: ControlPort  " as E8  <<(T,blue) port>> 
+portout "^stage3ControlPort: ControlPort  " as E4  <<(T,blue) port>> 
+portout "^stage1ControlPort: ControlPort  " as E5  <<(T,blue) port>> 
+portout "^towerJettisonPort: ControlPort  " as E7  <<(T,blue) port>> 
+portout "^stage2ControlPort: ControlPort  " as E8  <<(T,blue) port>> 
 portout "^spacecraftControlPort: ControlPort  " as E10  <<(T,blue) port>> 
 }
 rec usage "stage1: SICStageBehavior" as E11 {
@@ -39,7 +39,7 @@ rec usage "descentStage: DescentStageBehavior" as E23 {
 note as E2
 The assembly of the launch sequence: the launch vehicle stages, the instrument unit, the launch escape system and the Command and Service Module, with the control connections of SaturnV. It is not part of the system model and has no mass.
 end note 
-note as E4
+note as E6
 A shortcut for the crew. The crew starts the tower jettison. The model has no crew behavior, so the sequencer sends the command to the launch escape system.
 end note 
 note as E9
@@ -55,14 +55,14 @@ note as E24
 Rides to TLI in the spacecraft adapter. Its machine stays in Off.
 end note 
 E2 .. E1 
-E4 .. E5 
+E6 .. E7 
 E9 .. E10 
 E12 .. E13 
 E21 .. E20 
 E24 .. E23 
-E7 -[thickness=3]- E13 
-E6 -[thickness=3]- E15 
-E8 -[thickness=3]- E17 
-E5 -[thickness=3]- E19 
+E5 -[thickness=3]- E13 
+E8 -[thickness=3]- E15 
+E4 -[thickness=3]- E17 
+E7 -[thickness=3]- E19 
 E10 -[thickness=3]- E22 
 @enduml

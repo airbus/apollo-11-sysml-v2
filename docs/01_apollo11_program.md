@@ -3,7 +3,7 @@
 
 ## 1. Introduction
 
-This document places the Apollo 11 mission in the context of the broader Apollo Program and documents the crew, mission costs, and the other missions within the program.
+This document puts the Apollo 11 mission in the context of the Apollo Program. It lists the crew, the mission costs and the other missions of the program.
 
 *Note: This document is automatically generated from the SysML v2 Apollo 11 model baseline.*
 
@@ -54,7 +54,7 @@ The Apollo program, also known as Project Apollo, was the United States human sp
 
 ## 4. Mission Costs
 
-The Apollo 11 mission costs are broken down as follows (1969 USD):
+The table shows the Apollo 11 mission costs in 1969 USD:
 
 | Cost Category | Amount |
 |--------------|--------|
@@ -64,12 +64,12 @@ The Apollo 11 mission costs are broken down as follows (1969 USD):
 | Personnel | — |
 | **Total** | — |
 
-> *Note: Cost attribute values are captured in the SysML v2 model as parametric constraints. Refer to the model's `AnalysisPackage::Apollo11MissionCostAnalysis` for the computed totals.*
+> *Note: The SysML v2 model holds the cost attribute values as parametric constraints. For the computed totals, see `AnalysisPackage::Apollo11MissionCostAnalysis` in the model.*
 
 
 ## 5. Program Missions
 
-The following missions were part of the Apollo Program:
+These missions were part of the Apollo Program:
 
 | Mission | Type | Description |
 |---------|------|-------------|

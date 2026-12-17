@@ -1,0 +1,53 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec usage "alarmResponse" as E1  << exhibit state>> {
+rec usage "Normal" as E3  <<(T,blue) state>> {
+}
+
+rec usage "Alarm1201" as E5  <<(T,blue) state>> {
+desc "Alarm1201" as E5  : **entry** raiseAlarm1201
+}
+
+rec usage "Alarm1202" as E7  <<(T,blue) state>> {
+desc "Alarm1202" as E7  : **entry** raiseAlarm1202
+}
+
+rec usage "Recovered" as E9  <<(T,blue) state>> {
+}
+
+[*] --> E3 
+}
+
+note as E2
+The response of the flight software to the alarms 1201 (no VAC areas) and 1202 (no core sets). The executive raises the alarm with the routine BAILOUT1. The alarm routines store the code and turn on the program alarm light. A software restart follows. After the restart the software starts again the programs that ran. The alarm table marks both codes with * ("an abort code that results in a software restart"). Source: EXE 133-147 and 155-208, ALM 189-196 and 66-69, AOI 966-967 and 1014, FSR 203-206. No source gives a time for the alarm or for the restart, so the transitions have no after delay.
+end note 
+note as E4
+The executive finds a free VAC area and a free core set for each new job. No alarm is active. Source: EXE 133-143 (VACFOUND) and 155-165 (CORFOUND). Time not modelled.
+end note 
+note as E6
+Executive overflow: no VAC area. The routine FINDVAC2 finds none of the five VAC areas free and calls BAILOUT1 with the code 1201. Source: EXE 133-147 (OCT 1201 at line 147), AOI 966 ("EXECUTIVE OVERFLOW - NO VAC AREAS"). Time not modelled.
+end note 
+note as E8
+Executive overflow: no core set. The executive finds none of the seven core sets free and calls BAILOUT1 with the code 1202. Source: EXE 155-208 (OCT 1202 at line 208, NO.CORES = 7 at line 162), AOI 967 ("EXECUTIVE OVERFLOW - NO CORE SETS"). Time not modelled.
+end note 
+note as E10
+The software restart is complete. The restart routine GOPROG restarts the programs that ran at the time of the restart. If P66 runs, it initializes itself again and continues. The alarm code and the alarm light do not change. Source: FSR 203 (comment of GOPROG: "RESTART ANY PROGRAMS WHICH MAY HAVE BEEN RUNNING AT THE TIME"), FSR 281-283 (ENEMA), FSR 315-317 (comment on RODFLAG: "IF P66 IS IN OPERATION IT WILL RE-INITIALIZE ITSELF AND CONTINUE"). Time not modelled.
+end note 
+E2 .. E1 
+E4 .. E3 
+E6 .. E5 
+E8 .. E7 
+E10 .. E9 
+E3  --> E5 : ExecutiveNoVacAreaCondition 
+E3  --> E7 : ExecutiveNoCoreSetCondition 
+E5  --> E9 : SoftwareRestartEvent 
+E7  --> E9 : SoftwareRestartEvent 
+@enduml

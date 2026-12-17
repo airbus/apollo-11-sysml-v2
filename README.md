@@ -123,6 +123,7 @@ This layer represents the concrete "how," specifying the physical hardware imple
 
 - **`TechnicalComponentsPackage`**: Contains the `part defs` for all physical hardware components (e.g., `SaturnV`, `ApolloCommandModule`, `S-IC`, `'F-1'` engine). These definitions contain key performance parameters as attributes, such as `dryMass`, `maxThrust` (spacecraft modules), `thrustVacuum` (engines), `powerLoad`, and `failureRate`, using the standardized quantities and units library.
 - **`TechnicalBehaviorPackage`**: Adds state machines to the hardware of the launch. Section 3.6 describes it.
+- **`TechnicalSoftwarePackage`** and **`SoftwareBehaviorPackage`**: Define the flight software that runs on the computers and give it state machines. Section 3.7 describes them.
 - **`TechnicalPortsPackage`**: Defines the connection points (`port defs`) and connection contracts (`interface defs`) for the physical hardware. For example, it defines the `DockingPort`, which carries structural loads, electrical power, and telemetry data, and the `DockingInterface`, which connects the `DockingPort`s of two docked vehicles. The `GuidanceInterface` and the `CSMInterface` also have attributes (`telemetryLatency` and `voltageDrop`) and flows. Technical requirements limit these attributes (`CLR-R039` and `CLR-R040`), and the interface usages in the system have postulated values.
 - **`TechnicalIndividualsPackage`**: Defines the specific, unique _instances_ of hardware using the `individual part def` keyword. This distinguishes the design of the `SaturnV` (`part def`) from the specific, as-flown vehicle `SA-506` (`individual part def`). The individuals of the launch vehicle, the Command and Service Module and the Lunar Module also hold flight data such as the call sign, the launch date and the launch pad.
 - **`AstronautsPackage`**: Defines the astronauts as `individual part defs` that specialize `Astronaut` (for example the Apollo 1 crew and the Apollo 11 crew), with their dates of birth and death where they apply. The `ProgramPackage` links the astronauts to the missions.
@@ -139,6 +140,17 @@ The `TechnicalBehaviorPackage` adds behavior to the hardware of the Technical La
 - **Assembly:** `LaunchToTLIAssembly` puts the behavior parts together. It connects the instrument unit to each stage through the `GuidanceInterface`, to the Launch Escape System, and to the Command and Service Module (`spacecraftControlPort` to `transpositionPort`).
 
 The behavior has limits. There are no continuous dynamics: thrust and propellant mass do not change with time, and the states assign model values at the events. The propellant dump of the S-IVB and its evasive maneuver after the extraction are not modeled.
+
+### 3.7. Technical Software
+
+The technical layer also has software. The `SoftwareComponent` base type of `CoSMAPackage` is for it. A computer is hardware. The software runs on the computer. The model shows this with a part inside the computer.
+
+- **`ApolloGuidanceComputer`** is a `HardwareComponent`. It has the attribute for the word length, the memory sizes and the part `flightSoftware`. The computer of the Command Module runs `Comanche055` (Colossus 2A). The computer of the Lunar Module runs `Luminary099` (Luminary 1A).
+- **`TechnicalSoftwarePackage`** defines the two programs. Both specialize `AGCFlightSoftware`. Each has a few modules as parts: the executive, the waitlist, the interpreter, the restart control, the alarm handler and the display interface. `Luminary099` also has the lunar descent programs. The attributes give the source line count and the number of used fixed memory words. The values come from the public source code of the two programs. The model does not model code. It shows the structure.
+- **`SoftwareBehaviorPackage`** adds two state machines to the software. `LunarDescentProgramBehavior` shows the descent programs P63, P64, P66, P67 and P68. `ProgramAlarmBehavior` shows the program alarms 1201 and 1202 and the restart. Each state has a source in its documentation. The state machines have no times, because no source gives them.
+- **Interfaces.** The computers have ports. `ApolloGuidanceComputer` has `dskyPort` and `imuPort`. The `DSKYInterface` connects the computer to the DSKY, and the `IMUInterface` connects it to the inertial measurement unit, in the Command Module and in the Lunar Module. The `LVDC` has three stage control ports. Inside the instrument unit, they are bound to the control ports of the stages.
+- **Technical requirements** `CLR-R118` (the flight software fits in the fixed memory), `CLR-R119` (the executive raises an alarm when no job area is free) and `CLR-R120` (restart protection) cover the software. They have verification cases (see section 4.4).
+- **LVDC.** The Launch Vehicle Digital Computer of the instrument unit runs `LVDCFlightProgram`. The source code of the Apollo 11 program is lost. The model therefore has only assumptions for this program. The modules (for example the time base scheduler, the iterative guidance and the cutoff logic) come from the Virtual AGC page on the LVDC. That page lists the modules of later programs. Every LVDC element starts its documentation with "Assumption:".
 
 ## 4. Cross-Cutting Concerns
 
@@ -180,6 +192,80 @@ The `Apollo11MissionExecutionPackage` models the _actual_ historical flight, as 
 - The `timeslice` keyword is used to define key periods and events of the mission (e.g., `liftoff`, `poweredDescent`).
 - The `snapshot` keyword is used within a `timeslice` to capture the state of the system's attributes at a specific instant. For example, the `atT0` snapshot records `missionTime = 0 [s]` and `velocity = 0 ['m⋅s⁻¹']`. This creates a verifiable log of the mission's execution.
 
+### 4.4. Verification
+
+The model has one verification case (`verification`) for each requirement usage of the mission, functional and technical levels. The stakeholder needs have no case. There are 292 cases for 298 requirement usages, because 6 cases verify two requirements each. The cases specialize the four verification definitions of `CoSMAPackage` (`InspectionVerification`, `AnalysisVerification`, `DemonstrationVerification` and `TestVerification`). These definitions use the verification method of the standard library.
+
+There are two kinds of case:
+
+- **Placeholder (264 cases).** The case names the requirement and the verification method. It has no expected value and no verdict.
+- **Executable (28 cases).** The case has expected values and returns a verdict with `PassIf`. The cases check the analyses, the state machines of the technical behavior and model values against the limits of the requirements. In the executable cases, the observed values are the planned values of the model. They are not results of the real flight.
+
+The table shows which executable cases a tool can decide today. A tool decides a case when it gives the verdict `pass` or `fail`. No case has the verdict `fail` in either tool. The results are for [sysml-toolkit](https://github.com/Open-MBEE/sysml-toolkit) 0.13.0 and [OpenSysML](https://github.com/Open-MBEE/OpenSysML) 0.13.0. A placeholder case has no verdict, so no tool can decide it.
+
+| Case | Verifies | Checks | sysml-toolkit | OpenSysML | OpenSysML with subject |
+|------|----------|--------|---------------|-----------|------------------------|
+| `vc-hlr-R004` | hlr-R004 | communications uptime and blackout | not decided | not decided | not decided |
+| `vc-hlr-R002` | hlr-R002 | landing accuracy (root sum square) | not decided | not decided | pass |
+| `vc-hlr-R067` | hlr-R067 | CSM and LM power reserve | not decided | not decided | pass |
+| `vc-hlr-R065` | hlr-R065 | mission and translunar coast reliability | not decided | not decided | not decided |
+| `vc-flr-R005` | flr-R005, flr-R007 | first stage ignition sequence | not decided | not decided | pass |
+| `vc-flr-R009` | flr-R009 | second stage ignition after separation | not decided | not decided | pass |
+| `vc-flr-R011` | flr-R011, flr-R012 | third stage first burn and coast | not decided | not decided | pass |
+| `vc-flr-R014` | flr-R014, flr-R128 | stage separation command order | not decided | not decided | pass |
+| `vc-flr-R019` | flr-R019 | translunar injection burn sequence | not decided | not decided | pass |
+| `vc-flr-R021` | flr-R021, flr-R022, flr-R023, flr-R118 | transposition, docking and extraction times | not decided | not decided | pass |
+| `vc-flr-R113` | flr-R113 | launch escape tower jettison | not decided | not decided | pass |
+| `vc-clr-R001` | clr-R001 | S-IC engine count and thrust | not decided | not decided | pass |
+| `vc-clr-R004` | clr-R004 | S-II engine count and thrust | not decided | not decided | pass |
+| `vc-clr-R006` | clr-R006 | S-IVB has one engine | pass | pass | pass |
+| `vc-clr-R007` | clr-R007 | S-IVB restart states and clocks | not decided | not decided | pass |
+| `vc-clr-R008` | clr-R008 | instrument unit has one computer | pass | pass | pass |
+| `vc-clr-R009` | clr-R009 | launch sequencer state order and clocks | not decided | not decided | pass |
+| `vc-clr-R011` | clr-R011 | launch escape system jettison clock | not decided | not decided | pass |
+| `vc-clr-R030` | clr-R030 | CSM transposition, docking and extraction | not decided | not decided | pass |
+| `vc-clr-R017` | clr-R017 | CSM power source switch | not decided | not decided | pass |
+| `vc-clr-R039` | clr-R039 | guidance telemetry latency below 10 ms | not decided | pass | pass |
+| `vc-clr-R040` | clr-R040 | CSM voltage drop below 2 percent | not decided | pass | pass |
+| `vc-clr-R057` | clr-R057 | descent engine throttle range | not decided | pass | pass |
+| `vc-clr-R115` | clr-R115 | LM ascent delta-v | not decided | not decided | pass |
+| `vc-clr-R118` | clr-R118 | flight software fits in the fixed memory | not decided | pass | pass |
+| `vc-clr-R119` | clr-R119 | executive overflow alarm response | not decided | not decided | pass |
+| `vc-clr-R055` | clr-R055 | S-IC sea-level thrust of 33 MN | pass | pass | pass |
+| `vc-clr-R070` | clr-R070 | mission system reliability | not decided | not decided | not decided |
+
+| Tool | pass | fail | not decided |
+|------|------|------|-------------|
+| sysml-toolkit | 3 | 0 | 25 |
+| OpenSysML | 7 | 0 | 21 |
+| OpenSysML with subject | 25 | 0 | 3 |
+
+Notes on the results:
+
+- **sysml-toolkit.** The command `sysmlv2 eval` decides a case only when the expected values are in the case definition. In most cases the usage sets them, and the evaluator does not read them there. The evaluator also prints an enumeration value as `<element>`, so a helper expression of the form `verdict == VerdictKind::pass` is needed to read the verdict. The 3 passes come from this helper expression. The command `sysmlv2 verify` ignores verification cases.
+- **OpenSysML.** The option `-analysis "<case>"` runs a case and prints the verdict. It decides 7 cases on the model as it is. The other cases have a subject that is not bound in the model.
+- **OpenSysML with subject.** The column "OpenSysML with subject" gives the subject on the command line: `-instantiate <definition>` and `-analysis "<case> <definition>"`. The model does not change. The subject is an instance of the behavior definition or of the analysis usage. It is not the individual in `SystemPackage`.
+- **Not decided with a subject.** `vc-hlr-R004` stops because the function `max` rejects a quantity in seconds. `vc-hlr-R065` and `vc-clr-R070` stop because the result of `exp` has no decidable class.
+- **Change of the expected values.** A test with changed expected values (for example 2 engines for the S-IVB) gives the verdict `fail` in both tools. The verdicts are therefore real.
+
+The helper file for the toolkit holds one attribute for each case:
+
+```sysml
+package VHelper {
+	private import VerificationCases::*;
+	attribute isPass_vc_clr_R006 : ScalarValues::Boolean = SystemVerificationPackage::'vc-clr-R006'::verdict == VerdictKind::pass;
+}
+```
+
+The commands:
+
+```bash
+sysmlv2 eval --lib <sysml.library> <model files> <helper file> VHelper::isPass_vc_clr_R006
+sysml <model files> -analysis "SystemVerificationPackage::vc-clr-R006"
+sysml <model files> -instantiate TechnicalBehaviorPackage::LaunchToTLIAssembly \
+  -analysis "FunctionVerificationPackage::vc-flr-R005 TechnicalBehaviorPackage::LaunchToTLIAssembly"
+```
+
 ## 5. Assumptions and Estimates
 
 A primary objective of this model is to demonstrate the full breadth of SysML v2, including its powerful analysis capabilities. To this end, the model's architecture and traceability have been rigorously implemented. However, to enable the defined analyses, it was necessary to provide values for various technical and programmatic attributes.
@@ -197,8 +283,29 @@ Key areas with postulated data include:
 - **`SystemPowerAnalysis`**: All `powerGenerated` and `powerLoad` values for the various technical components are postulated. Their purpose is to demonstrate the `calculatePowerMargin` calculation and the use of iterative collection functions (`->sum`) in an analysis.
 - **`MissionReliabilityAnalysis`**: All `failureRate` attributes are assumed values. Their purpose is to provide the necessary inputs for the `calculateReliability` calculation and the `MissionReliabilityAnalysis` definition.
 - **`Apollo11MissionDeltaVBudgetAnalysis`**: The delta-v for the landing (2100 m/s) and the approach speed at the Moon (1000 m/s) are postulated. The loss terms of the ascent (gravity, drag and steering) come from a generic Saturn V reference orbit, not from the Apollo 11 flight. The S-IC uses the mean of its sea-level and vacuum specific impulse. This mean is an assumption. The ascent margin is about -9 m/s, so the constraint of the analysis is false. This result shows the limits of the simple method. It is not a statement about the flight.
+- **LVDC flight program**: The source code of the Apollo 11 program is lost. The program and its modules are assumptions, based on the modules of later programs. Their documentation says so.
+- **Verification cases**: The observed values of the executable cases are the planned values of the model. A verdict `pass` shows that the model is consistent with the requirement. It is not a test result of the real flight.
 
 Users of this model should be aware of this distinction. While the system architecture and traceability are intended to be robust, the results of any analysis based on postulated data are illustrative only.
+
+## 6. Generated Documents and Diagrams
+
+The folder `docs/` has 12 documents. The folder `diagrams/` has the views of the model as PlantUML (`.puml`) and SVG files. A document generator creates these files from the model. Do not edit them by hand. The documents follow the layers of the model. The Markdown documents link to each other and to the diagrams.
+
+| Document | Content |
+|----------|---------|
+| `01_apollo11_program.md` | The Apollo Program, the crew, the costs and the other missions |
+| `02_apollo11_purpose.md` | Goals, stakeholders, needs and capabilities |
+| `03_apollo11_mission_requirements.md` | Mission requirements, with their verification cases |
+| `04_apollo11_operations.md` | The mission context, the phases and the operations |
+| `05_apollo11_functional_requirements.md` | Functional requirements, with their verification cases |
+| `06_apollo11_functional_architecture.md` | The function tree and the allocation of functions |
+| `07_apollo11_logical_architecture.md` | The logical components and their allocated functions |
+| `08_apollo11_technical_requirements.md` | Technical requirements, the components that satisfy them and their verification cases |
+| `09_apollo11_technical_architecture.md` | The hardware, the flight software and the interfaces |
+| `10_apollo11_technical_behavior.md` | The state machines of the hardware and of the software |
+| `11_apollo11_analyses.md` | The analyses and the calculations |
+| `12_apollo11_verification.md` | The verification cases, the requirements that they verify and the coverage |
 
 # Publication and Citation
 
@@ -240,6 +347,8 @@ Mission/Operations/Functions Ontology:
 Apollo/Saturn:
 
 - [Saturn V Step-by-Step](https://www.ibiblio.org/apollo/Documents/Saturn%20V%20Step-by-Step%20Final.pdf)
+- [Apollo 11 Guidance Computer source code (Comanche 055 and Luminary 099)](https://github.com/chrislgarry/apollo-11)
+- [Virtual AGC: The Launch Vehicle Digital Computer (LVDC)](https://www.ibiblio.org/apollo/LVDC.html)
 - [Saturn V: The birth of the moon rocket](https://radschool.org.au/magazines/Vol63/pdf/Saturn%20V.pdf)
 - [Apollo 11 Mission Overview](https://www.nasa.gov/history/apollo-11-mission-overview/)
 - [Saturn V Flight Manual](https://www.nasa.gov/wp-content/uploads/static/history/afj/ap12fj/pdf/a12_sa507-flightmanual.pdf)

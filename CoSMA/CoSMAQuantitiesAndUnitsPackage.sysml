@@ -24,8 +24,9 @@ library package CoSMAQuantitiesAndUnitsPackage {
 	attribute def RatioUnit :> MeasurementReferences::DimensionOneUnit;
 
 	attribute <'%'> 'per cent' : RatioUnit {
-		attribute :>> unitConversion {
-			attribute :>> conversionFactor = RationalFunctions::rat(1, 100);
+		attribute :>> unitConversion: ConversionByConvention {
+			:>> referenceUnit = MeasurementReferences::one;
+			:>> conversionFactor = 0.01;
 		}
 	}
 

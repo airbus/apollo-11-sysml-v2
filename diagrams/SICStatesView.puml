@@ -8,7 +8,7 @@ skinparam rectangle {
  backgroundColor<<block>> LightGreen
 }
 
-rec def "SICStates" as E1  <<(T,blue) state  def>> {
+rec usage "firstStage" as E1  << exhibit state>> {
 rec usage "Idle" as E3  <<(T,blue) state>> {
 }
 

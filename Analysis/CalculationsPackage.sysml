@@ -73,7 +73,7 @@ package CalculationsPackage {
 		doc /* Calculates the reliability of a component over time using the exponential failure distribution. */
 		in failureRate :> ISQ::frequency;
 		in missionTime :> ISQ::duration;
-		return reliability : RatioValue = exp(-(failureRate * missionTime));
+		return reliability : RatioValue = exp(-(failureRate * missionTime)) as RatioValue;
 	}
 	
 	calc def evaluateMissionSuccess {

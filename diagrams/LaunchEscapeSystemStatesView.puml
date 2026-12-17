@@ -8,7 +8,7 @@ skinparam rectangle {
  backgroundColor<<block>> LightGreen
 }
 
-rec def "LaunchEscapeSystemStates" as E1  <<(T,blue) state  def>> {
+rec usage "launchEscape" as E1  << exhibit state>> {
 rec usage "Armed" as E3  <<(T,blue) state>> {
 }
 

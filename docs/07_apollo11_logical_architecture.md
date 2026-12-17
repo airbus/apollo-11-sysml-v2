@@ -3,14 +3,14 @@
 
 ## 1. Introduction
 
-This document defines the Logical Components (LC) that partition the Apollo 11 mission system into technology-neutral subsystems, and shows which system functions are allocated to each component.
+This document defines the Logical Components (LC) that partition the Apollo 11 mission system into technology-neutral subsystems. It also shows which system functions are allocated to each component.
 
 *Note: This document is automatically generated from the SysML v2 Apollo 11 model baseline.*
 
 
 ## 2. Logical Components
 
-The following logical components group the mission functions into coherent subsystems.
+These logical components group the mission functions into subsystems.
 
 ![Apollo 11 Logical Architecture](../diagrams/LogicalComponentsView.svg)
 
@@ -35,7 +35,7 @@ The following logical components group the mission functions into coherent subsy
 
 ## 3. Function-to-Logical-Component Allocation
 
-Each system function is allocated to the logical component responsible for its execution.
+The model allocates each system function to the logical component that executes it.
 
 | Function | Allocated to Component |
 |----------|----------------------|

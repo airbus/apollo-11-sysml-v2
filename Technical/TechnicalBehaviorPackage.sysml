@@ -9,7 +9,7 @@ package TechnicalBehaviorPackage {
 
 	doc /* State behavior of the technical parts. This package covers the flight from the S-IC ignition command (T-8.9 s) to the extraction of the docked Command, Service and Lunar Modules from the S-IVB. It includes the translunar injection (TLI) burn of the S-IVB and the transposition and docking maneuver after it.
 
-		The package adds behavior to the existing hardware definitions. It does not change them. Each behavior definition specializes a hardware definition (for example SICStageBehavior specializes 'S-IC'), adds only the attributes that the state machine needs, and owns its state definition. The assembly LaunchToTLIAssembly connects the behavior parts through the same control interface (GuidanceInterface) that SaturnV uses.
+		The package adds behavior to the existing hardware definitions. It does not change them. Each behavior definition specializes a hardware definition (for example SICStageBehavior specializes 'S-IC'), adds only the attributes that the state machine needs, and owns its state machine (an exhibit state). The assembly LaunchToTLIAssembly connects the behavior parts through the same control interface (GuidanceInterface) that SaturnV uses.
 
 		The package has these limits:
 		- The state machines have no continuous dynamics. Thrust and propellant do not change with time. The states assign model values at the events (assign actions).
@@ -62,11 +62,11 @@ package TechnicalBehaviorPackage {
 	}
 
 	item def ThrottleCommand :> CommandSignal {
-		doc /* A throttle-up command to the descent engine (see DPSOperatingStates). */
+		doc /* A throttle-up command to the descent engine (see descentEngine of DescentStageBehavior). */
 	}
 
 	item def PowerSourceSwitch :> CommandSignal {
-		doc /* A command that switches the electrical power source of the Command and Service Module (see CSMElectricalPowerStates). */
+		doc /* A command that switches the electrical power source of the Command and Service Module (see electricalPower of CommandServiceModuleBehavior). */
 	}
 
 
@@ -80,7 +80,7 @@ package TechnicalBehaviorPackage {
 			doc /* A shortcut for the crew. The crew starts the tower jettison. The model has no crew behavior, so the sequencer sends the command to the launch escape system. */
 		}
 
-		state def LaunchSequencerStates {
+		exhibit state launchSequencer {
 			doc /* The launch sequence from the S-IC ignition command to the extraction of the spacecraft from the S-IVB. One state for each interval between two events. On entry, each state sends the command of the event that starts the interval. Each delay is the difference of two GET values (seconds). The sum of the delays is 15428.0 s = 15419.1 s - (-8.9 s). Supports CLR-R009 (IU command authority) and FLR-R007 (first stage thrust initiation). The S-IC ignition is a ground command (A12 line 14433). The sequencer sends it in place of the ground sequence, because the model has no port between the ground and a stage. */
 
 			state IgnitionSequence {
@@ -190,8 +190,6 @@ package TechnicalBehaviorPackage {
 			transition first CSMSeparation accept after 418.5 [SI::s] then CSMLMDocking;
 			transition first CSMLMDocking accept after 3176 [SI::s] then SpacecraftExtraction;
 		}
-
-		exhibit state launchSequencer : LaunchSequencerStates;
 	}
 
 
@@ -208,7 +206,7 @@ package TechnicalBehaviorPackage {
 		}
 		attribute propellantRemaining :> ISQ::mass = propellantMass;
 
-		state def SICStates {
+		exhibit state firstStage {
 			doc /* Supports CLR-R001 (S-IC engine configuration) and FLR-R007 (first stage thrust initiation). Commands come from the sequencer through controlPort. */
 			state Idle;
 			state IgnitionSequence {
@@ -235,8 +233,6 @@ package TechnicalBehaviorPackage {
 			transition first CenterEngineCutoff accept CutoffCommand via controlPort then OutboardCutoff;
 			transition first OutboardCutoff accept SeparateCommand via controlPort then Separated;
 		}
-
-		exhibit state firstStage : SICStates;
 	}
 
 
@@ -252,7 +248,7 @@ package TechnicalBehaviorPackage {
 			doc /* The four outboard engines. All five J-2 engines have the same value, so the choice of the center engine does not change the sum. */
 		}
 
-		state def SIIStates {
+		exhibit state secondStage {
 			doc /* Supports FLR-R009 (second stage thrust initiation) and CLR-R004 (S-II engine configuration). Commands come from the sequencer through controlPort. */
 			state Idle;
 			state Mainstage {
@@ -274,8 +270,6 @@ package TechnicalBehaviorPackage {
 			transition first CenterEngineCutoff accept CutoffCommand via controlPort then OutboardCutoff;
 			transition first OutboardCutoff accept SeparateCommand via controlPort then Separated;
 		}
-
-		exhibit state secondStage : SIIStates;
 	}
 
 
@@ -288,7 +282,7 @@ package TechnicalBehaviorPackage {
 			doc /* Equal to the stage value thrustVacuum (one J-2 engine). */
 		}
 
-		state def SIVBStates {
+		exhibit state thirdStage {
 			doc /* Supports CLR-R007 (S-IVB restart capability in zero gravity). The state SpacecraftReleased follows the extraction of the docked spacecraft (the S-IVB evasive maneuver and the propellant dump are not modeled). Commands come from the sequencer through controlPort. The state Chilldown is the chilldown of the engine feed lines before the restart. The state Ullage is the settling burn of the APS ullage engines before the restart. */
 			state Idle;
 			state FirstBurn {
@@ -326,8 +320,6 @@ package TechnicalBehaviorPackage {
 			transition first TLIBurn accept CutoffCommand via controlPort then Safed;
 			transition first Safed accept ExtractCommand via controlPort then SpacecraftReleased;
 		}
-
-		exhibit state thirdStage : SIVBStates;
 	}
 
 
@@ -335,7 +327,7 @@ package TechnicalBehaviorPackage {
 		doc /* The launch escape system with the state machine of its jettison. */
 		attribute jettisoned : ScalarValues::Boolean = false;
 
-		state def LaunchEscapeSystemStates {
+		exhibit state launchEscape {
 			doc /* Supports CLR-R011 (LES jettison capability). The state Armed lasts from the launch to the tower jettison. The abort function (launch escape motor) is not modeled. */
 			state Armed;
 			state Jettisoned {
@@ -345,8 +337,6 @@ package TechnicalBehaviorPackage {
 			transition first start then Armed;
 			transition first Armed accept JettisonCommand via cmInterfacePort then Jettisoned;
 		}
-
-		exhibit state launchEscape : LaunchEscapeSystemStates;
 	}
 
 
@@ -357,7 +347,7 @@ package TechnicalBehaviorPackage {
 		attribute docked : ScalarValues::Boolean = false;
 		attribute extracted : ScalarValues::Boolean = false;
 
-		state def TranspositionStates {
+		exhibit state transposition {
 			doc /* The transposition, docking and extraction of the Apollo 11 flight. Supports FLR-R023 (connection of two spacecraft modules) and CLR-R030 (probe and drogue docking mechanism). The CSM flies with the S-IVB until the separation, turns around, docks with the LM in the spacecraft adapter and pulls the LM out of the adapter. The commands come from the sequencer through transpositionPort. The model does not have the crew, the thrusters or the relative motion. */
 			state Stowed;
 			state Separated {
@@ -376,11 +366,7 @@ package TechnicalBehaviorPackage {
 			transition first Docked accept ExtractCommand via transpositionPort then Extracted;
 		}
 
-		exhibit state transposition : TranspositionStates;
-
-
-
-		state def CSMElectricalPowerStates {
+		exhibit state electricalPower {
 			doc /* Supports CLR-R017 (SM power generation). The fuel cells in the Service Module give the main power. The batteries give power at critical times. After the jettison of the Service Module, three entry batteries in the Command Module give the power until splashdown. Source: SBS lines 531-536. */
 			state FuelCellsOnline;
 			state BatteryBackup;
@@ -392,14 +378,12 @@ package TechnicalBehaviorPackage {
 			transition first FuelCellsOnline accept SeparateCommand then EntryBatteries;
 			transition first BatteryBackup accept SeparateCommand then EntryBatteries;
 		}
-
-		exhibit state electricalPower : CSMElectricalPowerStates;
 	}
 
 	part def DescentStageBehavior :> LunarModuleDescentStage {
 		doc /* The descent stage with the state machine of the descent engine. The powered descent is after TLI, so the launch sequence does not use it. */
 
-		state def DPSOperatingStates {
+		exhibit state descentEngine {
 			doc /* Supports CLR-R057 (DPS throttling range, 10 to 100 percent). The throttle advance from 10 percent to maximum thrust took 26 seconds. Source: CH lines 16529-16535. */
 			state Off;
 			state Ignition;
@@ -416,8 +400,6 @@ package TechnicalBehaviorPackage {
 			transition first FullThrust accept CutoffCommand then Cutoff;
 			transition first ThrottleRange accept CutoffCommand then Cutoff;
 		}
-
-		exhibit state descentEngine : DPSOperatingStates;
 	}
 
 
@@ -443,37 +425,37 @@ package TechnicalBehaviorPackage {
 	}
 
 	view LaunchSequencerStatesView {
-		expose InstrumentUnitBehavior::LaunchSequencerStates::*;
+		expose InstrumentUnitBehavior::launchSequencer::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}
 	view SICStatesView {
-		expose SICStageBehavior::SICStates::*;
+		expose SICStageBehavior::firstStage::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}
 	view SIIStatesView {
-		expose SIIStageBehavior::SIIStates::*;
+		expose SIIStageBehavior::secondStage::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}
 	view SIVBStatesView {
-		expose SIVBStageBehavior::SIVBStates::*;
+		expose SIVBStageBehavior::thirdStage::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}
 	view LaunchEscapeSystemStatesView {
-		expose LaunchEscapeSystemBehavior::LaunchEscapeSystemStates::*;
+		expose LaunchEscapeSystemBehavior::launchEscape::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}
 	view CSMElectricalPowerStatesView {
-		expose CommandServiceModuleBehavior::CSMElectricalPowerStates::*;
+		expose CommandServiceModuleBehavior::electricalPower::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}
 	view DPSOperatingStatesView {
-		expose DescentStageBehavior::DPSOperatingStates::*;
+		expose DescentStageBehavior::descentEngine::*;
 		render asInterconnectionDiagram;
 		filter @SysML::StateUsage;
 	}

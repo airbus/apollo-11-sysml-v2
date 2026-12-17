@@ -3,14 +3,16 @@
 
 ## 1. Introduction
 
-This document presents the formal parametric analyses and calculation functions defined in the Apollo 11 SysML v2 model. Analyses verify that propulsion, power, mass, reliability, and cost constraints are satisfied. Calculations encode the engineering formulae used to compute each result.
+This document presents the parametric analyses and calculation functions of the Apollo 11 SysML v2 model. The analyses verify that the propulsion, power, mass, reliability and cost constraints hold. The calculations encode the engineering formulae that compute each result.
+
+The verification cases of the model are in [12_apollo11_verification.md](./12_apollo11_verification.md). A case with the method Analyze verifies a requirement by a calculation or by a model run, as the analyses of this document do.
 
 *Note: This document is automatically generated from the SysML v2 Apollo 11 model baseline.*
 
 
 ## 2. Analysis Definitions
 
-The following reusable analysis definitions are parameterised by subject and can be applied to any compatible mission system.
+These reusable analysis definitions take a subject as parameter. They apply to any compatible mission system.
 
 | Name | Description |
 |------|-------------|
@@ -27,7 +29,7 @@ The following reusable analysis definitions are parameterised by subject and can
 
 ## 3. Apollo 11 Mission Analyses
 
-The following analyses are instantiated for the Apollo 11 mission and verify that the system meets its engineering constraints.
+These analyses apply to the Apollo 11 mission. They verify that the system meets its engineering constraints.
 
 
 ### <a id="apollo11MassBudgetAnalysis"></a>apollo11MassBudgetAnalysis
@@ -73,7 +75,7 @@ Runs the landing accuracy analysis on the Apollo 11 mission individual. The navi
 
 ## 4. Calculation Definitions
 
-The following calculation functions encode the engineering mathematics used by the analyses above.
+These calculation functions encode the engineering mathematics of the analyses above.
 
 
 ### <a id="rollupPowerGeneration"></a>rollupPowerGeneration
@@ -85,7 +87,7 @@ The following calculation functions encode the engineering mathematics used by t
 | **in** | system | System |
 | **out** | result | PowerValue |
 
-**Body:** `(system . subparts)->select{FeatureReferenceExpression}->collect{FeatureReferenceExpression}->sum()`
+**Body:** `system.subparts->select {in sys : Part; sys istype PowerProvider}->collect {in sys : PowerProvider; sys.powerGenerated}->sum()`
 
 
 
@@ -98,7 +100,7 @@ The following calculation functions encode the engineering mathematics used by t
 | **in** | system | System |
 | **out** | result | PowerValue |
 
-**Body:** `(system . subparts)->select{FeatureReferenceExpression}->collect{FeatureReferenceExpression}->sum()`
+**Body:** `system.subparts->select {in sys : Part; sys istype PowerConsumer}->collect {in sys : PowerConsumer; sys.powerLoad}->sum()`
 
 
 
@@ -115,7 +117,7 @@ Calculates the required Delta-V for a Hohmann-like Translunar Injection.
 | **in** | r_apoapsis | LengthValue |
 | **out** | deltaV | SpeedValue |
 
-**Body:** `(((mu_Earth * ((2 / r_leo) - (2 / (r_leo + r_apoapsis)))) ^ (1 / 2)) - ((mu_Earth / r_leo) ^ (1 / 2)))`
+**Body:** `(mu_Earth * (2 / r_leo - 2 / (r_leo + r_apoapsis))) ^ (1 / 2) - (mu_Earth / r_leo) ^ (1 / 2)`
 
 
 
@@ -132,7 +134,7 @@ Calculates the required braking Delta-V for Lunar Orbit Insertion from a hyperbo
 | **in** | r_periapsis | LengthValue |
 | **out** | deltaV | SpeedValue |
 
-**Body:** `((((v_inf ^ 2) + ((2 * mu_Moon) / r_periapsis)) ^ (1 / 2)) - ((mu_Moon / r_periapsis) ^ (1 / 2)))`
+**Body:** `(v_inf ^ 2 + 2 * mu_Moon / r_periapsis) ^ (1 / 2) - (mu_Moon / r_periapsis) ^ (1 / 2)`
 
 
 
@@ -150,7 +152,7 @@ Sums the major cost categories to find the total program cost.
 | **in** | personnel | CurrencyValue |
 | **out** | total | CurrencyValue |
 
-**Body:** `(((r_d + mfg) + ops) + personnel)`
+**Body:** `r_d + mfg + ops + personnel`
 
 
 
@@ -166,7 +168,7 @@ Calculates the reliability of a component over time using the exponential failur
 | **in** | missionTime | DurationValue |
 | **out** | reliability | RatioValue |
 
-**Body:** `-(failureRate * missionTime)->exponential()`
+**Body:** `exp(-(failureRate * missionTime)) as RatioValue`
 
 
 
@@ -184,7 +186,7 @@ Evaluates the overall mission success based on the achievement of primary object
 | **in** | instrumentsDeployed | Boolean |
 | **out** | isSuccess | Boolean |
 
-**Body:** `(((crewSafe and FeatureReferenceExpression) and FeatureReferenceExpression) and FeatureReferenceExpression)`
+**Body:** `crewSafe and landed and samplesReturned and instrumentsDeployed`
 
 
 
@@ -201,7 +203,7 @@ Calculates the remaining mass of a vehicle after a mission event.
 | **in** | jettisonedMass | MassValue |
 | **out** | finalMass | MassValue |
 
-**Body:** `((initialMass - propellantUsed) - jettisonedMass)`
+**Body:** `initialMass - propellantUsed - jettisonedMass`
 
 
 
@@ -217,7 +219,7 @@ Calculates the difference between available power and the sum of all electrical 
 | **in** | totalLoadPower | PowerValue |
 | **out** | powerMargin | PowerValue |
 
-**Body:** `(sourcePower - totalLoadPower)`
+**Body:** `sourcePower - totalLoadPower`
 
 
 
@@ -234,7 +236,7 @@ Calculates the maximum change in velocity a stage can provide using the Tsiolkov
 | **in** | mf | MassValue |
 | **out** | deltaV | SpeedValue |
 
-**Body:** `((isp * g0) * (m0 / mf)->naturalLogarithm())`
+**Body:** `isp * g0 * ln(m0 / mf)`
 
 
 
@@ -253,7 +255,7 @@ Calculates the delta-v of one burn of a launch stage (like S-IC, S-II or S-IVB).
 | **in** | isp | SpecificImpulseValue |
 | **out** | deltaV | SpeedValue |
 
-**Body:** `isp->calculateDeltaV{initialMass}`
+**Body:** `calculateDeltaV(isp, initialMass, finalMass)`
 
 
 
@@ -269,7 +271,7 @@ Calculates the delta-v of one burn of a self-propelled spacecraft (CSM or LM sta
 | **in** | payloadStack | HardwareComponent |
 | **out** | deltaV | SpeedValue |
 
-**Body:** `isp->calculateDeltaV{initialMass}`
+**Body:** `calculateDeltaV(isp, initialMass, finalMass)`
 
 
 
@@ -284,7 +286,7 @@ A utility to sum the gross (fully fueled) mass of a set of components.
 | **in** | components | HardwareComponent |
 | **out** | totalMass | MassValue |
 
-**Body:** `(components . (mass + (subcomponents . (mass + (subcomponents . (mass + (subcomponents . (mass + (subcomponents . (mass + (subcomponents . (mass + (subcomponents . (... + ...))->sum()))->sum()))->sum()))->sum()))->sum()))->sum()))->sum()`
+**Body:** `sum(components.totalMass)`
 
 
 
@@ -299,7 +301,7 @@ A utility to sum the dry mass of a set of components.
 | **in** | components | FuelledComponent |
 | **out** | totalMass | MassValue |
 
-**Body:** `(components . dryMass)->sum()`
+**Body:** `sum(components.dryMass)`
 
 
 
@@ -314,7 +316,7 @@ Sums the generated power of the power providers of one power domain. The caller 
 | **in** | providers | PowerProvider |
 | **out** | total | PowerValue |
 
-**Body:** `(providers . (0 [ watt))->sum()`
+**Body:** `sum(providers.powerGenerated)`
 
 
 
@@ -329,7 +331,7 @@ Sums the electrical load of the power consumers of one power domain. The caller 
 | **in** | consumers | PowerConsumer |
 | **out** | total | PowerValue |
 
-**Body:** `(consumers . powerLoad)->sum()`
+**Body:** `sum(consumers.powerLoad)`
 
 
 
@@ -345,7 +347,7 @@ Calculates the energy that a constant power gives or takes in one mission phase.
 | **in** | phaseDuration | DurationValue |
 | **out** | phaseEnergy | EnergyValue |
 
-**Body:** `(phasePower * phaseDuration)`
+**Body:** `phasePower * phaseDuration`
 
 
 
@@ -362,7 +364,7 @@ Calculates the stored energy of identical batteries from the nominal voltage and
 | **in** | batteryCount | Integer |
 | **out** | storedEnergy | EnergyValue |
 
-**Body:** `((batteryCount * nominalVoltage) * capacityEach)`
+**Body:** `batteryCount * nominalVoltage * capacityEach`
 
 
 
@@ -378,7 +380,7 @@ Calculates the deviation of a model mass from a reference mass, as a ratio of th
 | **in** | referenceMass | MassValue |
 | **out** | deviation | RatioValue |
 
-**Body:** `((modelMass - referenceMass) / referenceMass)`
+**Body:** `(modelMass - referenceMass) / referenceMass`
 
 
 
@@ -394,7 +396,7 @@ Checks that the size of a relative deviation is not more than the tolerance.
 | **in** | tolerance | RatioValue |
 | **out** | withinTolerance | Boolean |
 
-**Body:** `(deviation->abs() <= tolerance)`
+**Body:** `abs(deviation) <= tolerance`
 
 
 
@@ -410,7 +412,7 @@ Calculates the share of the mission duration with an open communication link. Th
 | **in** | blackoutDuration | DurationValue |
 | **out** | availability | RatioValue |
 
-**Body:** `(1 - (blackoutDuration / missionDuration))`
+**Body:** `1 - blackoutDuration / missionDuration`
 
 
 
@@ -427,7 +429,24 @@ Combines three independent position errors with the root sum square.
 | **in** | thirdError | LengthValue |
 | **out** | combinedError | LengthValue |
 
-**Body:** `((((firstError ^ 2) + (secondError ^ 2)) + (thirdError ^ 2)) ^ (1 / 2))`
+**Body:** `(firstError ^ 2 + secondError ^ 2 + thirdError ^ 2) ^ (1 / 2)`
+
+
+
+### <a id="ClockMatches"></a>ClockMatches
+
+Checks that an observed clock value is within the tolerance of an expected clock value.
+
+**Parameters:**
+
+| Direction | Name | Type |
+|-----------|------|------|
+| **in** | observedClock | DurationValue |
+| **in** | expectedClock | DurationValue |
+| **in** | clockTolerance | DurationValue |
+| **out** | matches | Boolean |
+
+**Body:** `observedClock >= expectedClock - clockTolerance and observedClock <= expectedClock + clockTolerance`
 
 
 
@@ -444,12 +463,12 @@ The delta-V budget analysis verifies that the propulsive capability of each miss
 | Powered descent | 2 100 | LM Descent Stage |
 | Lunar ascent | 1 870 | LM Ascent Stage |
 
-> *Margin computations (Tsiolkovsky rocket equation applied to each stage) are evaluated parametrically within the SysML v2 model. Refer to `AnalysisPackage::Apollo11MissionDeltaVBudgetAnalysis` for the computed margins and verification status.*
+> *The SysML v2 model evaluates the margin computations (Tsiolkovsky rocket equation applied to each stage) parametrically. For the computed margins and verification status, see `AnalysisPackage::Apollo11MissionDeltaVBudgetAnalysis`.*
 
 
 ## 6. Verification Constraints
 
-The following assert constraints are evaluated within the analysis cases. All constraints must hold for the mission model to be internally consistent.
+The analysis cases evaluate these assert constraints. All constraints must hold for the mission model to be internally consistent.
 
 | Analysis | Constraint |
 |----------|-----------|

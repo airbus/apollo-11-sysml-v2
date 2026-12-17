@@ -1,0 +1,74 @@
+@startuml
+skin sysmlbw
+skinparam monochrome true
+skinparam wrapWidth 300
+hide circle
+skinparam ranksep 10
+skinparam rectangle {
+ backgroundColor<<block>> LightGreen
+}
+
+rec usage "descentProgram" as E1  << exhibit state>> {
+rec usage "Idle" as E3  <<(T,blue) state>> {
+}
+
+rec usage "P63Braking" as E5  <<(T,blue) state>> {
+desc "P63Braking" as E5  : **entry** enterP63
+}
+
+rec usage "P64Approach" as E7  <<(T,blue) state>> {
+desc "P64Approach" as E7  : **entry** enterP64
+}
+
+rec usage "P66RateOfDescent" as E9  <<(T,blue) state>> {
+desc "P66RateOfDescent" as E9  : **entry** enterP66
+}
+
+rec usage "P67Manual" as E11  <<(T,blue) state>> {
+desc "P67Manual" as E11  : **entry** enterP67
+}
+
+rec usage "Landed" as E13  <<(T,blue) state>> {
+desc "Landed" as E13  : **entry** enterP68
+}
+
+[*] --> E3 
+}
+
+note as E2
+The order of the lunar descent programs: P63 (braking), P64 (approach), P66 (rate of descent) or P67 (manual), and P68 (landing confirmation). The guidance phases BRAKQUAD, APPRQUAD and VERTICAL are in LGS 40-44. The Execution package gives the mission time of the powered descent initiation (snapshot atPDI, 369185.2 s) and of the landing (snapshot atLanding, 369939.9 s). The difference is 754.7 s. The sources give no time for the single programs, so the transitions have no after delay.
+end note 
+note as E4
+No landing program runs. The major mode is P00. Source: FSR 689-692. The keyboard starts P63 (FSR 1048-1071). Time not modelled: the Execution package gives the time of the powered descent initiation (atPDI) but no source gives the time of the keyboard entry.
+end note 
+note as E6
+P63, the braking phase of the lunar landing. It runs the ignition algorithm (IGNALG) and then the guidance phase BRAKQUAD. Source: TLL 35-38 (title of P63), TLL 77-92 (IGNALG), LGS 42 (WCHPHASE = 0 is BRAKQUAD). Time not modelled.
+end note 
+note as E8
+P64, the approach phase. The guidance phase is APPRQUAD. The crew can redesignate the landing site: the display of P64 permits redesignations. Source: LGS 43 (WCHPHASE = 1 is APPRQUAD), LGS 260-261 (STARTP64 with DEC 64), LGS 856-881 (P64DISPS and P64CEED: "ENABLE REDESIGNATION LOGIC"). The source has a program P65 (LGS 252-258) between this state and the states P66RateOfDescent and P67Manual. The model does not have it. Time not modelled.
+end note 
+note as E10
+P66, the rate-of-descent mode (ROD). On entry, the program sets the desired altitude rate equal to the current altitude rate. Then the rate-of-descent task updates the desired altitude rate (RODCOMP). The guidance phase is VERTICAL. Source: LGS 143-148 (STARTP66), LGS 44 and 176 (VERTICAL), LGS 934-953 (RODTASK and RODCOMP). Time not modelled.
+end note 
+note as E12
+P67, the manual mode. The monitor of the auto modes selects it when the manual throttle discrete appears. The source comment at the entry of the vertical guidance for P67 reads "TERMINATE GROUP 3". The guidance phase is VERTICAL. Source: LGS 130-139 (R13), LGS 187-192 (STARTP67 with DEC 67), LGS 922-923 (P67VERT). Time not modelled.
+end note 
+note as E14
+P68, the landing confirmation. The program zeroes the attitude error, sets the 5 degree deadband, sets the surface flag and computes the landing site. It then shows the noun 43 (V06N43) and asks the operator to select P57. Source: TLL 277-334 (P68, LANDJUNK, V06N43). Time not modelled: the snapshot atLanding of the Execution package (369939.9 s) is the touchdown. The operator selects P68 after the touchdown, and no source gives that time.
+end note 
+E2 .. E1 
+E4 .. E3 
+E6 .. E5 
+E8 .. E7 
+E10 .. E9 
+E12 .. E11 
+E14 .. E13 
+E3  --> E5 : SelectP63Command 
+E5  --> E7 : GuidancePhaseSwitch 
+E7  --> E9 : RateOfDescentSwitchClicked 
+E7  --> E11 : ManualThrottleSelected 
+E9  --> E11 : ManualThrottleSelected 
+E11  --> E9 : ManualThrottleReleased 
+E9  --> E13 : SelectP68Command 
+E11  --> E13 : SelectP68Command 
+@enduml
