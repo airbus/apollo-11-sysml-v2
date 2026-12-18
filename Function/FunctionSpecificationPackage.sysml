@@ -12,7 +12,7 @@ package FunctionSpecificationPackage {
 	
 	requirement performLunarMissionSpecification {
 		doc /* Apollo 11 Function requirements group */
-		subject performLunarMission : PerformLunarMission;
+		subject performLunarMission : PerformLunarMission = Apollo11MissionExecutionPackage::apollo11MissionIndividual.performLunarMission;
 
 		requirement 'flr-R001' : PropellantLoadingRequirement;
 		requirement 'flr-R002' : ConsumableConditioningRequirement;
