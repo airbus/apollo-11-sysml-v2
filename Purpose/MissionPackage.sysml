@@ -61,6 +61,8 @@ package MissionPackage {
 
 		exhibit state apollo11Phases {
 
+			entry; then initial;
+
 			state initial : Initial;
 			state preparation : PrepareForMissionPhase;
 			state launch : LaunchPhase;
