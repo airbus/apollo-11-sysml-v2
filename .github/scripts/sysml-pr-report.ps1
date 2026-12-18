@@ -55,12 +55,30 @@ function Save-ReportData {
         Set-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'sysml-pr-comment.json') -Encoding utf8NoBOM
 }
 
+# The full requirement JSON is far larger than the 50000 bytes that Get-ReportFile
+# keeps (about 900 KB for this model) and would arrive as invalid JSON. Send only
+# what the comment needs: subject, status and the standing text of each check.
+function Get-RequirementSummary([string] $Name) {
+    try {
+        $document = Get-Content -LiteralPath (Join-Path 'reports' $Name) -Raw -Encoding utf8 | ConvertFrom-Json
+        $checks = [System.Collections.Generic.List[object]]::new()
+        foreach ($check in @($document.checks | Select-Object -First 3000)) {
+            $standing = [string]$check.plan.standing
+            $short = if ($standing.Length -gt 200) { $standing.Substring(0, 200) } else { $standing }
+            if ($standing.Contains('vacuous') -and -not $short.Contains('vacuous')) { $short += ' vacuous' }
+            $checks.Add(@{ subject = [string]$check.subject; status = [string]$check.status; plan = @{ standing = $short } })
+        }
+        return (@{ checks = $checks } | ConvertTo-Json -Depth 5 -Compress)
+    }
+    catch { return '' }
+}
+
 function Save-OpenSysMLData {
     $outputs = @{}
     foreach ($name in $OpenSysMLFiles) { $outputs[$name] = Get-ReportFile $name }
     $requirements = @(Get-ChildItem -Path 'reports' -Filter 'opensysml-requirement-*.json' -ErrorAction Ignore |
         Sort-Object { [int]($_.BaseName -replace '\D') } | Select-Object -First 50)
-    foreach ($file in $requirements) { $outputs[$file.Name] = Get-ReportFile $file.Name }
+    foreach ($file in $requirements) { $outputs[$file.Name] = Get-RequirementSummary $file.Name }
     $statuses = @{}
     foreach ($name in $OpenSysMLChecks) {
         $statuses[$name] = [Environment]::GetEnvironmentVariable($name.ToUpperInvariant() + '_STATUS')
@@ -361,7 +379,7 @@ function New-OpenSysMLSection($Run, $Data, [string] $ArtifactError) {
         $Data.statuses.requirements -cne '0' -or -not $Data.statuses.evaluation
     foreach ($finding in $findings) { if ($finding.level -eq 'error') { $failed = $true } }
     foreach ($requirement in $requirements) { if ($requirement.status -ceq 'fails') { $failed = $true } }
-    $undecided = @($requirements | Where-Object { $_.status -cne 'holds' -and $_.status -cne 'fails' })
+    $undecided = @($requirements | Where-Object { $_ -and $_.status -cne 'holds' -and $_.status -cne 'fails' })
     $vacuous = @($requirements | Where-Object { $_.vacuous })
     if (-not $failed -and $version -ne 'unknown' -and $findings.Count -eq 0 -and
         $Data.statuses.evaluation -ceq '0' -and $vacuous.Count -eq 0 -and $undecided.Count -eq 0) {
