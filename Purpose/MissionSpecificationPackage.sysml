@@ -13,7 +13,7 @@ package MissionSpecificationPackage {
 	
 	requirement apollo11MissionSpecification {
 		doc /* Apollo 11 Mission requirements group */
-		subject apollo11Mission : Apollo11Mission;
+		subject apollo11Mission : Apollo11Mission = Apollo11MissionExecutionPackage::apollo11MissionIndividual;
 		
 		requirement 'hlr-R001' : CrewReturnSafetyRequirement;
 		requirement 'hlr-R002' : LunarLanderSoftLandingRequirement;
