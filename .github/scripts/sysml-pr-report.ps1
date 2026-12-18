@@ -360,10 +360,11 @@ function New-OpenSysMLSection($Run, $Data, [string] $ArtifactError) {
     $failed = -not $Data -or $parseError -or $ArtifactError -or $Data.statuses.validation -cne '0' -or
         $Data.statuses.requirements -cne '0' -or -not $Data.statuses.evaluation
     foreach ($finding in $findings) { if ($finding.level -eq 'error') { $failed = $true } }
-    foreach ($requirement in $requirements) { if ($requirement.status -cne 'holds') { $failed = $true } }
+    foreach ($requirement in $requirements) { if ($requirement.status -ceq 'fails') { $failed = $true } }
+    $undecided = @($requirements | Where-Object { $_.status -cne 'holds' -and $_.status -cne 'fails' })
     $vacuous = @($requirements | Where-Object { $_.vacuous })
     if (-not $failed -and $version -ne 'unknown' -and $findings.Count -eq 0 -and
-        $Data.statuses.evaluation -ceq '0' -and $vacuous.Count -eq 0) {
+        $Data.statuses.evaluation -ceq '0' -and $vacuous.Count -eq 0 -and $undecided.Count -eq 0) {
         $lines.Add("`n**$([char]0x2705) All checks passed.**")
         return $lines -join "`n"
     }
@@ -385,6 +386,7 @@ function New-OpenSysMLSection($Run, $Data, [string] $ArtifactError) {
     $status = if ($Data) { $Data.statuses.requirements } else { '' }
     $label = if ($status -ceq '0') { 'passed' } elseif ($status) { "$status requirement(s) failed" } else { 'not completed' }
     if ($vacuous.Count) { $label += ", $($vacuous.Count) hold(s) only vacuously" }
+    if ($undecided.Count) { $label += ", $($undecided.Count) undecided" }
     $lines.Add("| requirements | $(ConvertTo-SafeText $label) |")
     if ($findings.Count) {
         $text = "Findings: $($findings.Count)`n"
@@ -397,8 +399,8 @@ function New-OpenSysMLSection($Run, $Data, [string] $ArtifactError) {
     if ($Data -and $Data.statuses.evaluation -cne '0') {
         Add-Detail $lines 'OpenSysML evaluation output' $Data.outputs['opensysml-evaluation.txt']
     }
-    if ($requirements.Count -and ($vacuous.Count -or $Data.statuses.requirements -cne '0')) {
-        $text = @($requirements | ForEach-Object {
+    if ($requirements.Count -and ($vacuous.Count -or $undecided.Count -or $Data.statuses.requirements -cne '0')) {
+        $text = @($requirements | Where-Object { $_.status -cne 'holds' -or $_.vacuous } | ForEach-Object {
             "$($_.name): $(if ($_.standing) { $_.standing } else { $_.status })"
         }) -join "`n"
         Add-Detail $lines 'OpenSysML requirement results' $text

@@ -382,6 +382,49 @@ jobs:
           exit 0
 
       # ------------------------------------------------------------
+      # Export all files together as ONE JSON model
+      # ------------------------------------------------------------
+      - name: Export model
+        id: export
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          mapfile -d '' -t FILES \
+            < "${RUNNER_TEMP}/sysml-files.bin"
+
+          mkdir -p model-export
+
+          set +e
+
+          sysmlv2 convert \
+            --to full-json \
+            --lib "${SYSML_LIB_DIR}" \
+            "${FILES[@]}" \
+            -o model-export/Apollo11Model.json \
+            > reports/export.txt \
+            2> reports/export.stderr
+
+          STATUS=$?
+
+          set -e
+
+          echo "Export exit code: ${STATUS}"
+          echo "status=${STATUS}" \
+            >> "${GITHUB_OUTPUT}"
+
+          exit 0
+
+      - name: Upload SysML model JSON
+        if: steps.export.outputs.status == '0'
+        uses: actions/upload-artifact@v6
+        with:
+          name: sysml-model-json
+          path: model-export/Apollo11Model.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # ------------------------------------------------------------
       # Build GitHub Actions report
       # ------------------------------------------------------------
       - name: Generate report
@@ -391,6 +434,7 @@ jobs:
           VALIDATION_STATUS: ${{ steps.validation.outputs.status }}
           EVALUATION_STATUS: ${{ steps.evaluation.outputs.status }}
           REQUIREMENTS_STATUS: ${{ steps.requirements.outputs.status }}
+          EXPORT_STATUS: ${{ steps.export.outputs.status }}
         shell: bash
         run: |
           python3 <<'PY'
@@ -540,9 +584,15 @@ jobs:
               "unknown",
           )
 
+          export_status = os.environ.get(
+              "EXPORT_STATUS",
+              "unknown",
+          )
+
           validation_ok = validation_status == "0"
           evaluation_ok = evaluation_status == "0"
           requirements_ok = requirements_status == "0"
+          export_ok = export_status == "0"
 
           validation_label = (
               "✅ Passed"
@@ -562,9 +612,15 @@ jobs:
               else "❌ Failed"
           )
 
+          export_label = (
+              "✅ Passed"
+              if export_ok
+              else "❌ Failed"
+          )
+
           overall = (
               "✅ Passed"
-              if validation_ok and evaluation_ok and requirements_ok
+              if validation_ok and evaluation_ok and requirements_ok and export_ok
               else "❌ Failed"
           )
 
@@ -579,6 +635,8 @@ jobs:
           )
           requirements = read("requirements.txt")
           requirements_stderr = read("requirements.stderr")
+          export_output = read("export.txt")
+          export_stderr = read("export.stderr")
 
           report = f"""# SysML v2 Model Validation Report
 
@@ -592,6 +650,7 @@ jobs:
           | Validation | {validation_label} |
           | Evaluation | {evaluation_label} |
           | Requirements | {requirements_label} |
+          | Export | {export_label} |
           | Overall | **{overall}** |
 
           **Commit:** `{os.environ.get("GITHUB_SHA", "")}`
@@ -651,6 +710,25 @@ jobs:
           ```
           """
 
+          report += f"""
+          ## Export
+
+          Exit code: `{export_status}`
+
+          ```text
+          {preview(export_output)}
+          ```
+          """
+
+          if export_stderr.strip():
+              report += f"""
+          ### Export diagnostics
+
+          ```text
+          {preview(export_stderr)}
+          ```
+          """
+
           report += """
           ## Files
 
@@ -663,7 +741,12 @@ jobs:
           - `evaluation.stderr`
           - `requirements.txt`
           - `requirements.stderr`
+          - `export.txt`
+          - `export.stderr`
           - `model-files.txt`
+
+          Successful exports are available as `Apollo11Model.json`
+          in the `sysml-model-json` workflow artifact.
           """
 
           # Remove indentation introduced by the Python source.
@@ -709,6 +792,7 @@ jobs:
           VALIDATION="${{ steps.validation.outputs.status }}"
           EVALUATION="${{ steps.evaluation.outputs.status }}"
           REQUIREMENTS="${{ steps.requirements.outputs.status }}"
+          EXPORT="${{ steps.export.outputs.status }}"
 
           FAILED=0
 
@@ -724,6 +808,11 @@ jobs:
 
           if [[ "${REQUIREMENTS}" != "0" ]]; then
             echo "::error::SysML requirement verification failed."
+            FAILED=1
+          fi
+
+          if [[ "${EXPORT}" != "0" ]]; then
+            echo "::error::SysML model export failed."
             FAILED=1
           fi
 
@@ -838,20 +927,58 @@ jobs:
         run: |
           set -uo pipefail
 
-          FAILED=0
+          # Exit status 1: the model decided that a requirement or a satisfy
+          # claim is false. Exit status 2: some checks could not be decided.
+          # The model has placeholder cases and open features by design, so
+          # undecided checks are reported but do not fail the job.
+          STATUS=0
           echo '$ sysml -satisfy .' > reports/opensysml-requirements.txt
+          sysml -satisfy . >> reports/opensysml-requirements.txt 2>&1 || STATUS=$?
 
-          if ! sysml -satisfy . >> reports/opensysml-requirements.txt 2>&1; then
-            FAILED=1
-          fi
-
-          # The same verdict as JSON, for the PR comment.
+          # The same verdict as JSON, for the report and the PR comment.
           sysml -satisfy -json . \
             > reports/opensysml-requirement-1.json \
             2> /dev/null || true
 
+          # "fails" is a violation. "unresolved" is undecided.
+          COUNTS="$(python3 - reports/opensysml-requirement-1.json <<'PY'
+          import json
+          import sys
+
+          try:
+              with open(sys.argv[1], encoding="utf-8") as f:
+                  checks = json.load(f).get("checks") or []
+          except (OSError, ValueError, AttributeError):
+              print("unknown unknown")
+          else:
+              failed = sum(c.get("status") == "fails" for c in checks)
+              undecided = sum(c.get("status") == "unresolved" for c in checks)
+              print(failed, undecided)
+          PY
+          )"
+          FAILED="${COUNTS%% *}"
+          UNDECIDED="${COUNTS##* }"
+
+          # No readable JSON: trust the exit status only.
+          if [[ ! "${FAILED}" =~ ^[0-9]+$ || ! "${UNDECIDED}" =~ ^[0-9]+$ ]]; then
+            FAILED=$(( STATUS != 0 ? 1 : 0 ))
+            UNDECIDED=0
+          fi
+
+          # Exit status 1 is a violation even when the JSON shows none.
+          if [[ "${STATUS}" == "1" && "${FAILED}" == "0" ]]; then
+            FAILED=1
+          fi
+
+          # Any other non-zero status (crash, timeout) is a failure.
+          if [[ "${STATUS}" != "0" && "${STATUS}" != "1" && "${STATUS}" != "2" ]]; then
+            FAILED=$(( FAILED + 1 ))
+          fi
+
           cat reports/opensysml-requirements.txt
+          echo "OpenSysML requirements: exit ${STATUS}, ${FAILED} failed, ${UNDECIDED} undecided"
           echo "failed=${FAILED}" >> "${GITHUB_OUTPUT}"
+          echo "undecided=${UNDECIDED}" >> "${GITHUB_OUTPUT}"
 
       - name: Generate report
         if: always()
@@ -859,6 +986,7 @@ jobs:
           VALIDATION_STATUS: ${{ steps.validation.outputs.exit-code }}
           EVALUATION_FAILED: ${{ steps.evaluation.outputs.failed }}
           REQUIREMENTS_FAILED: ${{ steps.requirements.outputs.failed }}
+          REQUIREMENTS_UNDECIDED: ${{ steps.requirements.outputs.undecided }}
         run: |
           python3 - <<'PY'
           import json
@@ -883,6 +1011,7 @@ jobs:
           status = os.environ.get("VALIDATION_STATUS", "")
           evaluation = os.environ.get("EVALUATION_FAILED", "")
           requirements = os.environ.get("REQUIREMENTS_FAILED", "")
+          undecided = os.environ.get("REQUIREMENTS_UNDECIDED", "")
 
           version = "unknown"
           rows = []
@@ -913,6 +1042,10 @@ jobs:
           if not rows:
               rows.append("| - | - | - | - | No validation findings. |")
 
+          requirements_label = label(requirements, f'❌ {requirements} requirement(s) failed')
+          if undecided not in ("", "0"):
+              requirements_label += f", {undecided} check(s) undecided"
+
           report = "\n".join(
               [
                   "# OpenSysML Model Report",
@@ -922,7 +1055,7 @@ jobs:
                   f"| OpenSysML | {version} |",
                   f"| Validation | {label(status)} |",
                   f"| Evaluation | {label(evaluation, f'⚠️ {evaluation} expression(s) not evaluated')} |",
-                  f"| Requirements | {label(requirements, f'❌ {requirements} requirement(s) failed')} |",
+                  f"| Requirements | {requirements_label} |",
                   "",
                   f"**Commit:** `{os.environ.get('GITHUB_SHA', '')}`",
                   "",
